@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AionUi WebUI Configuration Guide — AionUI Wiki</title>
+<style>
+:root {
+  --bg: #f8f9fa;
+  --sidebar-bg: #1a1d23;
+  --sidebar-text: #c9cdd4;
+  --sidebar-hover: #2d323c;
+  --sidebar-active: #3b82f6;
+  --content-bg: #ffffff;
+  --text: #1f2937;
+  --text-light: #6b7280;
+  --border: #e5e7eb;
+  --accent: #3b82f6;
+  --accent-light: #eff6ff;
+  --code-bg: #f1f5f9;
+  --header-height: 56px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+/* Header */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--header-height);
+  background: var(--sidebar-bg); color: white; z-index: 100;
+  display: flex; align-items: center; padding: 0 20px;
+  gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.header h1 { font-size: 18px; font-weight: 600; }
+.header .subtitle { font-size: 13px; color: #9ca3af; }
+.header .lang-switch { margin-left: auto; }
+.header .lang-switch a {
+  color: #9ca3af; font-size: 13px; padding: 4px 10px; border-radius: 4px;
+  background: rgba(255,255,255,0.08);
+}
+/* Sidebar */
+.sidebar {
+  position: fixed; top: var(--header-height); left: 0; bottom: 0; width: 260px;
+  background: var(--sidebar-bg); overflow-y: auto; z-index: 50;
+  padding: 12px 0;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+.sidebar .section { padding: 8px 16px 4px; font-size: 11px; text-transform: uppercase; color: #6b7280; letter-spacing: 0.05em; font-weight: 600; }
+.sidebar a {
+  display: block; padding: 6px 16px 6px 20px; color: var(--sidebar-text);
+  font-size: 14px; border-left: 3px solid transparent;
+  transition: all 0.15s; text-decoration: none;
+}
+.sidebar a:hover { background: var(--sidebar-hover); color: white; }
+.sidebar a.active { background: rgba(59,130,246,0.1); color: white; border-left-color: var(--sidebar-active); }
+/* Main content */
+.content {
+  margin-left: 260px; margin-top: var(--header-height);
+  padding: 40px 48px; max-width: 900px;
+}
+.content-inner {
+  background: var(--content-bg); border-radius: 8px;
+  padding: 40px 48px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.content h1 { font-size: 28px; font-weight: 700; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.content h2 { font-size: 22px; font-weight: 600; margin-top: 32px; margin-bottom: 12px; }
+.content h3 { font-size: 18px; font-weight: 600; margin-top: 24px; margin-bottom: 8px; }
+.content p { margin-bottom: 16px; }
+.content ul, .content ol { margin-bottom: 16px; padding-left: 24px; }
+.content li { margin-bottom: 4px; }
+.content table { border-collapse: collapse; width: 100%; margin-bottom: 16px; font-size: 14px; }
+.content th, .content td { padding: 8px 12px; border: 1px solid var(--border); text-align: left; }
+.content th { background: var(--accent-light); font-weight: 600; }
+.content code { background: var(--code-bg); padding: 2px 6px; border-radius: 3px; font-size: 13px; font-family: 'SF Mono', 'Fira Code', monospace; }
+.content pre { background: var(--code-bg); padding: 16px; border-radius: 6px; overflow-x: auto; margin-bottom: 16px; }
+.content pre code { background: none; padding: 0; }
+.content blockquote { border-left: 4px solid var(--accent); padding: 8px 16px; margin-bottom: 16px; background: var(--accent-light); border-radius: 0 4px 4px 0; }
+.content hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .content { margin-left: 0; padding: 16px; }
+  .content-inner { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>AionUI Wiki</h1>
+  <span class="subtitle">AionUI 官方文档镜像 — AI Agent 协作平台</span>
+  <div class="lang-switch">
+    <a href="index.html">English</a> <a href="index-zh.html">简体中文</a>
+  </div>
+</div>
+<div class="sidebar">
+  <div class="section">📖 Wiki Pages</div>
+  <div class="section" style="color:#3b82f6;">English</div>
+<a href="ACP-Setup.html">🤖 AionUi Multi-Agent Mode Configuration Tutorial</a>
+<a href="AI-Assistants-Ecosystem-Guide.html">🛠️ AionUi AI Assistants &amp; Skills Ecosystem Guide</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide.html">AionUi Image Generation Tool Model Configuration Guide</a>
+<a href="Assistant-Configuration-Guide.html">🤖 AionUi Assistant Configuration Guide</a>
+<a href="Configuration-Guides.html">📚 AionUi Configuration &amp; Usage Guides</a>
+<a href="DingTalk-Bot-Setup-Guide.html">🤖 DingTalk Bot Setup Guide</a>
+<a href="FAQ.html">❓ AionUi Frequently Asked Questions</a>
+<a href="Getting-Started.html">🚀 AionUi Quick Start Guide</a>
+<a href="Home.html">AionUi Wiki</a>
+<a href="LLM-Configuration.html">⚙️ AionUi LLM Configuration Tutorial</a>
+<a href="MCP-Configuration-Guide.html">🔌 AionUi MCP Configuration Guide</a>
+<a href="Preview-Panel-Guide.html">📄 AionUi Preview Panel Guide</a>
+<a href="Remote-Agent-Guide.html">🌐 Remote Agent Configuration Guide</a>
+<a href="Remote-Internet-Access-Guide.html">🌐 AionUi Remote Internet Access Tutorial</a>
+<a href="Scheduled-Tasks-Guide.html">⏰ AionUi Scheduled Tasks Guide</a>
+<a href="Use-Cases-Overview.html">🎯 Application Use Cases</a>
+<a href="WebUI-Configuration-Guide-v2.html">AionUi WebUI Configuration Guide (v2.0.0+)</a>
+<a href="WebUI-Configuration-Guide.html" class="active">AionUi WebUI Configuration Guide</a>
+<div class="section" style="margin-top:12px;color:#6b7280;">中文</div>
+<a href="ACP-Setup-Chinese.html">🤖 AionUi 多Agent模式配置教程</a>
+<a href="AI-Assistants-Ecosystem-Guide-Chinese.html">🛠️ AionUi AI 助手与技能生态指南</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide-Chinese.html">AionUi 图像处理工具模型配置指南</a>
+<a href="Assistant-Configuration-Guide-Chinese.html">🤖 AionUi 助手配置指南</a>
+<a href="Configuration-Guides-Chinese.html">📚 AionUi 配置与使用教程</a>
+<a href="DingTalk-Bot-Setup-Guide-Chinese.html">🤖 钉钉机器人创建指南</a>
+<a href="FAQ-Chinese.html">❓ AionUi 常见问题解答</a>
+<a href="Getting-Started-Chinese.html">🚀 AionUi 快速入门指南</a>
+<a href="Home-Chinese.html">AionUi Wiki</a>
+<a href="LLM-Configuration-Chinese.html">⚙️ AionUi 大模型配置教程</a>
+<a href="MCP-Configuration-Guide-Chinese.html">🔌 AionUi MCP 配置教程</a>
+<a href="Preview-Panel-Guide-Chinese.html">📄 AionUi 预览面板指南</a>
+<a href="Remote-Agent-Guide-Chinese.html">🌐 远程 Agent 配置教程</a>
+<a href="Remote-Internet-Access-Guide-Chinese.html">🌐 AionUi 远程外网连接教程</a>
+<a href="Scheduled-Tasks-Guide-Chinese.html">⏰ AionUi 定时任务指南</a>
+<a href="Use-Cases-Overview-Chinese.html">🎯 应用案例库</a>
+<a href="WebUI-Configuration-Guide-Chinese-v2.html">AionUi WebUI 配置指南（v2.0.0+）</a>
+<a href="WebUI-Configuration-Guide-Chinese.html">AionUi WebUI 配置指南</a>
+</div>
+<div class="content">
+  <div class="content-inner">
+<h1>AionUi WebUI Configuration Guide</h1>
+<p><strong><a href="WebUI-Configuration-Guide.html">English</a></strong> | <a href="WebUI-Configuration-Guide-Chinese.html">简体中文</a></p>
+<p>This page applies to <strong>AionUi <code>v2.0.0</code> and later</strong>. If you are on an older release, use the <a href="WebUI-Configuration-Guide-Legacy.html">legacy guide</a>.</p>
+<p>This guide covers how to start, configure, and secure AionUi's WebUI — the
+browser-based interface that can run alongside the desktop app or stand on its
+own on a headless server / container.</p>
+<h2>Which mode am I in?</h2>
+<p>There are two distinct WebUI flavors, and they intentionally <strong>do not share
+state by default</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Entry point</th>
+<th>Data directory</th>
+<th>When to use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Desktop-bundled WebUI</strong></td>
+<td>The installed <code>AionUi</code> app (<code>AionUi --webui</code>, the settings toggle, or the settings page WebUI switch)</td>
+<td>The same <code>userData</code> the desktop app uses, via a CLI-safe symlink in <code>$HOME</code> (<code>~/.aionui</code> / <code>~/.aionui-dev</code>)</td>
+<td>You want one unified AionUi installation that you can use from the app window AND from a browser (phone on the same LAN, second monitor, etc.). All three desktop paths — pure IPC, GUI with WebUI toggled on, and <code>--webui</code> headless — share the same SQLite database, cron jobs, conversations, and admin password.</td>
+</tr>
+<tr>
+<td><strong>Standalone WebUI (<code>aionui-web</code>)</strong></td>
+<td><code>bun run webui</code> in the repo, or the packaged <code>aionui-web</code> CLI tarball</td>
+<td><code>~/.aionui-web[-dev[-2]]</code> by default — <strong>never</strong> the desktop userData</td>
+<td>You're on a headless Linux/macOS/Windows host that will not run the Electron app (server, container, Termux). No desktop install needed.</td>
+</tr>
+</tbody>
+</table>
+<p>If you want the two modes to share data, point the standalone one at the
+desktop's directory with <code>--data-dir</code> — see
+<a href="#sharing-data-between-modes.html">Sharing data between modes</a>.</p>
+<hr />
+<h2>Usage scenarios (click to jump)</h2>
+<p>Pick your scenario:</p>
+<ul>
+<li><strong><a href="#cross-network-access.html">Cross-network access</a></strong> (recommended): Start → open in browser → connect via Tailscale</li>
+<li><strong><a href="#lan-access.html">LAN access</a></strong>: Start → <code>--remote</code> → open IP from phone</li>
+<li><strong><a href="#local-only-quick-start.html">Local-only use</a></strong>: Start → open <code>http://localhost:25808</code></li>
+<li><strong><a href="#server-deployment.html">Server deployment</a></strong>: Start as background service → LAN/WAN access</li>
+<li><strong><a href="#standalone-webui-no-electron.html">Standalone (no Electron)</a></strong>: <code>bun run webui</code> / <code>aionui-web start</code></li>
+</ul>
+<hr />
+<h2>Quick command reference</h2>
+<p>Desktop-bundled WebUI (the installed AionUi app):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Platform</th>
+<th style="text-align: left;">Local access</th>
+<th style="text-align: left;"><strong>LAN access (<code>--remote</code>)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Windows</strong></td>
+<td style="text-align: left;"><code>AionUi.exe --webui</code></td>
+<td style="text-align: left;"><code>AionUi.exe --webui --remote</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>macOS</strong></td>
+<td style="text-align: left;"><code>/Applications/AionUi.app/Contents/MacOS/AionUi --webui</code></td>
+<td style="text-align: left;"><code>/Applications/AionUi.app/Contents/MacOS/AionUi --webui --remote</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Linux (desktop user)</strong></td>
+<td style="text-align: left;"><code>AionUi --webui</code></td>
+<td style="text-align: left;"><code>AionUi --webui --remote</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Linux (root)</strong></td>
+<td style="text-align: left;"><code>sudo AionUi --webui --no-sandbox</code></td>
+<td style="text-align: left;"><code>sudo AionUi --webui --remote --no-sandbox</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Android (Termux)</strong></td>
+<td style="text-align: left;"><code>AionUi --no-sandbox --webui</code></td>
+<td style="text-align: left;"><code>AionUi --no-sandbox --webui --remote</code></td>
+</tr>
+</tbody>
+</table>
+<p>Standalone WebUI:</p>
+<div class="codehilite"><pre><span></span><code>bun<span class="w"> </span>run<span class="w"> </span>webui<span class="w">                       </span><span class="c1"># dev, default port</span>
+bun<span class="w"> </span>run<span class="w"> </span>webui<span class="w"> </span>--remote<span class="w">              </span><span class="c1"># dev, LAN-accessible</span>
+bun<span class="w"> </span>run<span class="w"> </span>webui<span class="w"> </span>--port<span class="w"> </span><span class="m">8080</span><span class="w">           </span><span class="c1"># custom port</span>
+bun<span class="w"> </span>run<span class="w"> </span>webui<span class="w"> </span>--data-dir<span class="w"> </span>/path<span class="w">      </span><span class="c1"># custom work directory</span>
+
+aionui-web<span class="w"> </span>resetpass<span class="w">                </span><span class="c1"># reset admin password (tarball)</span>
+bun<span class="w"> </span>run<span class="w"> </span>resetpass<span class="w">                   </span><span class="c1"># reset admin password (in-repo dev)</span>
+AionUi<span class="w"> </span>--resetpass<span class="w">                  </span><span class="c1"># reset admin password (desktop-bundled)</span>
+</code></pre></div>
+
+<blockquote>
+<p><strong><code>--no-sandbox</code> is required when the Electron process runs as root or inside
+a Proot/Termux container</strong> (Android). Without it Chromium refuses to start
+and the process exits immediately. Desktop users and sudo-less Linux users
+should <strong>not</strong> add this flag.</p>
+</blockquote>
+<hr />
+<h2>Desktop-bundled WebUI</h2>
+<h3>Local-only quick start</h3>
+<p>The simplest path — the desktop app hosts the WebUI on <code>localhost</code> only.</p>
+<ol>
+<li><strong>Open AionUi</strong> (installed from DMG / installer / AppImage).</li>
+<li><strong>Open the settings page</strong>, click <strong>WebUI</strong>.</li>
+<li>Turn on <strong>Enable WebUI</strong>.</li>
+<li>Click the displayed URL (e.g. <code>http://localhost:25808</code>) or open it in any
+   browser on the same machine.</li>
+</ol>
+<p>On first launch the app shows an initial random admin password — <strong>copy it
+immediately</strong>, you'll need it to log in. Once copied, the UI masks it.</p>
+<h3>LAN access</h3>
+<ol>
+<li>In the same WebUI settings page, also turn on <strong>Allow LAN Access</strong>.</li>
+<li>The panel now shows two URLs:
+   - <code>Local: http://localhost:25808</code>
+   - <code>Network: http://192.168.x.x:25808</code></li>
+<li>Open the <code>Network:</code> URL from another device on the same Wi-Fi (phone,
+   tablet, another laptop).</li>
+</ol>
+<p>Command-line equivalent of the "Allow LAN Access" toggle is the <code>--remote</code>
+flag listed in the quick command reference.</p>
+<blockquote>
+<p><strong>Only enable LAN access on networks you trust.</strong> The login screen is
+bcrypt-hashed and rate-limited, but any device on your LAN can reach it.</p>
+</blockquote>
+<h3>Cross-network access</h3>
+<p>For accessing from a totally different network (home → office, mobile data,
+etc.) we recommend <strong>Tailscale</strong>:</p>
+<ol>
+<li>Install <a href="https://tailscale.com">Tailscale</a> on the host machine and on the
+   device you'll connect from.</li>
+<li>Log in with the same account on both.</li>
+<li>Turn on <strong>Allow LAN Access</strong> in WebUI settings.</li>
+<li>From the client, open <code>http://100.x.y.z:25808</code> where <code>100.x.y.z</code> is the
+   host's Tailscale IP.</li>
+</ol>
+<p>See the wiki's <a href="https://github.com/iOfficeAI/AionUi/wiki/Remote-Internet-Access-Guide">Remote Internet Access
+Tutorial</a>
+for the full walkthrough (HTTPS, Cloudflare Tunnel, reverse proxies).</p>
+<h3>Starting WebUI from the command line</h3>
+<p>Sometimes the settings toggle isn't available (headless servers, scripted
+launchers, etc.). The <code>--webui</code> flag starts AionUi in headless WebUI mode —
+no window, just the HTTP server.</p>
+<p><strong>Windows:</strong></p>
+<div class="codehilite"><pre><span></span><code>AionUi.exe --webui
+AionUi.exe --webui --remote
+
+:: Full path when `AionUi.exe` is not on PATH
+&quot;C:\Program Files\AionUi\AionUi.exe&quot; --webui
+</code></pre></div>
+
+<p><strong>macOS:</strong></p>
+<div class="codehilite"><pre><span></span><code>/Applications/AionUi.app/Contents/MacOS/AionUi<span class="w"> </span>--webui
+/Applications/AionUi.app/Contents/MacOS/AionUi<span class="w"> </span>--webui<span class="w"> </span>--remote
+</code></pre></div>
+
+<p><strong>Linux (regular user):</strong></p>
+<div class="codehilite"><pre><span></span><code>AionUi<span class="w"> </span>--webui
+AionUi<span class="w"> </span>--webui<span class="w"> </span>--remote
+</code></pre></div>
+
+<p><strong>Linux (root user):</strong></p>
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>AionUi<span class="w"> </span>--webui<span class="w"> </span>--no-sandbox
+sudo<span class="w"> </span>AionUi<span class="w"> </span>--webui<span class="w"> </span>--remote<span class="w"> </span>--no-sandbox
+</code></pre></div>
+
+<blockquote>
+<p><code>--no-sandbox</code> is needed because Chromium refuses to launch its sandbox as
+root. This flag is also required inside Termux/Proot Ubuntu on Android (see
+below).</p>
+</blockquote>
+<p>Alternative paths on Linux:</p>
+<ul>
+<li>Full install path: <code>/usr/bin/AionUi --webui</code></li>
+<li>AppImage bundle: <code>./AionUi-*.AppImage --webui</code></li>
+</ul>
+<h3>Android via Termux</h3>
+<p>Android uses the Electron binary inside a Proot Ubuntu container. Only
+<strong>WebUI mode works</strong> — the desktop window needs an X server that Android
+doesn't provide.</p>
+<blockquote>
+<p>Original community tutorial by
+<a href="https://github.com/Manamama">@Manamama</a>:
+<a href="https://gist.github.com/Manamama/b4f903c279b5e73bdad4c2c0a58d5ddd">Running AionUi WebUI on Android</a>
+· Discussion: <a href="https://github.com/iOfficeAI/AionUi/issues/217">#217</a></p>
+</blockquote>
+<p>Requirements: Android 7.0+, ~5 GB free storage, Termux from
+<a href="https://f-droid.org/en/packages/com.termux/">F-Droid</a> (the Play Store build
+is outdated).</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Step 1: install Proot Ubuntu</span>
+pkg<span class="w"> </span>update<span class="w"> </span>-y
+pkg<span class="w"> </span>install<span class="w"> </span>proot-distro<span class="w"> </span>-y
+proot-distro<span class="w"> </span>install<span class="w"> </span>ubuntu
+proot-distro<span class="w"> </span>login<span class="w"> </span>ubuntu
+
+<span class="c1"># Step 2: system dependencies</span>
+apt<span class="w"> </span>update
+apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>wget<span class="w"> </span>libgtk-3-0<span class="w"> </span>libnss3<span class="w"> </span>libasound2<span class="w"> </span>libgbm1<span class="w"> </span>libxshmfence1<span class="w"> </span>ca-certificates
+
+<span class="c1"># Step 3: install AionUi</span>
+wget<span class="w"> </span>https://github.com/iOfficeAI/AionUi/releases/download/v1.5.2/AionUi_1.5.2_arm64.deb
+apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>./AionUi_*.deb
+which<span class="w"> </span>AionUi
+
+<span class="c1"># Step 4: launch</span>
+AionUi<span class="w"> </span>--no-sandbox<span class="w"> </span>--webui<span class="w">            </span><span class="c1"># local only</span>
+AionUi<span class="w"> </span>--no-sandbox<span class="w"> </span>--webui<span class="w"> </span>--remote<span class="w">   </span><span class="c1"># LAN</span>
+
+<span class="c1"># Step 5: open http://localhost:25808 in the device browser</span>
+</code></pre></div>
+
+<p>One-liner from Termux's main shell (skips the explicit <code>proot-distro login</code>):</p>
+<div class="codehilite"><pre><span></span><code>proot-distro<span class="w"> </span>login<span class="w"> </span>ubuntu<span class="w"> </span>--<span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;AionUi --no-sandbox --webui --remote&quot;</span>
+</code></pre></div>
+
+<p><strong>Expected D-Bus / X-server warnings</strong> (safe to ignore — WebUI doesn't need
+them):</p>
+<div class="codehilite"><pre><span></span><code><span class="o">[</span><span class="n">WARNING</span><span class="o">]</span><span class="w"> </span><span class="n">Could</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="k">connect</span><span class="w"> </span><span class="k">to</span><span class="w"> </span><span class="k">session</span><span class="w"> </span><span class="n">bus</span><span class="p">...</span>
+<span class="o">[</span><span class="n">ERROR</span><span class="o">]</span><span class="w"> </span><span class="n">Failed</span><span class="w"> </span><span class="k">to</span><span class="w"> </span><span class="k">connect</span><span class="w"> </span><span class="k">to</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">bus</span><span class="p">...</span>
+<span class="o">[</span><span class="n">WARNING</span><span class="o">]</span><span class="w"> </span><span class="n">Multiple</span><span class="w"> </span><span class="n">instances</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">app</span><span class="w"> </span><span class="n">detected</span><span class="p">...</span>
+</code></pre></div>
+
+<p><strong>Tips:</strong></p>
+<ul>
+<li>Use a lightweight browser (Chrome / Firefox Focus).</li>
+<li>Close background apps to free RAM.</li>
+<li>Keep the device plugged in during long sessions.</li>
+<li>Port already in use? Add <code>--port 8080</code> (or any free port).</li>
+<li>Permission denied? <code>chmod +x /opt/AionUi/aionui</code>.</li>
+</ul>
+<h3>Default port</h3>
+<p>The default WebUI port is <strong><code>25808</code></strong> in production builds, <strong><code>25809</code></strong> in
+<code>bun start</code> dev builds, and <strong><code>25810</code></strong> for <code>AIONUI_MULTI_INSTANCE=1</code> dev
+instances. You can override with <code>--port</code> or <code>$AIONUI_PORT</code>.</p>
+<hr />
+<h2>Standalone WebUI (no Electron)</h2>
+<p>For users who need to serve AionUi from a machine that shouldn't (or can't)
+install the Electron desktop app: Linux servers, Docker, Termux, or just a
+development setup next to the source tree.</p>
+<p>The standalone host is the <code>@aionui/web-host</code> package wrapped by the
+<code>scripts/webui.ts</code> launcher (<code>bun run webui</code>) or the packaged <code>aionui-web</code>
+CLI tarball.</p>
+<h3><code>aionui-web</code> tarball (GitHub Release)</h3>
+<p>Each AionUi release publishes a self-contained archive for users who do not
+want the Electron desktop app:</p>
+<div class="codehilite"><pre><span></span><code>aionui-web-&lt;ver&gt;-darwin-arm64.tar.gz
+aionui-web-&lt;ver&gt;-darwin-x86_64.tar.gz
+aionui-web-&lt;ver&gt;-linux-arm64.tar.gz
+aionui-web-&lt;ver&gt;-linux-x86_64.tar.gz
+aionui-web-&lt;ver&gt;-win-x86_64.tar.gz
+install-web.sh
+</code></pre></div>
+
+<p>Each tarball expands into a folder with this layout:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">aionui</span><span class="o">-</span><span class="n">web</span><span class="o">/</span>
+<span class="n">├──</span><span class="w"> </span><span class="n">aionui</span><span class="o">-</span><span class="n">web</span><span class="w">              </span><span class="n">←</span><span class="w"> </span><span class="n">bun</span><span class="o">-</span><span class="n">compiled</span><span class="w"> </span><span class="n">single</span><span class="o">-</span><span class="k">file</span><span class="w"> </span><span class="kt">binary</span>
+<span class="n">├──</span><span class="w"> </span><span class="n">package</span><span class="p">.</span><span class="kt">json</span><span class="w">            </span><span class="n">←</span><span class="w"> </span><span class="n">runtime</span><span class="w"> </span><span class="k">reads</span><span class="w"> </span><span class="n n-Quoted">`version`</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="n">here</span>
+<span class="n">├──</span><span class="w"> </span><span class="n">bundled</span><span class="o">-</span><span class="n">aionui</span><span class="o">-</span><span class="n">backend</span><span class="o">/&lt;</span><span class="n">plat</span><span class="o">-</span><span class="n">arch</span><span class="o">&gt;/</span><span class="n">aionui</span><span class="o">-</span><span class="n">backend</span><span class="err">[</span><span class="p">.</span><span class="n">exe</span><span class="err">]</span>
+<span class="n">└──</span><span class="w"> </span><span class="n">static</span><span class="o">/</span><span class="w">                 </span><span class="n">←</span><span class="w"> </span><span class="n">SPA</span><span class="w"> </span><span class="n">assets</span>
+</code></pre></div>
+
+<p><strong>Install via <code>install-web.sh</code> (recommended)</strong> — handles <code>.sha256</code> verification,
+macOS <code>com.apple.quarantine</code> removal, and <code>~/.local/bin/aionui-web</code> symlink:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Install the latest release</span>
+curl<span class="w"> </span>-fsSL<span class="w"> </span>https://github.com/iOfficeAI/AionUi/releases/latest/download/install-web.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>bash
+
+<span class="c1"># Pin a specific version</span>
+curl<span class="w"> </span>-fsSL<span class="w"> </span>https://github.com/iOfficeAI/AionUi/releases/download/v2.0.0/install-web.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>bash
+
+<span class="c1"># Custom install dir</span>
+curl<span class="w"> </span>-fsSL<span class="w"> </span>.../install-web.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nv">INSTALL_DIR</span><span class="o">=</span>/opt/aionui-web<span class="w"> </span>bash
+
+<span class="c1"># See all options</span>
+curl<span class="w"> </span>-fsSL<span class="w"> </span>.../install-web.sh<span class="w"> </span>-o<span class="w"> </span>install-web.sh
+bash<span class="w"> </span>install-web.sh<span class="w"> </span>--help
+</code></pre></div>
+
+<p>After install, <code>aionui-web</code> is on <code>$PATH</code>:</p>
+<div class="codehilite"><pre><span></span><code>aionui-web<span class="w">               </span><span class="c1"># same as `aionui-web start`, default port 25808</span>
+aionui-web<span class="w"> </span>--remote<span class="w">      </span><span class="c1"># bind 0.0.0.0 for LAN clients</span>
+aionui-web<span class="w"> </span>--port<span class="w"> </span><span class="m">8080</span><span class="w">   </span><span class="c1"># custom port</span>
+aionui-web<span class="w"> </span>resetpass<span class="w">     </span><span class="c1"># reset admin password (see below)</span>
+aionui-web<span class="w"> </span>version
+aionui-web<span class="w"> </span><span class="nb">help</span>
+</code></pre></div>
+
+<p><strong>Manual tarball install</strong> (if <code>install-web.sh</code> does not fit your environment):</p>
+<blockquote>
+<p>⚠️ <strong>macOS users:</strong> if Gatekeeper blocks launch with
+<code>"aionui-web" is damaged and can't be opened</code>, clear the extracted
+folder's quarantine xattr first, then launch again from a terminal.</p>
+<p>⚠️ <strong>First launch must run from a terminal</strong> so you can see the initial
+admin password. The password is printed to stdout once; if you launched
+from Finder and missed it, run <code>./aionui-web/aionui-web resetpass</code> in a
+terminal to print a new one.</p>
+</blockquote>
+<div class="codehilite"><pre><span></span><code>tar<span class="w"> </span>-xzf<span class="w"> </span>aionui-web-2.0.0-darwin-arm64.tar.gz
+<span class="nb">cd</span><span class="w"> </span>aionui-web
+xattr<span class="w"> </span>-dr<span class="w"> </span>com.apple.quarantine<span class="w"> </span>.
+./aionui-web<span class="w">                           </span><span class="c1"># prints &quot;Generated initial admin password: …&quot;</span>
+</code></pre></div>
+
+<h3><code>bun run webui</code> from the repo</h3>
+<div class="codehilite"><pre><span></span><code>bun<span class="w"> </span>install<span class="w">             </span><span class="c1"># first time only</span>
+bun<span class="w"> </span>run<span class="w"> </span>package<span class="w">         </span><span class="c1"># builds out/renderer/ (required once)</span>
+bun<span class="w"> </span>run<span class="w"> </span>webui
+</code></pre></div>
+
+<p>Output:</p>
+<div class="codehilite"><pre><span></span><code><span class="o">[</span><span class="n">webui</span><span class="o">]</span><span class="w"> </span><span class="k">work</span><span class="w"> </span><span class="n">dir</span><span class="w">   </span><span class="err">:</span><span class="w"> </span><span class="o">/</span><span class="n">Users</span><span class="o">/</span><span class="n">you</span><span class="o">/</span><span class="p">.</span><span class="n">aionui</span><span class="o">-</span><span class="n">web</span><span class="o">-</span><span class="n">dev</span>
+<span class="o">[</span><span class="n">webui</span><span class="o">]</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="n">dir</span><span class="w"> </span><span class="err">:</span><span class="w"> </span><span class="o">/</span><span class="p">...</span><span class="o">/</span><span class="n">AionUi</span><span class="o">/</span><span class="k">out</span><span class="o">/</span><span class="n">renderer</span>
+<span class="o">[</span><span class="n">webui</span><span class="o">]</span><span class="w"> </span><span class="n">backend</span><span class="w"> </span><span class="nl">bin</span><span class="p">:</span><span class="w"> </span><span class="o">/</span><span class="n">Users</span><span class="o">/</span><span class="n">you</span><span class="o">/</span><span class="p">.</span><span class="n">cargo</span><span class="o">/</span><span class="n">bin</span><span class="o">/</span><span class="n">aionui</span><span class="o">-</span><span class="n">backend</span>
+<span class="o">[</span><span class="n">webui</span><span class="o">]</span><span class="w"> </span><span class="n">launching</span><span class="w">  </span><span class="err">:</span><span class="w"> </span><span class="n">port</span><span class="o">=</span><span class="mi">25809</span><span class="w"> </span><span class="n">allowRemote</span><span class="o">=</span><span class="k">false</span>
+<span class="p">...</span>
+<span class="n">AionUi</span><span class="w"> </span><span class="n">WebUI</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">ready</span>
+<span class="w">  </span><span class="k">Local</span><span class="w">  </span><span class="err">:</span><span class="w"> </span><span class="nl">http</span><span class="p">:</span><span class="o">//</span><span class="mf">127.0.0.1</span><span class="err">:</span><span class="mi">25809</span>
+
+<span class="n">Initial</span><span class="w"> </span><span class="k">admin</span><span class="w"> </span><span class="nl">password</span><span class="p">:</span><span class="w"> </span><span class="o">&lt;</span><span class="mi">12</span><span class="o">-</span><span class="nc">char</span><span class="w"> </span><span class="n">random</span><span class="o">&gt;</span>
+<span class="p">(</span><span class="n">change</span><span class="w"> </span><span class="n">it</span><span class="w"> </span><span class="k">after</span><span class="w"> </span><span class="k">first</span><span class="w"> </span><span class="n">login</span><span class="p">)</span>
+</code></pre></div>
+
+<h3>CLI flags</h3>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Env</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--port &lt;n&gt;</code></td>
+<td><code>AIONUI_PORT</code> / <code>PORT</code></td>
+<td><code>25808</code> prod / <code>25809</code> dev / <code>25810</code> multi-instance dev</td>
+<td>Listen port.</td>
+</tr>
+<tr>
+<td><code>--remote</code></td>
+<td><code>AIONUI_ALLOW_REMOTE</code> / <code>AIONUI_REMOTE</code> = <code>1</code>, or <code>AIONUI_HOST</code> = <code>0.0.0.0</code></td>
+<td>off (localhost only)</td>
+<td>Bind to <code>0.0.0.0</code> so LAN clients can connect.</td>
+</tr>
+<tr>
+<td><code>--data-dir &lt;path&gt;</code></td>
+<td><code>AIONUI_DATA_DIR</code></td>
+<td><code>~/.aionui-web[-dev[-2]]</code></td>
+<td>Work directory — SQLite DB, <code>webui.config.json</code>, <code>logs/</code>, chat history.</td>
+</tr>
+<tr>
+<td>—</td>
+<td><code>AIONUI_LOG_DIR</code></td>
+<td><code>&lt;data-dir&gt;/logs</code></td>
+<td>Override backend log directory.</td>
+</tr>
+<tr>
+<td>—</td>
+<td><code>AIONUI_STATIC_DIR</code></td>
+<td><code>&lt;repo&gt;/out/renderer</code></td>
+<td>Override the directory served as static assets. Useful for running a prebuilt renderer from a different location.</td>
+</tr>
+<tr>
+<td>—</td>
+<td><code>AIONUI_BACKEND_BIN</code></td>
+<td><code>resources/bundled-aionui-backend/&lt;plat&gt;-&lt;arch&gt;/aionui-backend</code> → <code>$PATH</code> lookup</td>
+<td>Absolute path to the <code>aionui-backend</code> binary.</td>
+</tr>
+<tr>
+<td>—</td>
+<td><code>NODE_ENV=production</code></td>
+<td>—</td>
+<td>Switches the default data dir to <code>~/.aionui-web</code> (no <code>-dev</code> suffix) and the default port to <code>25808</code>.</td>
+</tr>
+<tr>
+<td>—</td>
+<td><code>AIONUI_MULTI_INSTANCE=1</code></td>
+<td>—</td>
+<td>Dev-only second instance. Work dir <code>~/.aionui-web-dev-2</code>, port <code>25810</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3>Resetting the password standalone</h3>
+<p>Tarball (packaged <code>aionui-web</code> binary):</p>
+<div class="codehilite"><pre><span></span><code>aionui-web<span class="w"> </span>resetpass<span class="w">                        </span><span class="c1"># default ~/.aionui-web</span>
+aionui-web<span class="w"> </span>resetpass<span class="w"> </span>--data-dir<span class="w"> </span>/path<span class="w">       </span><span class="c1"># explicit work dir</span>
+<span class="nv">AIONUI_DATA_DIR</span><span class="o">=</span>/path<span class="w"> </span>aionui-web<span class="w"> </span>resetpass<span class="w">  </span><span class="c1"># env equivalent</span>
+</code></pre></div>
+
+<p>In-repo dev (<code>scripts/webui.ts</code> launcher):</p>
+<div class="codehilite"><pre><span></span><code>bun<span class="w"> </span>run<span class="w"> </span>resetpass<span class="w">                        </span><span class="c1"># default ~/.aionui-web-dev</span>
+bun<span class="w"> </span>run<span class="w"> </span>resetpass<span class="w"> </span>--data-dir<span class="w"> </span>/path<span class="w">       </span><span class="c1"># explicit work dir</span>
+<span class="nv">AIONUI_DATA_DIR</span><span class="o">=</span>/path<span class="w"> </span>bun<span class="w"> </span>run<span class="w"> </span>resetpass<span class="w">  </span><span class="c1"># env equivalent</span>
+</code></pre></div>
+
+<p>Either form prints a new random 12-char password and rotates the stored
+bcrypt hash and session secret so any active browser sessions are invalidated.</p>
+<h3>Sharing data between modes</h3>
+<p>By default, standalone and desktop-bundled WebUI <strong>don't share data</strong>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Desktop-bundled</th>
+<th>Standalone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Default work dir (macOS)</td>
+<td><code>~/.aionui[-dev]</code> → <code>~/Library/Application Support/AionUi[-Dev]/aionui</code></td>
+<td><code>~/.aionui-web[-dev]</code></td>
+</tr>
+<tr>
+<td>Default work dir (Linux)</td>
+<td><code>~/.aionui[-dev]</code> → <code>~/.config/AionUi[-Dev]/aionui</code></td>
+<td><code>~/.aionui-web[-dev]</code></td>
+</tr>
+<tr>
+<td>Default work dir (Windows)</td>
+<td><code>%APPDATA%\AionUi[-Dev]\aionui</code></td>
+<td><code>%USERPROFILE%\.aionui-web[-dev]</code></td>
+</tr>
+</tbody>
+</table>
+<p>To share — opt-in, one side points at the other's directory:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Standalone reads the desktop&#39;s DB (after you&#39;ve opened the desktop app once</span>
+<span class="c1"># so the symlink is created):</span>
+bun<span class="w"> </span>run<span class="w"> </span>webui<span class="w"> </span>--data-dir<span class="w"> </span>~/.aionui-dev
+
+<span class="c1"># Or the other way: make the desktop use a custom path you already have.</span>
+<span class="c1"># (Not recommended — the desktop app&#39;s resolver expects the CLI-safe symlink</span>
+<span class="c1"># structure on macOS to keep CLI tools off paths with spaces.)</span>
+</code></pre></div>
+
+<blockquote>
+<p>On macOS the desktop-bundled mode creates <code>~/.aionui[-dev]</code> as a symlink to
+avoid CLI tools choking on spaces in <code>Application Support</code>. If you run
+standalone WebUI <strong>before</strong> ever installing the desktop app, the standalone
+launcher deliberately uses <code>~/.aionui-web*</code> (not <code>~/.aionui*</code>) so it can't
+accidentally occupy the symlink location with a real directory and break a
+future desktop install. See the comment block in <code>scripts/webui.ts</code> for the
+full rationale.</p>
+</blockquote>
+<hr />
+<h2>Authentication</h2>
+<h3>Initial credentials</h3>
+<p>On first launch each WebUI instance creates an admin user with:</p>
+<ul>
+<li><strong>Username:</strong> <code>admin</code></li>
+<li><strong>Password:</strong> random 12-character alphanumeric, printed to the console</li>
+</ul>
+<p>The password is also shown in the desktop settings page until you copy it the
+first time; after that it's masked.</p>
+<h3>Security features</h3>
+<ul>
+<li><strong>Password hashing:</strong> <code>bcrypt</code> (10 salt rounds, matches the legacy
+  webserver).</li>
+<li><strong>Session cookie:</strong> <code>aionui-session</code>, HMAC-SHA256 signed opaque token,
+  <code>HttpOnly</code>, <code>SameSite=Strict</code> for local bind, <code>SameSite=Lax</code> for <code>--remote</code>.</li>
+<li><strong>Session TTL:</strong> 24 hours.</li>
+<li><strong>Rate limit on login:</strong> 5 attempts per 15 minutes per IP.</li>
+<li><strong>CSRF:</strong> session cookie is <code>HttpOnly</code> + <code>SameSite</code>; login endpoint also
+  carries a CSRF cookie pair set by the renderer.</li>
+<li><strong>Password reset rotates the session secret</strong>, invalidating all existing
+  tokens.</li>
+</ul>
+<h3>Single-user only (for now)</h3>
+<p>WebUI ships with one user, <code>admin</code>. Multi-user support is planned but not in
+the current release. The <code>username</code> argument to <code>--resetpass</code> is reserved for
+forward compatibility — today it is always <code>admin</code>.</p>
+<h3>Changing the password in the browser</h3>
+<p>After logging in, open the Settings → WebUI page in the browser UI. You can:</p>
+<ul>
+<li>See and copy the current password (once; then masked).</li>
+<li>Click <strong>Reset</strong> to generate a new random password.</li>
+<li>Click <strong>Change</strong> to set a password of your choice (minimum 8 characters).</li>
+</ul>
+<p>Any of these actions invalidates existing session tokens. You'll have to log
+back in.</p>
+<h3>Changing the password via CLI</h3>
+<p>Desktop-bundled:</p>
+<div class="codehilite"><pre><span></span><code>:: Windows
+AionUi.exe --resetpass
+&quot;C:\Program Files\AionUi\AionUi.exe&quot; --resetpass
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="c1"># macOS</span>
+/Applications/AionUi.app/Contents/MacOS/AionUi<span class="w"> </span>--resetpass
+
+<span class="c1"># Linux</span>
+AionUi<span class="w"> </span>--resetpass
+</code></pre></div>
+
+<p>Standalone (tarball):</p>
+<div class="codehilite"><pre><span></span><code>aionui-web<span class="w"> </span>resetpass
+aionui-web<span class="w"> </span>resetpass<span class="w"> </span>--data-dir<span class="w"> </span>/custom/work/dir
+</code></pre></div>
+
+<p>Standalone (in-repo dev):</p>
+<div class="codehilite"><pre><span></span><code>bun<span class="w"> </span>run<span class="w"> </span>resetpass
+bun<span class="w"> </span>run<span class="w"> </span>resetpass<span class="w"> </span>--data-dir<span class="w"> </span>/custom/work/dir
+</code></pre></div>
+
+<p>Either form prints the new password on stdout. <strong>Copy it immediately</strong> — it
+is never stored in plaintext.</p>
+<hr />
+<h2>Channels (Telegram / Lark / WeCom / ...)</h2>
+<p>The WebUI settings page has a <strong>Channels</strong> section that lets you connect
+AionUi to external chat platforms (Telegram, Lark, WeCom, DingTalk, etc.).
+This is independent of WebUI mode — channels work whether you're using the
+desktop window, the browser UI, or both.</p>
+<ol>
+<li>Settings → WebUI → scroll to <strong>Channels</strong>.</li>
+<li><strong>Add Channel</strong> → pick the platform.</li>
+<li>Provide the platform-specific credentials (bot token, webhook URL, app ID,
+   etc.).</li>
+<li>Once connected, you can chat with your AionUi agents from that platform.</li>
+</ol>
+<p>Channels are optional. Skip if you only need the browser UI.</p>
+<hr />
+<h2>Server deployment</h2>
+<p>Run AionUi as a background service that auto-restarts and survives reboots.</p>
+<h3>Linux — systemd (recommended)</h3>
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/systemd/system/aionui-webui.service
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="k">[Unit]</span>
+<span class="na">Description</span><span class="o">=</span><span class="s">AionUi WebUI Service</span>
+<span class="na">After</span><span class="o">=</span><span class="s">network.target</span>
+
+<span class="k">[Service]</span>
+<span class="na">Type</span><span class="o">=</span><span class="s">simple</span>
+<span class="na">User</span><span class="o">=</span><span class="s">YOUR_USERNAME</span>
+<span class="na">WorkingDirectory</span><span class="o">=</span><span class="s">/home/YOUR_USERNAME</span>
+<span class="na">ExecStart</span><span class="o">=</span><span class="s">/usr/bin/AionUi --webui --remote</span>
+<span class="na">Restart</span><span class="o">=</span><span class="s">on-failure</span>
+<span class="na">RestartSec</span><span class="o">=</span><span class="s">10</span>
+<span class="c1"># Uncomment if running as root:</span>
+<span class="c1"># ExecStart=/usr/bin/AionUi --webui --remote --no-sandbox</span>
+<span class="c1"># User=root</span>
+<span class="c1"># Environment=&quot;AIONUI_PORT=8080&quot;   # custom port</span>
+
+<span class="k">[Install]</span>
+<span class="na">WantedBy</span><span class="o">=</span><span class="s">multi-user.target</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
+sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>aionui-webui.service
+sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>aionui-webui.service
+sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>aionui-webui.service
+</code></pre></div>
+
+<p>Management:</p>
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>journalctl<span class="w"> </span>-u<span class="w"> </span>aionui-webui.service<span class="w"> </span>-f<span class="w">      </span><span class="c1"># follow logs</span>
+sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>aionui-webui.service<span class="w">      </span><span class="c1"># restart</span>
+sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>aionui-webui.service<span class="w">         </span><span class="c1"># stop</span>
+</code></pre></div>
+
+<p>Get the access URL:</p>
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>journalctl<span class="w"> </span>-u<span class="w"> </span>aionui-webui.service<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s2">&quot;WebUI&quot;</span>
+</code></pre></div>
+
+<h3>Linux — systemd for standalone <code>bun run webui</code></h3>
+<p>If you prefer to run the standalone host from a Git checkout on a server
+(e.g. inside a container):</p>
+<div class="codehilite"><pre><span></span><code><span class="k">[Service]</span>
+<span class="na">Type</span><span class="o">=</span><span class="s">simple</span>
+<span class="na">User</span><span class="o">=</span><span class="s">aionui</span>
+<span class="na">WorkingDirectory</span><span class="o">=</span><span class="s">/srv/AionUi</span>
+<span class="na">ExecStart</span><span class="o">=</span><span class="s">/usr/local/bin/bun run webui --remote --port 8080</span>
+<span class="na">Environment</span><span class="o">=</span><span class="s">&quot;AIONUI_DATA_DIR=/srv/aionui-data&quot;</span>
+<span class="na">Environment</span><span class="o">=</span><span class="s">&quot;AIONUI_BACKEND_BIN=/usr/local/bin/aionui-backend&quot;</span>
+<span class="na">Restart</span><span class="o">=</span><span class="s">on-failure</span>
+<span class="na">RestartSec</span><span class="o">=</span><span class="s">10</span>
+</code></pre></div>
+
+<h3>macOS — LaunchAgent</h3>
+<p><code>~/Library/LaunchAgents/com.aionui.webui.plist</code>:</p>
+<div class="codehilite"><pre><span></span><code><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;</span>
+<span class="cp">&lt;!DOCTYPE plist PUBLIC &quot;-//Apple//DTD PLIST 1.0//EN&quot; &quot;http://www.apple.com/DTDs/PropertyList-1.0.dtd&quot;&gt;</span>
+<span class="nt">&lt;plist</span><span class="w"> </span><span class="na">version=</span><span class="s">&quot;1.0&quot;</span><span class="nt">&gt;</span>
+<span class="nt">&lt;dict&gt;</span>
+<span class="w">  </span><span class="nt">&lt;key&gt;</span>Label<span class="nt">&lt;/key&gt;</span>
+<span class="w">  </span><span class="nt">&lt;string&gt;</span>com.aionui.webui<span class="nt">&lt;/string&gt;</span>
+<span class="w">  </span><span class="nt">&lt;key&gt;</span>ProgramArguments<span class="nt">&lt;/key&gt;</span>
+<span class="w">  </span><span class="nt">&lt;array&gt;</span>
+<span class="w">    </span><span class="nt">&lt;string&gt;</span>/Applications/AionUi.app/Contents/MacOS/AionUi<span class="nt">&lt;/string&gt;</span>
+<span class="w">    </span><span class="nt">&lt;string&gt;</span>--webui<span class="nt">&lt;/string&gt;</span>
+<span class="w">    </span><span class="nt">&lt;string&gt;</span>--remote<span class="nt">&lt;/string&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/array&gt;</span>
+<span class="w">  </span><span class="nt">&lt;key&gt;</span>RunAtLoad<span class="nt">&lt;/key&gt;</span>
+<span class="w">  </span><span class="nt">&lt;true/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;key&gt;</span>KeepAlive<span class="nt">&lt;/key&gt;</span>
+<span class="w">  </span><span class="nt">&lt;true/&gt;</span>
+<span class="nt">&lt;/dict&gt;</span>
+<span class="nt">&lt;/plist&gt;</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>launchctl<span class="w"> </span>load<span class="w"> </span>~/Library/LaunchAgents/com.aionui.webui.plist
+launchctl<span class="w"> </span>start<span class="w"> </span>com.aionui.webui
+</code></pre></div>
+
+<hr />
+<h2>Troubleshooting</h2>
+<h3>Port already in use</h3>
+<p>The launcher does not automatically pick a free port. Use <code>--port</code> or
+<code>$AIONUI_PORT</code>:</p>
+<div class="codehilite"><pre><span></span><code>AionUi<span class="w"> </span>--webui<span class="w"> </span>--port<span class="w"> </span><span class="m">8080</span>
+<span class="c1"># or</span>
+bun<span class="w"> </span>run<span class="w"> </span>webui<span class="w"> </span>--port<span class="w"> </span><span class="m">8080</span>
+</code></pre></div>
+
+<h3>Can't reach the UI from the browser</h3>
+<ol>
+<li>Is the process actually listening?
+   <code>bash
+   lsof -i :25808 -iTCP -sTCP:LISTEN
+   netstat -an | grep 25808</code></li>
+<li>Try another browser; clear cache (<code>Ctrl/Cmd + Shift + Delete</code>).</li>
+<li>If you're on LAN, make sure you started with <code>--remote</code> or the "Allow
+   LAN Access" toggle.</li>
+<li>Check that your firewall isn't blocking the port (see below).</li>
+</ol>
+<h3>Firewall</h3>
+<p><strong>Windows (PowerShell as admin):</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="nb">New-NetFirewallRule</span> <span class="n">-DisplayName</span> <span class="s2">&quot;AionUi WebUI&quot;</span> <span class="n">-Direction</span> <span class="n">Inbound</span> <span class="p">`</span>
+  <span class="n">-Protocol</span> <span class="n">TCP</span> <span class="n">-LocalPort</span> <span class="n">25808</span> <span class="n">-Action</span> <span class="n">Allow</span>
+</code></pre></div>
+
+<p><strong>Linux (UFW):</strong></p>
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="m">25808</span>/tcp
+</code></pre></div>
+
+<p><strong>macOS:</strong> System Settings → Network → Firewall → Options → add the AionUi
+binary to the allow list.</p>
+<h3>Locating AionUi</h3>
+<div class="codehilite"><pre><span></span><code>:: Windows
+where AionUi.exe
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="c1"># macOS</span>
+mdfind<span class="w"> </span>-name<span class="w"> </span>AionUi.app
+
+<span class="c1"># Linux</span>
+which<span class="w"> </span>AionUi
+find<span class="w"> </span>/<span class="w"> </span>-name<span class="w"> </span>AionUi<span class="w"> </span><span class="m">2</span>&gt;/dev/null
+</code></pre></div>
+
+<h3>Viewing logs</h3>
+<p>Desktop-bundled WebUI:</p>
+<ul>
+<li>macOS: <code>~/Library/Logs/AionUi/</code></li>
+<li>Linux: <code>~/.config/AionUi/logs/</code> (or systemd journal if managed by systemd)</li>
+<li>Windows: <code>%APPDATA%\AionUi\logs\</code></li>
+</ul>
+<p>Standalone:</p>
+<div class="codehilite"><pre><span></span><code>bun<span class="w"> </span>run<span class="w"> </span>webui<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span>/tmp/aionui-webui.log
+</code></pre></div>
+
+<p>Log directory is <code>$AIONUI_DATA_DIR/logs</code> (or <code>$AIONUI_LOG_DIR</code> if set).</p>
+<h3><code>/api/system/info</code> reports a weird path</h3>
+<p><code>/api/system/info</code> returns the backend's view of <code>work_dir</code> / <code>cache_dir</code> /
+<code>log_dir</code>. Expected values:</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th><code>work_dir</code></th>
+<th><code>cache_dir</code></th>
+<th><code>log_dir</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Desktop-bundled (any path)</td>
+<td><code>~/.aionui[-dev]</code> (symlink on macOS)</td>
+<td><code>~/.aionui-config[-dev]</code></td>
+<td>Platform logs dir</td>
+</tr>
+<tr>
+<td>Standalone</td>
+<td><code>&lt;--data-dir&gt;</code> (default <code>~/.aionui-web[-dev]</code>)</td>
+<td>same</td>
+<td><code>&lt;work-dir&gt;/logs</code></td>
+</tr>
+</tbody>
+</table>
+<p>If a desktop-bundled WebUI instead reports the literal
+<code>~/Library/Application Support/AionUi-Dev</code> with spaces, CLI tools (claude,
+gemini, qwen) inside the backend may fail to start. This is a symlink
+corruption; see <a href="#corrupted-cli-safe-symlink.html">Corrupted CLI-safe symlink</a>.</p>
+<h3>Corrupted CLI-safe symlink</h3>
+<p>On macOS, the desktop app creates <code>~/.aionui[-dev]</code> as a symlink to
+<code>~/Library/Application Support/AionUi[-Dev]/aionui</code> so agents don't choke on
+spaces in the path.</p>
+<p>If that symlink gets replaced with a real directory (for instance, an older
+build of the standalone launcher that defaulted to the same location), the
+desktop app falls back to the space-containing path and agent spawn starts
+to fail. Fix:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 1. Quit the desktop app completely.</span>
+<span class="c1"># 2. Move aside any local data.</span>
+mv<span class="w"> </span>~/.aionui-dev<span class="w"> </span>~/.aionui-dev.bak-<span class="k">$(</span>date<span class="w"> </span>+%Y%m%d<span class="k">)</span>
+<span class="c1"># 3. Relaunch the desktop app — it will recreate the symlink on startup.</span>
+</code></pre></div>
+
+<p>If you have unique data under the moved-aside directory, merge it into
+<code>~/Library/Application Support/AionUi-Dev/aionui/</code> before removing the
+backup.</p>
+<h3>ACP <code>initialize</code> handshake times out after 30 s</h3>
+<p>The backend spawns per-conversation CLI processes (claude / gemini / codex /
+qwen / ...) through the ACP protocol. If they can't start, the first prompt
+times out with a 502.</p>
+<p>Most common cause: the CLI isn't on the process's <code>PATH</code>. Standalone mode
+now prepends every <code>~/.nvm/versions/node/*/bin</code> directory to <code>PATH</code> before
+spawning the backend; if you've installed a CLI under a different Node
+version, make sure that version's <code>bin/</code> is on <code>PATH</code> (the desktop app
+already does this).</p>
+<p>If you see this in the backend log:</p>
+<div class="codehilite"><pre><span></span><code><span class="nv">Superset</span>:<span class="w"> </span><span class="nv">gemini</span><span class="w"> </span><span class="nv">not</span><span class="w"> </span><span class="nv">found</span><span class="w"> </span><span class="nv">in</span><span class="w"> </span><span class="nv">PATH</span>.<span class="w"> </span><span class="nv">Install</span><span class="w"> </span><span class="nv">it</span><span class="w"> </span><span class="nv">and</span><span class="w"> </span><span class="nv">ensure</span><span class="w"> </span><span class="nv">it</span><span class="w"> </span><span class="nv">is</span><span class="w"> </span><span class="nv">on</span><span class="w"> </span><span class="nv">PATH</span>,<span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="nv">retry</span>.
+</code></pre></div>
+
+<p>that's the <code>~/.superset/bin</code> wrapper bailing. Point <code>PATH</code> at the real CLI
+before <code>~/.superset/bin</code>, or reinstall the CLI.</p>
+<hr />
+<h2>Command line options summary</h2>
+<p>Desktop-bundled (<code>AionUi</code> binary):</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--webui</code></td>
+<td>Start in WebUI mode (no window)</td>
+</tr>
+<tr>
+<td><code>--remote</code></td>
+<td>Bind to <code>0.0.0.0</code> so LAN clients can connect</td>
+</tr>
+<tr>
+<td><code>--port &lt;n&gt;</code> / <code>--webui-port &lt;n&gt;</code></td>
+<td>Override the listen port</td>
+</tr>
+<tr>
+<td><code>--resetpass [username]</code></td>
+<td>Reset the admin password</td>
+</tr>
+<tr>
+<td><code>--no-sandbox</code></td>
+<td>Disable Chromium sandbox (required for root Linux and Termux)</td>
+</tr>
+</tbody>
+</table>
+<p>Standalone (<code>bun run webui</code> / <code>aionui-web</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Option / Env</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--port &lt;n&gt;</code> / <code>$AIONUI_PORT</code></td>
+<td>Override the listen port</td>
+</tr>
+<tr>
+<td><code>--remote</code> / <code>$AIONUI_ALLOW_REMOTE=1</code></td>
+<td>Bind to <code>0.0.0.0</code></td>
+</tr>
+<tr>
+<td><code>$AIONUI_HOST=0.0.0.0</code></td>
+<td>Alternate way to enable LAN bind</td>
+</tr>
+<tr>
+<td><code>--data-dir &lt;path&gt;</code> / <code>$AIONUI_DATA_DIR</code></td>
+<td>Override the work directory</td>
+</tr>
+<tr>
+<td><code>$AIONUI_LOG_DIR</code></td>
+<td>Override the log directory</td>
+</tr>
+<tr>
+<td><code>$AIONUI_STATIC_DIR</code></td>
+<td>Override the directory served as static assets</td>
+</tr>
+<tr>
+<td><code>$AIONUI_BACKEND_BIN</code></td>
+<td>Absolute path to the backend binary</td>
+</tr>
+<tr>
+<td><code>$NODE_ENV=production</code></td>
+<td>Switch to production defaults</td>
+</tr>
+<tr>
+<td><code>$AIONUI_MULTI_INSTANCE=1</code></td>
+<td>Use a second isolated dev instance</td>
+</tr>
+</tbody>
+</table>
+<p>Resetpass CLI (standalone):</p>
+<table>
+<thead>
+<tr>
+<th>Option / Env</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[username]</code></td>
+<td>Positional, reserved (always <code>admin</code>)</td>
+</tr>
+<tr>
+<td><code>--data-dir &lt;path&gt;</code> / <code>$AIONUI_DATA_DIR</code></td>
+<td>Which work directory to reset the password in</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Best practices</h2>
+<h3>Development</h3>
+<ul>
+<li>Use <code>bun start</code> + the settings toggle for the normal dev loop; data stays
+  in <code>~/.aionui-dev</code>.</li>
+<li>Use <code>bun run webui</code> for a second, isolated instance you can point at
+  disposable data (<code>--data-dir /tmp/aionui-scratch</code>).</li>
+</ul>
+<h3>Production</h3>
+<ul>
+<li>Always run behind a firewall rule or VPN unless the LAN is fully trusted.</li>
+<li>Put the service under systemd / LaunchAgent so it restarts automatically.</li>
+<li>Rotate the admin password periodically (<code>--resetpass</code>).</li>
+<li>Keep AionUi updated — security fixes do land in regular releases.</li>
+</ul>
+<h3>LAN</h3>
+<ul>
+<li><code>--remote</code> only after you've verified the network is trusted.</li>
+<li>Phones on iOS: pin the page URL to the home screen for a PWA-style icon.</li>
+</ul>
+<hr />
+<h2>Related resources</h2>
+<ul>
+<li><a href="https://github.com/iOfficeAI/AionUi/wiki/Getting-Started">Getting Started</a></li>
+<li><a href="https://github.com/iOfficeAI/AionUi/wiki/LLM-Configuration">LLM Configuration</a></li>
+<li><a href="https://github.com/iOfficeAI/AionUi/wiki/ACP-Setup">Multi-Agent (ACP) Setup</a></li>
+<li><a href="https://github.com/iOfficeAI/AionUi/wiki/MCP-Configuration-Guide">MCP Configuration</a></li>
+<li><a href="https://github.com/iOfficeAI/AionUi/wiki/Remote-Internet-Access-Guide">Remote Internet Access Tutorial</a></li>
+<li><a href="https://github.com/iOfficeAI/AionUi/wiki/FAQ">FAQ</a></li>
+</ul>
+  </div>
+</div>
+</body>
+</html>

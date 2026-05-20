@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AionUi WebUI 配置指南 — AionUI Wiki</title>
+<style>
+:root {
+  --bg: #f8f9fa;
+  --sidebar-bg: #1a1d23;
+  --sidebar-text: #c9cdd4;
+  --sidebar-hover: #2d323c;
+  --sidebar-active: #3b82f6;
+  --content-bg: #ffffff;
+  --text: #1f2937;
+  --text-light: #6b7280;
+  --border: #e5e7eb;
+  --accent: #3b82f6;
+  --accent-light: #eff6ff;
+  --code-bg: #f1f5f9;
+  --header-height: 56px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+/* Header */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--header-height);
+  background: var(--sidebar-bg); color: white; z-index: 100;
+  display: flex; align-items: center; padding: 0 20px;
+  gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.header h1 { font-size: 18px; font-weight: 600; }
+.header .subtitle { font-size: 13px; color: #9ca3af; }
+.header .lang-switch { margin-left: auto; }
+.header .lang-switch a {
+  color: #9ca3af; font-size: 13px; padding: 4px 10px; border-radius: 4px;
+  background: rgba(255,255,255,0.08);
+}
+/* Sidebar */
+.sidebar {
+  position: fixed; top: var(--header-height); left: 0; bottom: 0; width: 260px;
+  background: var(--sidebar-bg); overflow-y: auto; z-index: 50;
+  padding: 12px 0;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+.sidebar .section { padding: 8px 16px 4px; font-size: 11px; text-transform: uppercase; color: #6b7280; letter-spacing: 0.05em; font-weight: 600; }
+.sidebar a {
+  display: block; padding: 6px 16px 6px 20px; color: var(--sidebar-text);
+  font-size: 14px; border-left: 3px solid transparent;
+  transition: all 0.15s; text-decoration: none;
+}
+.sidebar a:hover { background: var(--sidebar-hover); color: white; }
+.sidebar a.active { background: rgba(59,130,246,0.1); color: white; border-left-color: var(--sidebar-active); }
+/* Main content */
+.content {
+  margin-left: 260px; margin-top: var(--header-height);
+  padding: 40px 48px; max-width: 900px;
+}
+.content-inner {
+  background: var(--content-bg); border-radius: 8px;
+  padding: 40px 48px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.content h1 { font-size: 28px; font-weight: 700; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.content h2 { font-size: 22px; font-weight: 600; margin-top: 32px; margin-bottom: 12px; }
+.content h3 { font-size: 18px; font-weight: 600; margin-top: 24px; margin-bottom: 8px; }
+.content p { margin-bottom: 16px; }
+.content ul, .content ol { margin-bottom: 16px; padding-left: 24px; }
+.content li { margin-bottom: 4px; }
+.content table { border-collapse: collapse; width: 100%; margin-bottom: 16px; font-size: 14px; }
+.content th, .content td { padding: 8px 12px; border: 1px solid var(--border); text-align: left; }
+.content th { background: var(--accent-light); font-weight: 600; }
+.content code { background: var(--code-bg); padding: 2px 6px; border-radius: 3px; font-size: 13px; font-family: 'SF Mono', 'Fira Code', monospace; }
+.content pre { background: var(--code-bg); padding: 16px; border-radius: 6px; overflow-x: auto; margin-bottom: 16px; }
+.content pre code { background: none; padding: 0; }
+.content blockquote { border-left: 4px solid var(--accent); padding: 8px 16px; margin-bottom: 16px; background: var(--accent-light); border-radius: 0 4px 4px 0; }
+.content hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .content { margin-left: 0; padding: 16px; }
+  .content-inner { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>AionUI Wiki</h1>
+  <span class="subtitle">AionUI 官方文档镜像 — AI Agent 协作平台</span>
+  <div class="lang-switch">
+    <a href="index.html">English</a> <a href="index-zh.html">简体中文</a>
+  </div>
+</div>
+<div class="sidebar">
+  <div class="section">📖 Wiki Pages</div>
+  <div class="section" style="color:#3b82f6;">中文</div>
+<a href="ACP-Setup-Chinese.html">🤖 AionUi 多Agent模式配置教程</a>
+<a href="AI-Assistants-Ecosystem-Guide-Chinese.html">🛠️ AionUi AI 助手与技能生态指南</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide-Chinese.html">AionUi 图像处理工具模型配置指南</a>
+<a href="Assistant-Configuration-Guide-Chinese.html">🤖 AionUi 助手配置指南</a>
+<a href="Configuration-Guides-Chinese.html">📚 AionUi 配置与使用教程</a>
+<a href="DingTalk-Bot-Setup-Guide-Chinese.html">🤖 钉钉机器人创建指南</a>
+<a href="FAQ-Chinese.html">❓ AionUi 常见问题解答</a>
+<a href="Getting-Started-Chinese.html">🚀 AionUi 快速入门指南</a>
+<a href="Home-Chinese.html">AionUi Wiki</a>
+<a href="LLM-Configuration-Chinese.html">⚙️ AionUi 大模型配置教程</a>
+<a href="MCP-Configuration-Guide-Chinese.html">🔌 AionUi MCP 配置教程</a>
+<a href="Preview-Panel-Guide-Chinese.html">📄 AionUi 预览面板指南</a>
+<a href="Remote-Agent-Guide-Chinese.html">🌐 远程 Agent 配置教程</a>
+<a href="Remote-Internet-Access-Guide-Chinese.html">🌐 AionUi 远程外网连接教程</a>
+<a href="Scheduled-Tasks-Guide-Chinese.html">⏰ AionUi 定时任务指南</a>
+<a href="Use-Cases-Overview-Chinese.html">🎯 应用案例库</a>
+<a href="WebUI-Configuration-Guide-Chinese-v2.html">AionUi WebUI 配置指南（v2.0.0+）</a>
+<a href="WebUI-Configuration-Guide-Chinese.html" class="active">AionUi WebUI 配置指南</a>
+<div class="section" style="margin-top:12px;color:#6b7280;">English</div>
+<a href="ACP-Setup.html">🤖 AionUi Multi-Agent Mode Configuration Tutorial</a>
+<a href="AI-Assistants-Ecosystem-Guide.html">🛠️ AionUi AI Assistants &amp; Skills Ecosystem Guide</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide.html">AionUi Image Generation Tool Model Configuration Guide</a>
+<a href="Assistant-Configuration-Guide.html">🤖 AionUi Assistant Configuration Guide</a>
+<a href="Configuration-Guides.html">📚 AionUi Configuration &amp; Usage Guides</a>
+<a href="DingTalk-Bot-Setup-Guide.html">🤖 DingTalk Bot Setup Guide</a>
+<a href="FAQ.html">❓ AionUi Frequently Asked Questions</a>
+<a href="Getting-Started.html">🚀 AionUi Quick Start Guide</a>
+<a href="Home.html">AionUi Wiki</a>
+<a href="LLM-Configuration.html">⚙️ AionUi LLM Configuration Tutorial</a>
+<a href="MCP-Configuration-Guide.html">🔌 AionUi MCP Configuration Guide</a>
+<a href="Preview-Panel-Guide.html">📄 AionUi Preview Panel Guide</a>
+<a href="Remote-Agent-Guide.html">🌐 Remote Agent Configuration Guide</a>
+<a href="Remote-Internet-Access-Guide.html">🌐 AionUi Remote Internet Access Tutorial</a>
+<a href="Scheduled-Tasks-Guide.html">⏰ AionUi Scheduled Tasks Guide</a>
+<a href="Use-Cases-Overview.html">🎯 Application Use Cases</a>
+<a href="WebUI-Configuration-Guide-v2.html">AionUi WebUI Configuration Guide (v2.0.0+)</a>
+<a href="WebUI-Configuration-Guide.html">AionUi WebUI Configuration Guide</a>
+</div>
+<div class="content">
+  <div class="content-inner">
+<h1>AionUi WebUI 配置指南</h1>
+<p><a href="WebUI-Configuration-Guide.html">English</a> | <strong><a href="WebUI-Configuration-Guide-Chinese.html">简体中文</a></strong></p>
+<p>本文档适用于 <strong>AionUi <code>v2.0.0</code> 及之后版本</strong>。如果你使用的是更早版本，请查看<a href="WebUI-Configuration-Guide-Chinese-Legacy.html">旧版指南</a>。</p>
+<p>本指南介绍如何启动、配置和保护 AionUi 的 WebUI —— 可以作为桌面应用的附属模式
+运行,也可以在没有桌面环境的服务器 / 容器上独立运行。</p>
+<h2>我在哪种模式下?</h2>
+<p>WebUI 有两种完全不同的形态,<strong>默认不共享数据</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>启动方式</th>
+<th>数据目录</th>
+<th>使用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>桌面内置 WebUI</strong></td>
+<td>已安装的 <code>AionUi</code> 应用(<code>AionUi --webui</code>、桌面窗口里的设置开关,或设置页 WebUI 开关)</td>
+<td>与桌面应用相同的 <code>userData</code>,通过 <code>$HOME</code> 下的 CLI 安全软链访问(<code>~/.aionui</code> / <code>~/.aionui-dev</code>)</td>
+<td>你希望一个 AionUi 实例既能从桌面窗口打开,又能通过浏览器(同网段手机、另一块屏幕等)访问。三条桌面路径——纯 IPC、桌面开启 WebUI、<code>--webui</code> 无头——共享同一个 SQLite 数据库、计划任务、会话和管理员密码。</td>
+</tr>
+<tr>
+<td><strong>独立 WebUI(<code>aionui-web</code>)</strong></td>
+<td>仓库里 <code>bun run webui</code>,或发布包里的 <code>aionui-web</code> CLI tarball</td>
+<td>默认 <code>~/.aionui-web[-dev[-2]]</code>,<strong>绝不</strong>指向桌面应用的 userData</td>
+<td>无头 Linux/macOS/Windows(服务器、容器、Termux)。无需安装 Electron 桌面应用。</td>
+</tr>
+</tbody>
+</table>
+<p>想让两种模式共享数据,用 <code>--data-dir</code> 显式指向桌面的目录 —— 详见
+<a href="#两种模式间共享数据.html">两种模式间共享数据</a>。</p>
+<hr />
+<h2>使用场景(点击跳转)</h2>
+<p>根据你的使用场景选择:</p>
+<ul>
+<li><strong><a href="#跨网络访问.html">跨网络访问</a></strong>(推荐):启动 → 浏览器打开 → Tailscale 连接</li>
+<li><strong><a href="#局域网访问.html">局域网访问</a></strong>:启动 → <code>--remote</code> → 手机访问 IP</li>
+<li><strong><a href="#仅本地快速入门.html">仅本地使用</a></strong>:启动 → 打开 <code>http://localhost:25808</code></li>
+<li><strong><a href="#服务器部署.html">服务器部署</a></strong>:后台服务启动 → LAN/WAN 访问</li>
+<li><strong><a href="#独立-webui无-electron.html">独立模式(无 Electron)</a></strong>:<code>bun run webui</code> / <code>aionui-web start</code></li>
+</ul>
+<hr />
+<h2>快速命令参考</h2>
+<p>桌面内置 WebUI(已安装的 AionUi 应用):</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">平台</th>
+<th style="text-align: left;">本地访问</th>
+<th style="text-align: left;"><strong>局域网访问(<code>--remote</code>)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Windows</strong></td>
+<td style="text-align: left;"><code>AionUi.exe --webui</code></td>
+<td style="text-align: left;"><code>AionUi.exe --webui --remote</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>macOS</strong></td>
+<td style="text-align: left;"><code>/Applications/AionUi.app/Contents/MacOS/AionUi --webui</code></td>
+<td style="text-align: left;"><code>/Applications/AionUi.app/Contents/MacOS/AionUi --webui --remote</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Linux(桌面用户)</strong></td>
+<td style="text-align: left;"><code>AionUi --webui</code></td>
+<td style="text-align: left;"><code>AionUi --webui --remote</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Linux(root 用户)</strong></td>
+<td style="text-align: left;"><code>sudo AionUi --webui --no-sandbox</code></td>
+<td style="text-align: left;"><code>sudo AionUi --webui --remote --no-sandbox</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Android(Termux)</strong></td>
+<td style="text-align: left;"><code>AionUi --no-sandbox --webui</code></td>
+<td style="text-align: left;"><code>AionUi --no-sandbox --webui --remote</code></td>
+</tr>
+</tbody>
+</table>
+<p>独立 WebUI:</p>
+<div class="codehilite"><pre><span></span><code>bun<span class="w"> </span>run<span class="w"> </span>webui<span class="w">                       </span><span class="c1"># dev,默认端口</span>
+bun<span class="w"> </span>run<span class="w"> </span>webui<span class="w"> </span>--remote<span class="w">              </span><span class="c1"># dev,允许局域网</span>
+bun<span class="w"> </span>run<span class="w"> </span>webui<span class="w"> </span>--port<span class="w"> </span><span class="m">8080</span><span class="w">           </span><span class="c1"># 自定义端口</span>
+bun<span class="w"> </span>run<span class="w"> </span>webui<span class="w"> </span>--data-dir<span class="w"> </span>/path<span class="w">      </span><span class="c1"># 自定义工作目录</span>
+
+aionui-web<span class="w"> </span>resetpass<span class="w">                </span><span class="c1"># 重置管理员密码(tarball)</span>
+bun<span class="w"> </span>run<span class="w"> </span>resetpass<span class="w">                   </span><span class="c1"># 重置管理员密码(仓库 dev)</span>
+AionUi<span class="w"> </span>--resetpass<span class="w">                  </span><span class="c1"># 重置管理员密码(桌面内置)</span>
+</code></pre></div>
+
+<blockquote>
+<p><strong><code>--no-sandbox</code> 仅在 Electron 进程以 root 身份运行或在 Proot/Termux 容器内
+(Android)运行时才需要加</strong>。不加的话 Chromium 拒绝启动,进程立即退出。桌面
+普通用户和非 sudo 的 Linux 用户<strong>不要</strong>加这个参数。</p>
+</blockquote>
+<hr />
+<h2>桌面内置 WebUI</h2>
+<h3>仅本地快速入门</h3>
+<p>最简单的路径——桌面应用只在 <code>localhost</code> 上启动 WebUI。</p>
+<ol>
+<li><strong>打开 AionUi</strong>(通过 DMG / 安装程序 / AppImage 安装)。</li>
+<li><strong>打开设置页</strong>,点击 <strong>WebUI</strong>。</li>
+<li>打开 <strong>启用 WebUI</strong>。</li>
+<li>点击显示的 URL(例如 <code>http://localhost:25808</code>),或在本机任意浏览器打开。</li>
+</ol>
+<p>首次启动时应用会显示一个随机生成的管理员密码——<strong>请立即复制</strong>,登录时会用到。
+复制过一次后,UI 会把密码遮掩掉。</p>
+<h3>局域网访问</h3>
+<ol>
+<li>在 WebUI 设置页,同时打开 <strong>允许局域网访问</strong>。</li>
+<li>面板现在会显示两个 URL:
+   - <code>本地:http://localhost:25808</code>
+   - <code>网络:http://192.168.x.x:25808</code></li>
+<li>在同一个 Wi-Fi 下的其他设备(手机、平板、另一台笔记本)上打开 <code>网络:</code> URL。</li>
+</ol>
+<p>命令行等价于上面命令表里的 <code>--remote</code> 选项。</p>
+<blockquote>
+<p><strong>只在你信任的网络里开启局域网访问</strong>。登录页使用了 bcrypt 哈希和速率限制,
+但任何 LAN 上的设备都能访问到。</p>
+</blockquote>
+<h3>跨网络访问</h3>
+<p>如果要从完全不同的网络访问(家 → 办公室、移动数据等),推荐使用 <strong>Tailscale</strong>:</p>
+<ol>
+<li>在主机和客户端设备上都安装 <a href="https://tailscale.com">Tailscale</a>。</li>
+<li>用同一个账号登录两边。</li>
+<li>在 WebUI 设置页打开 <strong>允许局域网访问</strong>。</li>
+<li>在客户端打开 <code>http://100.x.y.z:25808</code>,其中 <code>100.x.y.z</code> 是主机的 Tailscale IP。</li>
+</ol>
+<p>完整步骤(HTTPS、Cloudflare Tunnel、反向代理)见 wiki 的
+<a href="https://github.com/iOfficeAI/AionUi/wiki/Remote-Internet-Access-Guide-Chinese">远程互联网访问教程</a>。</p>
+<h3>通过命令行启动 WebUI</h3>
+<p>有时设置开关不方便(无头服务器、脚本启动等)。<code>--webui</code> 参数以无头 WebUI 模式
+启动 AionUi——不开窗口,只启动 HTTP 服务。</p>
+<p><strong>Windows:</strong></p>
+<div class="codehilite"><pre><span></span><code>AionUi.exe --webui
+AionUi.exe --webui --remote
+
+:: 当 `AionUi.exe` 不在 PATH 上时使用完整路径
+&quot;C:\Program Files\AionUi\AionUi.exe&quot; --webui
+</code></pre></div>
+
+<p><strong>macOS:</strong></p>
+<div class="codehilite"><pre><span></span><code>/Applications/AionUi.app/Contents/MacOS/AionUi<span class="w"> </span>--webui
+/Applications/AionUi.app/Contents/MacOS/AionUi<span class="w"> </span>--webui<span class="w"> </span>--remote
+</code></pre></div>
+
+<p><strong>Linux(普通用户):</strong></p>
+<div class="codehilite"><pre><span></span><code>AionUi<span class="w"> </span>--webui
+AionUi<span class="w"> </span>--webui<span class="w"> </span>--remote
+</code></pre></div>
+
+<p><strong>Linux(root 用户):</strong></p>
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>AionUi<span class="w"> </span>--webui<span class="w"> </span>--no-sandbox
+sudo<span class="w"> </span>AionUi<span class="w"> </span>--webui<span class="w"> </span>--remote<span class="w"> </span>--no-sandbox
+</code></pre></div>
+
+<blockquote>
+<p>root 下需要 <code>--no-sandbox</code>,因为 Chromium 拒绝以 root 启动自带的沙箱。Android
+上的 Termux/Proot Ubuntu 也同样需要(见下文)。</p>
+</blockquote>
+<p>Linux 上的备选路径:</p>
+<ul>
+<li>完整安装路径:<code>/usr/bin/AionUi --webui</code></li>
+<li>AppImage 直接运行:<code>./AionUi-*.AppImage --webui</code></li>
+</ul>
+<h3>Android(Termux)</h3>
+<p>Android 上通过 Proot Ubuntu 容器运行 Electron 二进制。<strong>只支持 WebUI 模式</strong> ——
+桌面窗口需要 X server,Android 没有。</p>
+<blockquote>
+<p>社区原创教程作者
+<a href="https://github.com/Manamama">@Manamama</a>:
+<a href="https://gist.github.com/Manamama/b4f903c279b5e73bdad4c2c0a58d5ddd">Running AionUi WebUI on Android</a>
+· 讨论:<a href="https://github.com/iOfficeAI/AionUi/issues/217">#217</a></p>
+</blockquote>
+<p>环境要求:Android 7.0+,约 5 GB 空闲存储,从
+<a href="https://f-droid.org/en/packages/com.termux/">F-Droid</a> 安装 Termux(Play Store
+版本过旧)。</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Step 1:安装 Proot Ubuntu</span>
+pkg<span class="w"> </span>update<span class="w"> </span>-y
+pkg<span class="w"> </span>install<span class="w"> </span>proot-distro<span class="w"> </span>-y
+proot-distro<span class="w"> </span>install<span class="w"> </span>ubuntu
+proot-distro<span class="w"> </span>login<span class="w"> </span>ubuntu
+
+<span class="c1"># Step 2:系统依赖</span>
+apt<span class="w"> </span>update
+apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>wget<span class="w"> </span>libgtk-3-0<span class="w"> </span>libnss3<span class="w"> </span>libasound2<span class="w"> </span>libgbm1<span class="w"> </span>libxshmfence1<span class="w"> </span>ca-certificates
+
+<span class="c1"># Step 3:安装 AionUi</span>
+wget<span class="w"> </span>https://github.com/iOfficeAI/AionUi/releases/download/v1.5.2/AionUi_1.5.2_arm64.deb
+apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>./AionUi_*.deb
+which<span class="w"> </span>AionUi
+
+<span class="c1"># Step 4:启动</span>
+AionUi<span class="w"> </span>--no-sandbox<span class="w"> </span>--webui<span class="w">            </span><span class="c1"># 仅本地</span>
+AionUi<span class="w"> </span>--no-sandbox<span class="w"> </span>--webui<span class="w"> </span>--remote<span class="w">   </span><span class="c1"># 局域网</span>
+
+<span class="c1"># Step 5:设备浏览器打开 http://localhost:25808</span>
+</code></pre></div>
+
+<p>从 Termux 主 shell 一行启动(跳过显式的 <code>proot-distro login</code>):</p>
+<div class="codehilite"><pre><span></span><code>proot-distro<span class="w"> </span>login<span class="w"> </span>ubuntu<span class="w"> </span>--<span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;AionUi --no-sandbox --webui --remote&quot;</span>
+</code></pre></div>
+
+<p><strong>预期会出现的 D-Bus / X server 警告</strong>(可以忽略——WebUI 不需要它们):</p>
+<div class="codehilite"><pre><span></span><code><span class="o">[</span><span class="n">WARNING</span><span class="o">]</span><span class="w"> </span><span class="n">Could</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="k">connect</span><span class="w"> </span><span class="k">to</span><span class="w"> </span><span class="k">session</span><span class="w"> </span><span class="n">bus</span><span class="p">...</span>
+<span class="o">[</span><span class="n">ERROR</span><span class="o">]</span><span class="w"> </span><span class="n">Failed</span><span class="w"> </span><span class="k">to</span><span class="w"> </span><span class="k">connect</span><span class="w"> </span><span class="k">to</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">bus</span><span class="p">...</span>
+<span class="o">[</span><span class="n">WARNING</span><span class="o">]</span><span class="w"> </span><span class="n">Multiple</span><span class="w"> </span><span class="n">instances</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">app</span><span class="w"> </span><span class="n">detected</span><span class="p">...</span>
+</code></pre></div>
+
+<p><strong>建议:</strong></p>
+<ul>
+<li>使用轻量浏览器(Chrome / Firefox Focus)。</li>
+<li>关闭后台应用释放内存。</li>
+<li>长会话期间插着电源。</li>
+<li>端口已占用?加 <code>--port 8080</code>(或任意空闲端口)。</li>
+<li>权限不足?<code>chmod +x /opt/AionUi/aionui</code>。</li>
+</ul>
+<h3>默认端口</h3>
+<p>WebUI 默认端口在<strong>生产构建</strong>是 <code>25808</code>,在 <code>bun start</code> 的 <strong>dev 构建</strong>是
+<code>25809</code>,带 <code>AIONUI_MULTI_INSTANCE=1</code> 的<strong>第二 dev 实例</strong>是 <code>25810</code>。可以通过
+<code>--port</code> 或 <code>$AIONUI_PORT</code> 覆盖。</p>
+<hr />
+<h2>独立 WebUI(无 Electron)</h2>
+<p>适合"不能/不想装 Electron 桌面应用"的场景:Linux 服务器、Docker、Termux,或者
+只是想在源码目录下快速开一个开发实例。</p>
+<p>独立服务由 <code>@aionui/web-host</code> 包提供,通过 <code>scripts/webui.ts</code>(<code>bun run webui</code>)
+或打包的 <code>aionui-web</code> CLI tarball 启动。</p>
+<h3><code>aionui-web</code> tarball(GitHub Release)</h3>
+<p>每次 AionUi 发版会发布一组独立归档文件,供不想装 Electron 桌面应用的用户使用:</p>
+<div class="codehilite"><pre><span></span><code>aionui-web-&lt;ver&gt;-darwin-arm64.tar.gz
+aionui-web-&lt;ver&gt;-darwin-x86_64.tar.gz
+aionui-web-&lt;ver&gt;-linux-arm64.tar.gz
+aionui-web-&lt;ver&gt;-linux-x86_64.tar.gz
+aionui-web-&lt;ver&gt;-win-x86_64.tar.gz
+install-web.sh
+</code></pre></div>
+
+<p>每个 tarball 解开后的目录结构:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">aionui</span><span class="o">-</span><span class="n">web</span><span class="o">/</span>
+<span class="n">├──</span><span class="w"> </span><span class="n">aionui</span><span class="o">-</span><span class="n">web</span><span class="w">              </span><span class="n">←</span><span class="w"> </span><span class="n">bun</span><span class="w"> </span><span class="n">编译的单文件可执行</span>
+<span class="n">├──</span><span class="w"> </span><span class="n">package</span><span class="p">.</span><span class="kt">json</span><span class="w">            </span><span class="n">←</span><span class="w"> </span><span class="n">运行时读</span><span class="w"> </span><span class="n n-Quoted">`version`</span>
+<span class="n">├──</span><span class="w"> </span><span class="n">bundled</span><span class="o">-</span><span class="n">aionui</span><span class="o">-</span><span class="n">backend</span><span class="o">/&lt;</span><span class="n">plat</span><span class="o">-</span><span class="n">arch</span><span class="o">&gt;/</span><span class="n">aionui</span><span class="o">-</span><span class="n">backend</span><span class="err">[</span><span class="p">.</span><span class="n">exe</span><span class="err">]</span>
+<span class="n">└──</span><span class="w"> </span><span class="n">static</span><span class="o">/</span><span class="w">                 </span><span class="n">←</span><span class="w"> </span><span class="n">SPA</span><span class="w"> </span><span class="n">静态资源</span>
+</code></pre></div>
+
+<p><strong>推荐用 <code>install-web.sh</code> 安装(处理 .sha256 校验、macOS <code>com.apple.quarantine</code>
+清理、<code>~/.local/bin/aionui-web</code> symlink)</strong>:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 安装 latest</span>
+curl<span class="w"> </span>-fsSL<span class="w"> </span>https://github.com/iOfficeAI/AionUi/releases/latest/download/install-web.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>bash
+
+<span class="c1"># 锁定具体版本</span>
+curl<span class="w"> </span>-fsSL<span class="w"> </span>https://github.com/iOfficeAI/AionUi/releases/download/v2.0.0/install-web.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>bash
+
+<span class="c1"># 自定义安装目录</span>
+curl<span class="w"> </span>-fsSL<span class="w"> </span>.../install-web.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nv">INSTALL_DIR</span><span class="o">=</span>/opt/aionui-web<span class="w"> </span>bash
+
+<span class="c1"># 查看参数</span>
+curl<span class="w"> </span>-fsSL<span class="w"> </span>.../install-web.sh<span class="w"> </span>-o<span class="w"> </span>install-web.sh
+bash<span class="w"> </span>install-web.sh<span class="w"> </span>--help
+</code></pre></div>
+
+<p>安装完 <code>aionui-web</code> 会加入 <code>$PATH</code>:</p>
+<div class="codehilite"><pre><span></span><code>aionui-web<span class="w">               </span><span class="c1"># 等价 `aionui-web start`,默认端口 25808</span>
+aionui-web<span class="w"> </span>--remote<span class="w">      </span><span class="c1"># 绑定 0.0.0.0 供局域网访问</span>
+aionui-web<span class="w"> </span>--port<span class="w"> </span><span class="m">8080</span><span class="w">   </span><span class="c1"># 自定义端口</span>
+aionui-web<span class="w"> </span>resetpass<span class="w">     </span><span class="c1"># 重置管理员密码(见下文)</span>
+aionui-web<span class="w"> </span>version
+aionui-web<span class="w"> </span><span class="nb">help</span>
+</code></pre></div>
+
+<p><strong>手动解压 tarball</strong>(如果 <code>install-web.sh</code> 不适用于你的环境):</p>
+<blockquote>
+<p>⚠️ <strong>macOS 用户注意</strong>:如果系统拦截启动并弹出
+<code>"aionui-web" is damaged and can't be opened</code>,先清掉解压目录的
+quarantine xattr,然后再从终端启动。</p>
+</blockquote>
+<div class="codehilite"><pre><span></span><code>tar<span class="w"> </span>-xzf<span class="w"> </span>aionui-web-2.0.0-darwin-arm64.tar.gz
+<span class="nb">cd</span><span class="w"> </span>aionui-web
+xattr<span class="w"> </span>-dr<span class="w"> </span>com.apple.quarantine<span class="w"> </span>.
+./aionui-web<span class="w">                         </span><span class="c1"># ⚠️ 必须在终端里跑(见下条)</span>
+</code></pre></div>
+
+<blockquote>
+<p>⚠️ <strong>首次启动必须在终端里跑</strong>:首次启动时自动生成的 admin 密码通过
+<strong>stdout</strong> 打印,Finder 双击启动的话看不到。如果不小心 Finder 双击了第一次,
+后续可以在终端里跑 <code>./aionui-web resetpass</code> 重置一次密码(会打印新密码)。</p>
+</blockquote>
+<h3>仓库内 <code>bun run webui</code></h3>
+<div class="codehilite"><pre><span></span><code>bun<span class="w"> </span>install<span class="w">             </span><span class="c1"># 首次</span>
+bun<span class="w"> </span>run<span class="w"> </span>package<span class="w">         </span><span class="c1"># 构建 out/renderer/(至少跑过一次)</span>
+bun<span class="w"> </span>run<span class="w"> </span>webui
+</code></pre></div>
+
+<p>输出:</p>
+<div class="codehilite"><pre><span></span><code><span class="o">[</span><span class="n">webui</span><span class="o">]</span><span class="w"> </span><span class="k">work</span><span class="w"> </span><span class="n">dir</span><span class="w">   </span><span class="err">:</span><span class="w"> </span><span class="o">/</span><span class="n">Users</span><span class="o">/</span><span class="n">you</span><span class="o">/</span><span class="p">.</span><span class="n">aionui</span><span class="o">-</span><span class="n">web</span><span class="o">-</span><span class="n">dev</span>
+<span class="o">[</span><span class="n">webui</span><span class="o">]</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="n">dir</span><span class="w"> </span><span class="err">:</span><span class="w"> </span><span class="o">/</span><span class="p">...</span><span class="o">/</span><span class="n">AionUi</span><span class="o">/</span><span class="k">out</span><span class="o">/</span><span class="n">renderer</span>
+<span class="o">[</span><span class="n">webui</span><span class="o">]</span><span class="w"> </span><span class="n">backend</span><span class="w"> </span><span class="nl">bin</span><span class="p">:</span><span class="w"> </span><span class="o">/</span><span class="n">Users</span><span class="o">/</span><span class="n">you</span><span class="o">/</span><span class="p">.</span><span class="n">cargo</span><span class="o">/</span><span class="n">bin</span><span class="o">/</span><span class="n">aionui</span><span class="o">-</span><span class="n">backend</span>
+<span class="o">[</span><span class="n">webui</span><span class="o">]</span><span class="w"> </span><span class="n">launching</span><span class="w">  </span><span class="err">:</span><span class="w"> </span><span class="n">port</span><span class="o">=</span><span class="mi">25809</span><span class="w"> </span><span class="n">allowRemote</span><span class="o">=</span><span class="k">false</span>
+<span class="p">...</span>
+<span class="n">AionUi</span><span class="w"> </span><span class="n">WebUI</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="n">ready</span>
+<span class="w">  </span><span class="k">Local</span><span class="w">  </span><span class="err">:</span><span class="w"> </span><span class="nl">http</span><span class="p">:</span><span class="o">//</span><span class="mf">127.0.0.1</span><span class="err">:</span><span class="mi">25809</span>
+
+<span class="n">Initial</span><span class="w"> </span><span class="k">admin</span><span class="w"> </span><span class="nl">password</span><span class="p">:</span><span class="w"> </span><span class="o">&lt;</span><span class="mi">12</span><span class="w"> </span><span class="n">位随机</span><span class="o">&gt;</span>
+<span class="p">(</span><span class="n">首次登录后请修改</span><span class="p">)</span>
+</code></pre></div>
+
+<h3>CLI 参数</h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>环境变量</th>
+<th>默认</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--port &lt;n&gt;</code></td>
+<td><code>AIONUI_PORT</code> / <code>PORT</code></td>
+<td>prod <code>25808</code> / dev <code>25809</code> / multi-dev <code>25810</code></td>
+<td>监听端口</td>
+</tr>
+<tr>
+<td><code>--remote</code></td>
+<td><code>AIONUI_ALLOW_REMOTE</code> / <code>AIONUI_REMOTE</code> = <code>1</code>,或 <code>AIONUI_HOST</code> = <code>0.0.0.0</code></td>
+<td>关闭(仅 localhost)</td>
+<td>绑定到 <code>0.0.0.0</code>,允许 LAN 客户端访问</td>
+</tr>
+<tr>
+<td><code>--data-dir &lt;path&gt;</code></td>
+<td><code>AIONUI_DATA_DIR</code></td>
+<td><code>~/.aionui-web[-dev[-2]]</code></td>
+<td>工作目录——SQLite DB、<code>webui.config.json</code>、<code>logs/</code>、对话历史</td>
+</tr>
+<tr>
+<td>—</td>
+<td><code>AIONUI_LOG_DIR</code></td>
+<td><code>&lt;data-dir&gt;/logs</code></td>
+<td>覆盖 backend 日志目录</td>
+</tr>
+<tr>
+<td>—</td>
+<td><code>AIONUI_STATIC_DIR</code></td>
+<td><code>&lt;repo&gt;/out/renderer</code></td>
+<td>覆盖静态资源目录。用于指向预构建好的 renderer 其他位置</td>
+</tr>
+<tr>
+<td>—</td>
+<td><code>AIONUI_BACKEND_BIN</code></td>
+<td><code>resources/bundled-aionui-backend/&lt;plat&gt;-&lt;arch&gt;/aionui-backend</code> → <code>$PATH</code> 查找</td>
+<td><code>aionui-backend</code> 可执行文件的绝对路径</td>
+</tr>
+<tr>
+<td>—</td>
+<td><code>NODE_ENV=production</code></td>
+<td>—</td>
+<td>切到生产默认值:数据目录 <code>~/.aionui-web</code>(无 <code>-dev</code> 后缀)、端口 <code>25808</code></td>
+</tr>
+<tr>
+<td>—</td>
+<td><code>AIONUI_MULTI_INSTANCE=1</code></td>
+<td>—</td>
+<td>仅 dev 的第二隔离实例。工作目录 <code>~/.aionui-web-dev-2</code>,端口 <code>25810</code></td>
+</tr>
+</tbody>
+</table>
+<h3>独立模式下重置密码</h3>
+<p>tarball(打包好的 <code>aionui-web</code> 可执行):</p>
+<div class="codehilite"><pre><span></span><code>aionui-web<span class="w"> </span>resetpass<span class="w">                        </span><span class="c1"># 默认 ~/.aionui-web</span>
+aionui-web<span class="w"> </span>resetpass<span class="w"> </span>--data-dir<span class="w"> </span>/path<span class="w">       </span><span class="c1"># 指定工作目录</span>
+<span class="nv">AIONUI_DATA_DIR</span><span class="o">=</span>/path<span class="w"> </span>aionui-web<span class="w"> </span>resetpass<span class="w">  </span><span class="c1"># 环境变量等价</span>
+</code></pre></div>
+
+<p>仓库内开发(<code>scripts/webui.ts</code> 启动器):</p>
+<div class="codehilite"><pre><span></span><code>bun<span class="w"> </span>run<span class="w"> </span>resetpass<span class="w">                        </span><span class="c1"># 默认 ~/.aionui-web-dev</span>
+bun<span class="w"> </span>run<span class="w"> </span>resetpass<span class="w"> </span>--data-dir<span class="w"> </span>/path<span class="w">       </span><span class="c1"># 指定工作目录</span>
+<span class="nv">AIONUI_DATA_DIR</span><span class="o">=</span>/path<span class="w"> </span>bun<span class="w"> </span>run<span class="w"> </span>resetpass<span class="w">  </span><span class="c1"># 环境变量等价</span>
+</code></pre></div>
+
+<p>两种形式都输出一个新的 12 位随机密码,并轮换存储的 bcrypt 哈希和会话密钥,
+使所有已激活的浏览器会话失效。</p>
+<h3>两种模式间共享数据</h3>
+<p>默认独立模式和桌面内置模式<strong>不共享数据</strong>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>桌面内置</th>
+<th>独立</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>默认工作目录(macOS)</td>
+<td><code>~/.aionui[-dev]</code> → <code>~/Library/Application Support/AionUi[-Dev]/aionui</code></td>
+<td><code>~/.aionui-web[-dev]</code></td>
+</tr>
+<tr>
+<td>默认工作目录(Linux)</td>
+<td><code>~/.aionui[-dev]</code> → <code>~/.config/AionUi[-Dev]/aionui</code></td>
+<td><code>~/.aionui-web[-dev]</code></td>
+</tr>
+<tr>
+<td>默认工作目录(Windows)</td>
+<td><code>%APPDATA%\AionUi[-Dev]\aionui</code></td>
+<td><code>%USERPROFILE%\.aionui-web[-dev]</code></td>
+</tr>
+</tbody>
+</table>
+<p>想共享——显式"让一边指向另一边的目录":</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 独立模式读取桌面应用的 DB(前提是桌面应用至少启动过一次,符号链接已创建):</span>
+bun<span class="w"> </span>run<span class="w"> </span>webui<span class="w"> </span>--data-dir<span class="w"> </span>~/.aionui-dev
+
+<span class="c1"># 反过来:让桌面应用用自定义路径(不推荐,macOS 上桌面应用依赖 CLI 安全软链</span>
+<span class="c1"># 结构来避开 &quot;Application Support&quot; 里的空格)。</span>
+</code></pre></div>
+
+<blockquote>
+<p>macOS 上桌面内置模式在 <code>~/.aionui[-dev]</code> 处创建软链,避开 Application Support
+的空格导致 CLI 工具失败。如果你<strong>在还没装桌面应用之前</strong>先跑了独立模式,独立
+启动器有意选用 <code>~/.aionui-web*</code>(而不是 <code>~/.aionui*</code>),避免不小心以"真实目录"
+占据软链位置、给未来安装的桌面应用埋下"CLI 无法启动"的雷。详见
+<code>scripts/webui.ts</code> 顶部的注释块。</p>
+</blockquote>
+<hr />
+<h2>身份认证</h2>
+<h3>初始凭据</h3>
+<p>每个 WebUI 实例首次启动时会创建管理员用户:</p>
+<ul>
+<li><strong>用户名:</strong><code>admin</code></li>
+<li><strong>密码:</strong>随机 12 位字母数字,打印到控制台</li>
+</ul>
+<p>桌面设置页在你第一次复制之前也会显示原文,复制后就遮掩了。</p>
+<h3>安全特性</h3>
+<ul>
+<li><strong>密码哈希:</strong><code>bcrypt</code>(10 轮盐,与旧 webserver 一致)。</li>
+<li><strong>会话 Cookie:</strong><code>aionui-session</code>,HMAC-SHA256 签名的 opaque token,
+  <code>HttpOnly</code>,本地绑定时 <code>SameSite=Strict</code>,<code>--remote</code> 时 <code>SameSite=Lax</code>。</li>
+<li><strong>会话 TTL:</strong>24 小时。</li>
+<li><strong>登录速率限制:</strong>每 IP 15 分钟 5 次尝试。</li>
+<li><strong>CSRF 防护:</strong>会话 Cookie <code>HttpOnly</code> + <code>SameSite</code>;登录接口还会携带由
+  渲染器设置的 CSRF cookie。</li>
+<li><strong>密码重置会轮换会话密钥</strong>,使所有已存在的 token 失效。</li>
+</ul>
+<h3>目前仅单用户</h3>
+<p>WebUI 只有一个用户 <code>admin</code>。多用户支持在规划中,当前版本暂未实现。<code>--resetpass</code>
+的 <code>username</code> 参数为未来兼容保留——现在永远是 <code>admin</code>。</p>
+<h3>在浏览器里改密码</h3>
+<p>登录后打开浏览器 UI 的 设置 → WebUI 页面,可以:</p>
+<ul>
+<li>查看并复制当前密码(一次;之后遮掩)。</li>
+<li>点 <strong>重置</strong>,生成新的随机密码。</li>
+<li>点 <strong>修改</strong>,设置自定义密码(至少 8 位)。</li>
+</ul>
+<p>任一操作都会使现有会话 token 失效,你需要重新登录。</p>
+<h3>通过 CLI 改密码</h3>
+<p>桌面内置:</p>
+<div class="codehilite"><pre><span></span><code>:: Windows
+AionUi.exe --resetpass
+&quot;C:\Program Files\AionUi\AionUi.exe&quot; --resetpass
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="c1"># macOS</span>
+/Applications/AionUi.app/Contents/MacOS/AionUi<span class="w"> </span>--resetpass
+
+<span class="c1"># Linux</span>
+AionUi<span class="w"> </span>--resetpass
+</code></pre></div>
+
+<p>独立(tarball):</p>
+<div class="codehilite"><pre><span></span><code>aionui-web<span class="w"> </span>resetpass
+aionui-web<span class="w"> </span>resetpass<span class="w"> </span>--data-dir<span class="w"> </span>/custom/work/dir
+</code></pre></div>
+
+<p>独立(仓库 dev):</p>
+<div class="codehilite"><pre><span></span><code>bun<span class="w"> </span>run<span class="w"> </span>resetpass
+bun<span class="w"> </span>run<span class="w"> </span>resetpass<span class="w"> </span>--data-dir<span class="w"> </span>/custom/work/dir
+</code></pre></div>
+
+<p>以上方式都会把新密码打印到 stdout。<strong>立即复制</strong>——明文不会被保留。</p>
+<hr />
+<h2>Channels(Telegram / Lark / 企微 / ...)</h2>
+<p>WebUI 设置页里有一个 <strong>Channels</strong> 区块,用于把 AionUi 接入外部聊天平台
+(Telegram、飞书、企微、钉钉等)。与 WebUI 模式无关——不管用桌面窗口、浏览器
+还是两者都用,Channels 都能工作。</p>
+<ol>
+<li>设置 → WebUI → 滚动到 <strong>Channels</strong>。</li>
+<li><strong>添加 Channel</strong> → 选择平台。</li>
+<li>提供该平台特有的凭据(bot token、webhook URL、App ID 等)。</li>
+<li>连上以后,就可以从对应平台与你的 AionUi agent 聊天。</li>
+</ol>
+<p>Channels 是可选的。只需要浏览器 UI 的话可以跳过。</p>
+<hr />
+<h2>服务器部署</h2>
+<p>把 AionUi 跑成后台服务,自动重启、开机自启。</p>
+<h3>Linux —— systemd(推荐)</h3>
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/systemd/system/aionui-webui.service
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="k">[Unit]</span>
+<span class="na">Description</span><span class="o">=</span><span class="s">AionUi WebUI Service</span>
+<span class="na">After</span><span class="o">=</span><span class="s">network.target</span>
+
+<span class="k">[Service]</span>
+<span class="na">Type</span><span class="o">=</span><span class="s">simple</span>
+<span class="na">User</span><span class="o">=</span><span class="s">YOUR_USERNAME</span>
+<span class="na">WorkingDirectory</span><span class="o">=</span><span class="s">/home/YOUR_USERNAME</span>
+<span class="na">ExecStart</span><span class="o">=</span><span class="s">/usr/bin/AionUi --webui --remote</span>
+<span class="na">Restart</span><span class="o">=</span><span class="s">on-failure</span>
+<span class="na">RestartSec</span><span class="o">=</span><span class="s">10</span>
+<span class="c1"># root 运行的话取消下面三行的注释:</span>
+<span class="c1"># ExecStart=/usr/bin/AionUi --webui --remote --no-sandbox</span>
+<span class="c1"># User=root</span>
+<span class="c1"># Environment=&quot;AIONUI_PORT=8080&quot;   # 自定义端口</span>
+
+<span class="k">[Install]</span>
+<span class="na">WantedBy</span><span class="o">=</span><span class="s">multi-user.target</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
+sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>aionui-webui.service
+sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>aionui-webui.service
+sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>aionui-webui.service
+</code></pre></div>
+
+<p>管理命令:</p>
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>journalctl<span class="w"> </span>-u<span class="w"> </span>aionui-webui.service<span class="w"> </span>-f<span class="w">      </span><span class="c1"># 跟踪日志</span>
+sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>aionui-webui.service<span class="w">      </span><span class="c1"># 重启</span>
+sudo<span class="w"> </span>systemctl<span class="w"> </span>stop<span class="w"> </span>aionui-webui.service<span class="w">         </span><span class="c1"># 停止</span>
+</code></pre></div>
+
+<p>获取访问 URL:</p>
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>journalctl<span class="w"> </span>-u<span class="w"> </span>aionui-webui.service<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s2">&quot;WebUI&quot;</span>
+</code></pre></div>
+
+<h3>Linux —— 为独立 <code>bun run webui</code> 写 systemd unit</h3>
+<p>如果你倾向在服务器上直接从 Git 仓库跑独立服务(例如容器内部):</p>
+<div class="codehilite"><pre><span></span><code><span class="k">[Service]</span>
+<span class="na">Type</span><span class="o">=</span><span class="s">simple</span>
+<span class="na">User</span><span class="o">=</span><span class="s">aionui</span>
+<span class="na">WorkingDirectory</span><span class="o">=</span><span class="s">/srv/AionUi</span>
+<span class="na">ExecStart</span><span class="o">=</span><span class="s">/usr/local/bin/bun run webui --remote --port 8080</span>
+<span class="na">Environment</span><span class="o">=</span><span class="s">&quot;AIONUI_DATA_DIR=/srv/aionui-data&quot;</span>
+<span class="na">Environment</span><span class="o">=</span><span class="s">&quot;AIONUI_BACKEND_BIN=/usr/local/bin/aionui-backend&quot;</span>
+<span class="na">Restart</span><span class="o">=</span><span class="s">on-failure</span>
+<span class="na">RestartSec</span><span class="o">=</span><span class="s">10</span>
+</code></pre></div>
+
+<h3>macOS —— LaunchAgent</h3>
+<p><code>~/Library/LaunchAgents/com.aionui.webui.plist</code>:</p>
+<div class="codehilite"><pre><span></span><code><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;</span>
+<span class="cp">&lt;!DOCTYPE plist PUBLIC &quot;-//Apple//DTD PLIST 1.0//EN&quot; &quot;http://www.apple.com/DTDs/PropertyList-1.0.dtd&quot;&gt;</span>
+<span class="nt">&lt;plist</span><span class="w"> </span><span class="na">version=</span><span class="s">&quot;1.0&quot;</span><span class="nt">&gt;</span>
+<span class="nt">&lt;dict&gt;</span>
+<span class="w">  </span><span class="nt">&lt;key&gt;</span>Label<span class="nt">&lt;/key&gt;</span>
+<span class="w">  </span><span class="nt">&lt;string&gt;</span>com.aionui.webui<span class="nt">&lt;/string&gt;</span>
+<span class="w">  </span><span class="nt">&lt;key&gt;</span>ProgramArguments<span class="nt">&lt;/key&gt;</span>
+<span class="w">  </span><span class="nt">&lt;array&gt;</span>
+<span class="w">    </span><span class="nt">&lt;string&gt;</span>/Applications/AionUi.app/Contents/MacOS/AionUi<span class="nt">&lt;/string&gt;</span>
+<span class="w">    </span><span class="nt">&lt;string&gt;</span>--webui<span class="nt">&lt;/string&gt;</span>
+<span class="w">    </span><span class="nt">&lt;string&gt;</span>--remote<span class="nt">&lt;/string&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/array&gt;</span>
+<span class="w">  </span><span class="nt">&lt;key&gt;</span>RunAtLoad<span class="nt">&lt;/key&gt;</span>
+<span class="w">  </span><span class="nt">&lt;true/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;key&gt;</span>KeepAlive<span class="nt">&lt;/key&gt;</span>
+<span class="w">  </span><span class="nt">&lt;true/&gt;</span>
+<span class="nt">&lt;/dict&gt;</span>
+<span class="nt">&lt;/plist&gt;</span>
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>launchctl<span class="w"> </span>load<span class="w"> </span>~/Library/LaunchAgents/com.aionui.webui.plist
+launchctl<span class="w"> </span>start<span class="w"> </span>com.aionui.webui
+</code></pre></div>
+
+<hr />
+<h2>故障排查</h2>
+<h3>端口已占用</h3>
+<p>启动器不会自动选空闲端口。用 <code>--port</code> 或 <code>$AIONUI_PORT</code>:</p>
+<div class="codehilite"><pre><span></span><code>AionUi<span class="w"> </span>--webui<span class="w"> </span>--port<span class="w"> </span><span class="m">8080</span>
+<span class="c1"># 或</span>
+bun<span class="w"> </span>run<span class="w"> </span>webui<span class="w"> </span>--port<span class="w"> </span><span class="m">8080</span>
+</code></pre></div>
+
+<h3>浏览器打不开</h3>
+<ol>
+<li>进程真的在监听吗?
+   <code>bash
+   lsof -i :25808 -iTCP -sTCP:LISTEN
+   netstat -an | grep 25808</code></li>
+<li>换个浏览器;清缓存(<code>Ctrl/Cmd + Shift + Delete</code>)。</li>
+<li>局域网访问确保启动时加了 <code>--remote</code>,或 "允许局域网访问" 开关打开了。</li>
+<li>检查防火墙是否拦截了端口(见下文)。</li>
+</ol>
+<h3>防火墙</h3>
+<p><strong>Windows(PowerShell 管理员):</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="nb">New-NetFirewallRule</span> <span class="n">-DisplayName</span> <span class="s2">&quot;AionUi WebUI&quot;</span> <span class="n">-Direction</span> <span class="n">Inbound</span> <span class="p">`</span>
+  <span class="n">-Protocol</span> <span class="n">TCP</span> <span class="n">-LocalPort</span> <span class="n">25808</span> <span class="n">-Action</span> <span class="n">Allow</span>
+</code></pre></div>
+
+<p><strong>Linux(UFW):</strong></p>
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="m">25808</span>/tcp
+</code></pre></div>
+
+<p><strong>macOS:</strong>系统设置 → 网络 → 防火墙 → 选项 → 将 AionUi 可执行文件加入允许列表。</p>
+<h3>找不到 AionUi 可执行文件</h3>
+<div class="codehilite"><pre><span></span><code>:: Windows
+where AionUi.exe
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code><span class="c1"># macOS</span>
+mdfind<span class="w"> </span>-name<span class="w"> </span>AionUi.app
+
+<span class="c1"># Linux</span>
+which<span class="w"> </span>AionUi
+find<span class="w"> </span>/<span class="w"> </span>-name<span class="w"> </span>AionUi<span class="w"> </span><span class="m">2</span>&gt;/dev/null
+</code></pre></div>
+
+<h3>查看日志</h3>
+<p>桌面内置 WebUI:</p>
+<ul>
+<li>macOS:<code>~/Library/Logs/AionUi/</code></li>
+<li>Linux:<code>~/.config/AionUi/logs/</code>(被 systemd 管理时在 journal 里)</li>
+<li>Windows:<code>%APPDATA%\AionUi\logs\</code></li>
+</ul>
+<p>独立模式:</p>
+<div class="codehilite"><pre><span></span><code>bun<span class="w"> </span>run<span class="w"> </span>webui<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tee<span class="w"> </span>/tmp/aionui-webui.log
+</code></pre></div>
+
+<p>日志目录是 <code>$AIONUI_DATA_DIR/logs</code>(或 <code>$AIONUI_LOG_DIR</code> 指定的路径)。</p>
+<h3><code>/api/system/info</code> 返回的路径怪怪的</h3>
+<p><code>/api/system/info</code> 返回 backend 视角的 <code>work_dir</code> / <code>cache_dir</code> / <code>log_dir</code>。
+期望值:</p>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th><code>work_dir</code></th>
+<th><code>cache_dir</code></th>
+<th><code>log_dir</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>桌面内置(任何路径)</td>
+<td><code>~/.aionui[-dev]</code>(macOS 上是软链)</td>
+<td><code>~/.aionui-config[-dev]</code></td>
+<td>平台日志目录</td>
+</tr>
+<tr>
+<td>独立</td>
+<td><code>&lt;--data-dir&gt;</code>(默认 <code>~/.aionui-web[-dev]</code>)</td>
+<td>同上</td>
+<td><code>&lt;work-dir&gt;/logs</code></td>
+</tr>
+</tbody>
+</table>
+<p>如果桌面内置 WebUI 返回的却是带空格的 <code>~/Library/Application Support/AionUi-Dev</code>,
+那么 backend 内的 CLI 工具(claude、gemini、qwen)可能启动失败。这是软链损坏了,
+见下面的"CLI 安全软链损坏"。</p>
+<h3>CLI 安全软链损坏</h3>
+<p>macOS 上桌面应用把 <code>~/.aionui[-dev]</code> 做成指向
+<code>~/Library/Application Support/AionUi[-Dev]/aionui</code> 的软链,避免 agent 卡在
+路径空格上。</p>
+<p>如果这个软链被替换成了真实目录(例如,旧版本独立启动器以前也默认用这个位置),
+桌面应用就会回退到带空格的原始路径,agent 子进程会开始出问题。修复方法:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># 1. 完全退出桌面应用。</span>
+<span class="c1"># 2. 备份现有数据。</span>
+mv<span class="w"> </span>~/.aionui-dev<span class="w"> </span>~/.aionui-dev.bak-<span class="k">$(</span>date<span class="w"> </span>+%Y%m%d<span class="k">)</span>
+<span class="c1"># 3. 重新打开桌面应用——启动时它会重新创建软链。</span>
+</code></pre></div>
+
+<p>如果备份目录里有独特数据,在删除之前把它合并到
+<code>~/Library/Application Support/AionUi-Dev/aionui/</code>。</p>
+<h3>ACP <code>initialize</code> 握手 30 秒超时</h3>
+<p>backend 通过 ACP 协议为每个会话启动 CLI 子进程(claude / gemini / codex /
+qwen / ...)。如果它们启动失败,第一条消息会以 502 超时。</p>
+<p>最常见原因:CLI 不在进程的 <code>PATH</code> 上。独立模式现在会把 <code>~/.nvm/versions/node/*/bin</code>
+全部 prepend 到 <code>PATH</code> 再启动 backend;如果你用另一个 Node 版本装了某个 CLI,
+确保那个版本的 <code>bin/</code> 在 <code>PATH</code> 上(桌面应用已经做了)。</p>
+<p>如果日志里看到:</p>
+<div class="codehilite"><pre><span></span><code><span class="nv">Superset</span>:<span class="w"> </span><span class="nv">gemini</span><span class="w"> </span><span class="nv">not</span><span class="w"> </span><span class="nv">found</span><span class="w"> </span><span class="nv">in</span><span class="w"> </span><span class="nv">PATH</span>.<span class="w"> </span><span class="nv">Install</span><span class="w"> </span><span class="nv">it</span><span class="w"> </span><span class="nv">and</span><span class="w"> </span><span class="nv">ensure</span><span class="w"> </span><span class="nv">it</span><span class="w"> </span><span class="nv">is</span><span class="w"> </span><span class="nv">on</span><span class="w"> </span><span class="nv">PATH</span>,<span class="w"> </span><span class="k">then</span><span class="w"> </span><span class="nv">retry</span>.
+</code></pre></div>
+
+<p>那是 <code>~/.superset/bin</code> 的 wrapper 在报错。把 <code>PATH</code> 指向真实 CLI,或者重装 CLI。</p>
+<hr />
+<h2>命令行选项总结</h2>
+<p>桌面内置(<code>AionUi</code> 二进制):</p>
+<table>
+<thead>
+<tr>
+<th>选项</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--webui</code></td>
+<td>以 WebUI 模式启动(不开窗口)</td>
+</tr>
+<tr>
+<td><code>--remote</code></td>
+<td>绑定到 <code>0.0.0.0</code>,允许 LAN 客户端访问</td>
+</tr>
+<tr>
+<td><code>--port &lt;n&gt;</code> / <code>--webui-port &lt;n&gt;</code></td>
+<td>覆盖监听端口</td>
+</tr>
+<tr>
+<td><code>--resetpass [username]</code></td>
+<td>重置管理员密码</td>
+</tr>
+<tr>
+<td><code>--no-sandbox</code></td>
+<td>禁用 Chromium 沙箱(root Linux、Termux 必须加)</td>
+</tr>
+</tbody>
+</table>
+<p>独立(<code>bun run webui</code> / <code>aionui-web</code>):</p>
+<table>
+<thead>
+<tr>
+<th>选项 / 环境变量</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--port &lt;n&gt;</code> / <code>$AIONUI_PORT</code></td>
+<td>覆盖监听端口</td>
+</tr>
+<tr>
+<td><code>--remote</code> / <code>$AIONUI_ALLOW_REMOTE=1</code></td>
+<td>绑定到 <code>0.0.0.0</code></td>
+</tr>
+<tr>
+<td><code>$AIONUI_HOST=0.0.0.0</code></td>
+<td>开启 LAN 绑定的另一种方式</td>
+</tr>
+<tr>
+<td><code>--data-dir &lt;path&gt;</code> / <code>$AIONUI_DATA_DIR</code></td>
+<td>覆盖工作目录</td>
+</tr>
+<tr>
+<td><code>$AIONUI_LOG_DIR</code></td>
+<td>覆盖日志目录</td>
+</tr>
+<tr>
+<td><code>$AIONUI_STATIC_DIR</code></td>
+<td>覆盖静态资源目录</td>
+</tr>
+<tr>
+<td><code>$AIONUI_BACKEND_BIN</code></td>
+<td>backend 二进制的绝对路径</td>
+</tr>
+<tr>
+<td><code>$NODE_ENV=production</code></td>
+<td>切到生产默认值</td>
+</tr>
+<tr>
+<td><code>$AIONUI_MULTI_INSTANCE=1</code></td>
+<td>启用第二个隔离的 dev 实例</td>
+</tr>
+</tbody>
+</table>
+<p>Resetpass CLI(独立):</p>
+<table>
+<thead>
+<tr>
+<th>选项 / 环境变量</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[username]</code></td>
+<td>位置参数,预留(当前永远是 <code>admin</code>)</td>
+</tr>
+<tr>
+<td><code>--data-dir &lt;path&gt;</code> / <code>$AIONUI_DATA_DIR</code></td>
+<td>要重置密码的工作目录</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>最佳实践</h2>
+<h3>开发</h3>
+<ul>
+<li>日常开发用 <code>bun start</code> + 设置开关;数据放在 <code>~/.aionui-dev</code>。</li>
+<li>需要隔离的第二个实例用 <code>bun run webui</code>,指向临时目录
+  (<code>--data-dir /tmp/aionui-scratch</code>)。</li>
+</ul>
+<h3>生产</h3>
+<ul>
+<li>除非局域网完全可信,否则一定在防火墙 / VPN 后面跑。</li>
+<li>用 systemd / LaunchAgent 管理服务,实现自动重启。</li>
+<li>定期旋转管理员密码(<code>--resetpass</code>)。</li>
+<li>保持 AionUi 更新——发布里会带安全修复。</li>
+</ul>
+<h3>局域网</h3>
+<ul>
+<li>仅在网络可信时用 <code>--remote</code>。</li>
+<li>iOS 上的手机:把页面 URL 钉到主屏,PWA 风格图标。</li>
+</ul>
+<hr />
+<h2>相关资源</h2>
+<ul>
+<li><a href="https://github.com/iOfficeAI/AionUi/wiki/Getting-Started-Chinese">入门指南</a></li>
+<li><a href="https://github.com/iOfficeAI/AionUi/wiki/LLM-Configuration-Chinese">LLM 配置</a></li>
+<li><a href="https://github.com/iOfficeAI/AionUi/wiki/ACP-Setup-Chinese">多 Agent(ACP)配置</a></li>
+<li><a href="https://github.com/iOfficeAI/AionUi/wiki/MCP-Configuration-Guide-Chinese">MCP 配置</a></li>
+<li><a href="https://github.com/iOfficeAI/AionUi/wiki/Remote-Internet-Access-Guide-Chinese">远程互联网访问教程</a></li>
+<li><a href="https://github.com/iOfficeAI/AionUi/wiki/FAQ-Chinese">FAQ</a></li>
+</ul>
+  </div>
+</div>
+</body>
+</html>

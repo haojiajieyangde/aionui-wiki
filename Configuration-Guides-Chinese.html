@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📚 AionUi 配置与使用教程 — AionUI Wiki</title>
+<style>
+:root {
+  --bg: #f8f9fa;
+  --sidebar-bg: #1a1d23;
+  --sidebar-text: #c9cdd4;
+  --sidebar-hover: #2d323c;
+  --sidebar-active: #3b82f6;
+  --content-bg: #ffffff;
+  --text: #1f2937;
+  --text-light: #6b7280;
+  --border: #e5e7eb;
+  --accent: #3b82f6;
+  --accent-light: #eff6ff;
+  --code-bg: #f1f5f9;
+  --header-height: 56px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+/* Header */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--header-height);
+  background: var(--sidebar-bg); color: white; z-index: 100;
+  display: flex; align-items: center; padding: 0 20px;
+  gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.header h1 { font-size: 18px; font-weight: 600; }
+.header .subtitle { font-size: 13px; color: #9ca3af; }
+.header .lang-switch { margin-left: auto; }
+.header .lang-switch a {
+  color: #9ca3af; font-size: 13px; padding: 4px 10px; border-radius: 4px;
+  background: rgba(255,255,255,0.08);
+}
+/* Sidebar */
+.sidebar {
+  position: fixed; top: var(--header-height); left: 0; bottom: 0; width: 260px;
+  background: var(--sidebar-bg); overflow-y: auto; z-index: 50;
+  padding: 12px 0;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+.sidebar .section { padding: 8px 16px 4px; font-size: 11px; text-transform: uppercase; color: #6b7280; letter-spacing: 0.05em; font-weight: 600; }
+.sidebar a {
+  display: block; padding: 6px 16px 6px 20px; color: var(--sidebar-text);
+  font-size: 14px; border-left: 3px solid transparent;
+  transition: all 0.15s; text-decoration: none;
+}
+.sidebar a:hover { background: var(--sidebar-hover); color: white; }
+.sidebar a.active { background: rgba(59,130,246,0.1); color: white; border-left-color: var(--sidebar-active); }
+/* Main content */
+.content {
+  margin-left: 260px; margin-top: var(--header-height);
+  padding: 40px 48px; max-width: 900px;
+}
+.content-inner {
+  background: var(--content-bg); border-radius: 8px;
+  padding: 40px 48px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.content h1 { font-size: 28px; font-weight: 700; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.content h2 { font-size: 22px; font-weight: 600; margin-top: 32px; margin-bottom: 12px; }
+.content h3 { font-size: 18px; font-weight: 600; margin-top: 24px; margin-bottom: 8px; }
+.content p { margin-bottom: 16px; }
+.content ul, .content ol { margin-bottom: 16px; padding-left: 24px; }
+.content li { margin-bottom: 4px; }
+.content table { border-collapse: collapse; width: 100%; margin-bottom: 16px; font-size: 14px; }
+.content th, .content td { padding: 8px 12px; border: 1px solid var(--border); text-align: left; }
+.content th { background: var(--accent-light); font-weight: 600; }
+.content code { background: var(--code-bg); padding: 2px 6px; border-radius: 3px; font-size: 13px; font-family: 'SF Mono', 'Fira Code', monospace; }
+.content pre { background: var(--code-bg); padding: 16px; border-radius: 6px; overflow-x: auto; margin-bottom: 16px; }
+.content pre code { background: none; padding: 0; }
+.content blockquote { border-left: 4px solid var(--accent); padding: 8px 16px; margin-bottom: 16px; background: var(--accent-light); border-radius: 0 4px 4px 0; }
+.content hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .content { margin-left: 0; padding: 16px; }
+  .content-inner { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>AionUI Wiki</h1>
+  <span class="subtitle">AionUI 官方文档镜像 — AI Agent 协作平台</span>
+  <div class="lang-switch">
+    <a href="index.html">English</a> <a href="index-zh.html">简体中文</a>
+  </div>
+</div>
+<div class="sidebar">
+  <div class="section">📖 Wiki Pages</div>
+  <div class="section" style="color:#3b82f6;">中文</div>
+<a href="ACP-Setup-Chinese.html">🤖 AionUi 多Agent模式配置教程</a>
+<a href="AI-Assistants-Ecosystem-Guide-Chinese.html">🛠️ AionUi AI 助手与技能生态指南</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide-Chinese.html">AionUi 图像处理工具模型配置指南</a>
+<a href="Assistant-Configuration-Guide-Chinese.html">🤖 AionUi 助手配置指南</a>
+<a href="Configuration-Guides-Chinese.html" class="active">📚 AionUi 配置与使用教程</a>
+<a href="DingTalk-Bot-Setup-Guide-Chinese.html">🤖 钉钉机器人创建指南</a>
+<a href="FAQ-Chinese.html">❓ AionUi 常见问题解答</a>
+<a href="Getting-Started-Chinese.html">🚀 AionUi 快速入门指南</a>
+<a href="Home-Chinese.html">AionUi Wiki</a>
+<a href="LLM-Configuration-Chinese.html">⚙️ AionUi 大模型配置教程</a>
+<a href="MCP-Configuration-Guide-Chinese.html">🔌 AionUi MCP 配置教程</a>
+<a href="Preview-Panel-Guide-Chinese.html">📄 AionUi 预览面板指南</a>
+<a href="Remote-Agent-Guide-Chinese.html">🌐 远程 Agent 配置教程</a>
+<a href="Remote-Internet-Access-Guide-Chinese.html">🌐 AionUi 远程外网连接教程</a>
+<a href="Scheduled-Tasks-Guide-Chinese.html">⏰ AionUi 定时任务指南</a>
+<a href="Use-Cases-Overview-Chinese.html">🎯 应用案例库</a>
+<a href="WebUI-Configuration-Guide-Chinese-v2.html">AionUi WebUI 配置指南（v2.0.0+）</a>
+<a href="WebUI-Configuration-Guide-Chinese.html">AionUi WebUI 配置指南</a>
+<div class="section" style="margin-top:12px;color:#6b7280;">English</div>
+<a href="ACP-Setup.html">🤖 AionUi Multi-Agent Mode Configuration Tutorial</a>
+<a href="AI-Assistants-Ecosystem-Guide.html">🛠️ AionUi AI Assistants &amp; Skills Ecosystem Guide</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide.html">AionUi Image Generation Tool Model Configuration Guide</a>
+<a href="Assistant-Configuration-Guide.html">🤖 AionUi Assistant Configuration Guide</a>
+<a href="Configuration-Guides.html">📚 AionUi Configuration &amp; Usage Guides</a>
+<a href="DingTalk-Bot-Setup-Guide.html">🤖 DingTalk Bot Setup Guide</a>
+<a href="FAQ.html">❓ AionUi Frequently Asked Questions</a>
+<a href="Getting-Started.html">🚀 AionUi Quick Start Guide</a>
+<a href="Home.html">AionUi Wiki</a>
+<a href="LLM-Configuration.html">⚙️ AionUi LLM Configuration Tutorial</a>
+<a href="MCP-Configuration-Guide.html">🔌 AionUi MCP Configuration Guide</a>
+<a href="Preview-Panel-Guide.html">📄 AionUi Preview Panel Guide</a>
+<a href="Remote-Agent-Guide.html">🌐 Remote Agent Configuration Guide</a>
+<a href="Remote-Internet-Access-Guide.html">🌐 AionUi Remote Internet Access Tutorial</a>
+<a href="Scheduled-Tasks-Guide.html">⏰ AionUi Scheduled Tasks Guide</a>
+<a href="Use-Cases-Overview.html">🎯 Application Use Cases</a>
+<a href="WebUI-Configuration-Guide-v2.html">AionUi WebUI Configuration Guide (v2.0.0+)</a>
+<a href="WebUI-Configuration-Guide.html">AionUi WebUI Configuration Guide</a>
+</div>
+<div class="content">
+  <div class="content-inner">
+<h1>📚 AionUi 配置与使用教程</h1>
+<p>欢迎来到 AionUi 的全面配置和使用教程！本部分提供详细的教程，帮助您设置和使用 AionUi 的所有功能。</p>
+<p><a href="Configuration-Guides.html">English</a> | <strong><a href="Configuration-Guides-Chinese.html">简体中文</a></strong></p>
+<h2>🚀 快速入门</h2>
+<h3><a href="Getting-Started-Chinese.html">快速入门指南</a></h3>
+<p><strong>如果您是 AionUi 的新用户，请从这里开始</strong>
+- 下载和安装
+- 首次启动配置
+- 基本设置和认证
+- 第一次对话</p>
+<h2>⚙️ 核心配置</h2>
+<h3><a href="LLM-Configuration-Chinese.html">大模型配置</a></h3>
+<p><strong>配置您的 AI 模型和平台</strong>
+- Google 账号登录设置
+- 多平台 API Key 配置
+- 多 API Key 轮换
+- 模型能力配置
+- 高级设置（代理、自定义 URL）</p>
+<h3><a href="ACP-Setup-Chinese.html">多Agent模式配置</a></h3>
+<p><strong>连接外部 CLI 工具</strong>
+- Claude Code 安装和配置
+- CodeX 安装和配置
+- Qwen Code 设置
+- iFlow CLI 集成
+- 多Agent模式管理
+- 故障排除指南</p>
+<h3><a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide-Chinese.html">图像生成配置</a></h3>
+<p><strong>配置 AI 图像生成</strong>
+- 启用图像生成工具
+- 图像生成模型选择
+- 平台配置
+- 使用示例和最佳实践</p>
+<h3><a href="MCP-Configuration-Guide-Chinese.html">MCP 配置</a></h3>
+<p><strong>配置 Model Context Protocol 服务</strong>
+- MCP 服务添加和管理
+- JSON 配置和一键导入
+- 连接测试和状态监控
+- 工具发现和使用示例</p>
+<h3><a href="WebUI-Configuration-Guide-Chinese.html">WebUI 配置</a></h3>
+<p><strong>通过浏览器访问 AionUi</strong>
+- 启动 WebUI 模式
+- 远程访问配置
+- 认证和安全设置
+- 后台服务部署
+- 密码管理</p>
+<h3><a href="DingTalk-Bot-Setup-Guide-Chinese.html">钉钉机器人设置</a></h3>
+<p><strong>创建和配置钉钉机器人</strong>
+- 在钉钉开放平台创建机器人应用
+- 在 AionUi 中配置凭证
+- 授权用户并开始对话
+- 常见问题故障排除</p>
+<h3><a href="Scheduled-Tasks-Guide-Chinese.html">定时任务指南</a></h3>
+<p><strong>使用定时任务自动化您的工作</strong>
+- 自然语言任务设置
+- Cron 表达式指南
+- 任务管理和调度
+- 使用场景和示例</p>
+<h3><a href="AI-Assistants-Ecosystem-Guide-Chinese.html">AI 助手与技能生态</a></h3>
+<p><strong>助手和技能全面指南</strong>
+- 11 个内置专业助手
+- 内置技能概览
+- 自定义技能创建
+- 助手配置和使用</p>
+<h3><a href="Preview-Panel-Guide-Chinese.html">预览面板指南</a></h3>
+<p><strong>文件预览和编辑系统</strong>
+- 支持的文件格式（10+ 种格式）
+- 实时编辑能力
+- 多标签页管理
+- 版本历史和文件跟踪</p>
+<h2>❓ 支持与故障排除</h2>
+<h3><a href="FAQ-Chinese.html">常见问题</a></h3>
+<p><strong>常见问题和解决方案</strong>
+- 安装问题
+- 配置问题
+- 性能故障排除
+- 功能特定问题</p>
+<hr />
+<h2>🔗 相关资源</h2>
+<ul>
+<li><strong>应用案例</strong>: <a href="Use-Cases-Overview-Chinese.html">应用案例库</a> - 查看 AionUi 的实际应用</li>
+<li><strong>社区</strong>: <a href="https://github.com/iOfficeAI/AionUi/discussions">GitHub 讨论</a></li>
+<li><strong>问题反馈</strong>: <a href="https://github.com/iOfficeAI/AionUi/issues">报告问题</a></li>
+<li><strong>更新</strong>: <a href="https://github.com/iOfficeAI/AionUi/releases">GitHub 发布</a></li>
+</ul>
+<hr />
+<h2>💡 专业提示</h2>
+<ol>
+<li><strong>从简单开始</strong>: 从 Google 登录 Gemini 开始 - 这是最简单的入门方式</li>
+<li><strong>阅读前置条件</strong>: 每个教程都列出了开始前需要准备的内容</li>
+<li><strong>查看故障排除</strong>: 如果遇到问题，先查看常见问题</li>
+<li><strong>加入社区</strong>: 在 GitHub 讨论中从其他用户那里获得帮助</li>
+</ol>
+<hr />
+<p><em>需要帮助？查看我们的<a href="FAQ-Chinese.html">常见问题</a>或<a href="https://github.com/iOfficeAI/AionUi/issues">报告问题</a>！</em></p>
+  </div>
+</div>
+</body>
+</html>

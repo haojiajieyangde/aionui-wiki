@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌐 AionUi Remote Internet Access Tutorial — AionUI Wiki</title>
+<style>
+:root {
+  --bg: #f8f9fa;
+  --sidebar-bg: #1a1d23;
+  --sidebar-text: #c9cdd4;
+  --sidebar-hover: #2d323c;
+  --sidebar-active: #3b82f6;
+  --content-bg: #ffffff;
+  --text: #1f2937;
+  --text-light: #6b7280;
+  --border: #e5e7eb;
+  --accent: #3b82f6;
+  --accent-light: #eff6ff;
+  --code-bg: #f1f5f9;
+  --header-height: 56px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+/* Header */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--header-height);
+  background: var(--sidebar-bg); color: white; z-index: 100;
+  display: flex; align-items: center; padding: 0 20px;
+  gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.header h1 { font-size: 18px; font-weight: 600; }
+.header .subtitle { font-size: 13px; color: #9ca3af; }
+.header .lang-switch { margin-left: auto; }
+.header .lang-switch a {
+  color: #9ca3af; font-size: 13px; padding: 4px 10px; border-radius: 4px;
+  background: rgba(255,255,255,0.08);
+}
+/* Sidebar */
+.sidebar {
+  position: fixed; top: var(--header-height); left: 0; bottom: 0; width: 260px;
+  background: var(--sidebar-bg); overflow-y: auto; z-index: 50;
+  padding: 12px 0;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+.sidebar .section { padding: 8px 16px 4px; font-size: 11px; text-transform: uppercase; color: #6b7280; letter-spacing: 0.05em; font-weight: 600; }
+.sidebar a {
+  display: block; padding: 6px 16px 6px 20px; color: var(--sidebar-text);
+  font-size: 14px; border-left: 3px solid transparent;
+  transition: all 0.15s; text-decoration: none;
+}
+.sidebar a:hover { background: var(--sidebar-hover); color: white; }
+.sidebar a.active { background: rgba(59,130,246,0.1); color: white; border-left-color: var(--sidebar-active); }
+/* Main content */
+.content {
+  margin-left: 260px; margin-top: var(--header-height);
+  padding: 40px 48px; max-width: 900px;
+}
+.content-inner {
+  background: var(--content-bg); border-radius: 8px;
+  padding: 40px 48px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.content h1 { font-size: 28px; font-weight: 700; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.content h2 { font-size: 22px; font-weight: 600; margin-top: 32px; margin-bottom: 12px; }
+.content h3 { font-size: 18px; font-weight: 600; margin-top: 24px; margin-bottom: 8px; }
+.content p { margin-bottom: 16px; }
+.content ul, .content ol { margin-bottom: 16px; padding-left: 24px; }
+.content li { margin-bottom: 4px; }
+.content table { border-collapse: collapse; width: 100%; margin-bottom: 16px; font-size: 14px; }
+.content th, .content td { padding: 8px 12px; border: 1px solid var(--border); text-align: left; }
+.content th { background: var(--accent-light); font-weight: 600; }
+.content code { background: var(--code-bg); padding: 2px 6px; border-radius: 3px; font-size: 13px; font-family: 'SF Mono', 'Fira Code', monospace; }
+.content pre { background: var(--code-bg); padding: 16px; border-radius: 6px; overflow-x: auto; margin-bottom: 16px; }
+.content pre code { background: none; padding: 0; }
+.content blockquote { border-left: 4px solid var(--accent); padding: 8px 16px; margin-bottom: 16px; background: var(--accent-light); border-radius: 0 4px 4px 0; }
+.content hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .content { margin-left: 0; padding: 16px; }
+  .content-inner { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>AionUI Wiki</h1>
+  <span class="subtitle">AionUI 官方文档镜像 — AI Agent 协作平台</span>
+  <div class="lang-switch">
+    <a href="index.html">English</a> <a href="index-zh.html">简体中文</a>
+  </div>
+</div>
+<div class="sidebar">
+  <div class="section">📖 Wiki Pages</div>
+  <div class="section" style="color:#3b82f6;">English</div>
+<a href="ACP-Setup.html">🤖 AionUi Multi-Agent Mode Configuration Tutorial</a>
+<a href="AI-Assistants-Ecosystem-Guide.html">🛠️ AionUi AI Assistants &amp; Skills Ecosystem Guide</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide.html">AionUi Image Generation Tool Model Configuration Guide</a>
+<a href="Assistant-Configuration-Guide.html">🤖 AionUi Assistant Configuration Guide</a>
+<a href="Configuration-Guides.html">📚 AionUi Configuration &amp; Usage Guides</a>
+<a href="DingTalk-Bot-Setup-Guide.html">🤖 DingTalk Bot Setup Guide</a>
+<a href="FAQ.html">❓ AionUi Frequently Asked Questions</a>
+<a href="Getting-Started.html">🚀 AionUi Quick Start Guide</a>
+<a href="Home.html">AionUi Wiki</a>
+<a href="LLM-Configuration.html">⚙️ AionUi LLM Configuration Tutorial</a>
+<a href="MCP-Configuration-Guide.html">🔌 AionUi MCP Configuration Guide</a>
+<a href="Preview-Panel-Guide.html">📄 AionUi Preview Panel Guide</a>
+<a href="Remote-Agent-Guide.html">🌐 Remote Agent Configuration Guide</a>
+<a href="Remote-Internet-Access-Guide.html" class="active">🌐 AionUi Remote Internet Access Tutorial</a>
+<a href="Scheduled-Tasks-Guide.html">⏰ AionUi Scheduled Tasks Guide</a>
+<a href="Use-Cases-Overview.html">🎯 Application Use Cases</a>
+<a href="WebUI-Configuration-Guide-v2.html">AionUi WebUI Configuration Guide (v2.0.0+)</a>
+<a href="WebUI-Configuration-Guide.html">AionUi WebUI Configuration Guide</a>
+<div class="section" style="margin-top:12px;color:#6b7280;">中文</div>
+<a href="ACP-Setup-Chinese.html">🤖 AionUi 多Agent模式配置教程</a>
+<a href="AI-Assistants-Ecosystem-Guide-Chinese.html">🛠️ AionUi AI 助手与技能生态指南</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide-Chinese.html">AionUi 图像处理工具模型配置指南</a>
+<a href="Assistant-Configuration-Guide-Chinese.html">🤖 AionUi 助手配置指南</a>
+<a href="Configuration-Guides-Chinese.html">📚 AionUi 配置与使用教程</a>
+<a href="DingTalk-Bot-Setup-Guide-Chinese.html">🤖 钉钉机器人创建指南</a>
+<a href="FAQ-Chinese.html">❓ AionUi 常见问题解答</a>
+<a href="Getting-Started-Chinese.html">🚀 AionUi 快速入门指南</a>
+<a href="Home-Chinese.html">AionUi Wiki</a>
+<a href="LLM-Configuration-Chinese.html">⚙️ AionUi 大模型配置教程</a>
+<a href="MCP-Configuration-Guide-Chinese.html">🔌 AionUi MCP 配置教程</a>
+<a href="Preview-Panel-Guide-Chinese.html">📄 AionUi 预览面板指南</a>
+<a href="Remote-Agent-Guide-Chinese.html">🌐 远程 Agent 配置教程</a>
+<a href="Remote-Internet-Access-Guide-Chinese.html">🌐 AionUi 远程外网连接教程</a>
+<a href="Scheduled-Tasks-Guide-Chinese.html">⏰ AionUi 定时任务指南</a>
+<a href="Use-Cases-Overview-Chinese.html">🎯 应用案例库</a>
+<a href="WebUI-Configuration-Guide-Chinese-v2.html">AionUi WebUI 配置指南（v2.0.0+）</a>
+<a href="WebUI-Configuration-Guide-Chinese.html">AionUi WebUI 配置指南</a>
+</div>
+<div class="content">
+  <div class="content-inner">
+<h1>🌐 AionUi Remote Internet Access Tutorial</h1>
+<p>This tutorial explains how to configure AionUi for internet access, allowing you to access your AionUi instance from anywhere on the internet.</p>
+<p><strong><a href="Remote-Internet-Access-Guide.html">English</a></strong> | <a href="Remote-Internet-Access-Guide-Chinese.html">简体中文</a></p>
+<hr />
+<div align="center">
+  <img src="assets/Images/remote-telegram.png" alt="Remote Access Illustration" width="600" />
+</div>
+
+<hr />
+<blockquote>
+<p>💡 <strong>Turn AionUi into Your 24/7 Remote Assistant</strong></p>
+<p>With this tutorial, you can easily configure AionUi's remote access features to achieve:
+- 🌐 <strong>Access from Anywhere</strong>: Access your AionUi instance from anywhere with internet
+- 📱 <strong>Convenient Login</strong>: Support QR code scan for one-click login, no need to remember complex passwords
+- ⚡ <strong>Quick Setup</strong>: Complete configuration and start using in just 3-5 minutes</p>
+<p>Whether accessing your home server while traveling or enabling remote collaboration for team members, it's all easy to achieve!</p>
+</blockquote>
+<hr />
+<h2>🎯 Use Cases</h2>
+<ul>
+<li>Access your home server while traveling</li>
+<li>Allow team members to access remotely</li>
+<li>Use AionUi from anywhere with internet</li>
+<li>Deploy on cloud server for multiple users</li>
+<li>Access home server from office computer</li>
+<li>Access from mobile phone using cellular data</li>
+</ul>
+<hr />
+<h2>🔗 AionUi's 3 Remote Connection Methods</h2>
+<p>AionUi supports three remote connection methods. Choose based on your use case:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Connection Method</th>
+<th style="text-align: left;">Use Case</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Detailed Guide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>1. <a href="WebUI-Configuration-Guide#remote.html">LAN Connection</a></strong></td>
+<td style="text-align: left;">Access from devices on same WiFi/LAN</td>
+<td style="text-align: left;">Phone and computer on same WiFi, use <code>--remote</code> parameter</td>
+<td style="text-align: left;"><a href="WebUI-Configuration-Guide#remote.html">View Guide →</a></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>2. <a href="#solution-1-tailscale-most-recommended.html">Remote Software (Tailscale)</a></strong></td>
+<td style="text-align: left;">Cross-network access (e.g., office to home)</td>
+<td style="text-align: left;">Use VPN software like Tailscale, no public IP or server needed</td>
+<td style="text-align: left;"><a href="#solution-1-tailscale-most-recommended.html">View Guide →</a></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>3. <a href="#solution-2-server-deployment.html">Server Deployment</a></strong></td>
+<td style="text-align: left;">24/7 operation, public access</td>
+<td style="text-align: left;">Deploy on cloud server, access directly via public IP</td>
+<td style="text-align: left;"><a href="#solution-2-server-deployment.html">View Guide →</a></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>💡 <strong>How to Choose?</strong>
+- Using on same WiFi → Choose <strong>LAN Connection</strong>
+- Access from office to home, or mobile using cellular data → Choose <strong>Remote Software (Tailscale)</strong>
+- Need 24/7 operation or public internet access → Choose <strong>Server Deployment</strong></p>
+<p>⚠️ <strong>Note</strong>: WebUI currently supports single user (admin) only. Multiple people can access using the same admin account, but separate user accounts are not supported yet.</p>
+</blockquote>
+<hr />
+<p><a id="solution-comparison"></a></p>
+<h2>📋 Solution Comparison</h2>
+<h3>Quick Overview</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Solution</th>
+<th style="text-align: left;">One-Sentence Description</th>
+<th style="text-align: left;">Who Should Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>🔐 Tailscale</strong></td>
+<td style="text-align: left;">Install software, log in, and you're done</td>
+<td style="text-align: left;">People who need cross-network access</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>🖥️ Server Deployment</strong></td>
+<td style="text-align: left;">Deploy on cloud server for direct internet access</td>
+<td style="text-align: left;">People with cloud server, need 24/7 operation or public access</td>
+</tr>
+</tbody>
+</table>
+<h3>Detailed Comparison</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Solution</th>
+<th style="text-align: center;">Difficulty</th>
+<th style="text-align: left;">Requirements</th>
+<th style="text-align: left;">Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>Tailscale</strong></td>
+<td style="text-align: center;">⭐ Very Easy</td>
+<td style="text-align: left;">Install software</td>
+<td style="text-align: left;">Cross-network access, personal use</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Server Deployment</strong></td>
+<td style="text-align: center;">⭐⭐ Medium</td>
+<td style="text-align: left;">Cloud server</td>
+<td style="text-align: left;">24/7 operation, public internet access</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><a id="solution-1-tailscale-most-recommended"></a></p>
+<h2>🔐 Solution 1: Using Tailscale</h2>
+<h3>When to Use?</h3>
+<ul>
+<li>Want to access AionUi at home from office</li>
+<li>Want to access AionUi at home from phone (using cellular data)</li>
+<li>Need cross-network access</li>
+</ul>
+<hr />
+<h3>How to Use?</h3>
+<video width="100%" controls>
+  <source src="assets/video/1月26日(1).mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+
+<blockquote>
+<p>💡 <strong>Video Tutorial</strong>: The video above demonstrates the complete configuration process. If the video cannot play, please refer to the text steps below.</p>
+</blockquote>
+<h4>Step 1: Start WebUI in AionUi Interface</h4>
+<p>On the computer running AionUi, open the AionUi application and start the WebUI service from the interface:</p>
+<ol>
+<li>Open the AionUi application</li>
+<li>Click <strong>"WebUI"</strong> in the left menu</li>
+<li>In the WebUI settings page:
+   - Toggle on <strong>"Enable WebUI"</strong> switch
+   - Toggle on <strong>"Allow LAN Access"</strong> switch</li>
+<li>After starting successfully, the interface will display:
+   - Access URL (e.g., <code>http://192.168.2.XXX:25808</code>)
+   - Login information (username and password)</li>
+</ol>
+<div align="center">
+  <img src="assets/Images/remote-webuisetting1.png" alt="AionUi WebUI Settings" width="600" />
+</div>
+
+<blockquote>
+<p>💡 <strong>Tip</strong>: If you prefer using the command line, you can also start with <code>--webui --remote</code> parameter (see "Alternative: Command Line Start" below).</p>
+</blockquote>
+<h4>Step 2: Install and Log in to Tailscale on the Computer Running AionUi</h4>
+<ol>
+<li>Visit download page: <strong>https://tailscale.com/download</strong></li>
+<li>Download and install Tailscale desktop version</li>
+<li>Open Tailscale and log in with your account (register if you don't have an account)</li>
+</ol>
+<div align="center">
+  <img src="assets/Images/remote-tail-download.png" alt="Tailscale Download Page" width="600" />
+</div>
+
+<h4>Step 3: Get Tailscale IP and Combine Access URL</h4>
+<p>After successful login, Tailscale will assign a virtual IP address to your device (typically in the format <code>100.x.x.x</code>).</p>
+<p>In the Tailscale client interface, you can see the IP address assigned to the current device:</p>
+<div align="center">
+  <img src="assets/Images/remote-tail-desktop.png" alt="Tailscale IP Address Display" width="600" />
+</div>
+
+<p><strong>Combine Access URL</strong>:
+- Copy the Tailscale IP address (e.g., <code>100.XX.5.123</code>)
+- Add port number <code>:25808</code> after it
+- Complete access URL format: <code>http://100.XX.5.123:25808</code></p>
+<blockquote>
+<p>⚠️ <strong>Important</strong>:
+- <strong>Use the Tailscale IP address of the device where you want to run AionUi</strong>
+- <strong>Access URL format</strong>: <code>http://Tailscale-IP-Address:25808</code>
+- <strong>Example</strong>: If the Tailscale IP is <code>100.XX.5.123</code>, then the access URL is <code>http://100.XX.5.123:25808</code></p>
+<p>💡 <strong>Tip</strong>: You can also run <code>tailscale ip</code> in the command line to view the IP address.</p>
+</blockquote>
+<h4>Step 4: Install and Log in to Tailscale on Remote Device (Mobile)</h4>
+<p>On the device you want to access AionUi from (using mobile phone as example), you need to complete the following:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Step</th>
+<th style="text-align: left;">Instructions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>1. Install Tailscale</strong></td>
+<td style="text-align: left;">Search for "Tailscale" in your phone's app store and download<br>Or visit <strong>https://tailscale.com/download</strong> to download mobile version</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>2. Log in to Tailscale</strong></td>
+<td style="text-align: left;">Open Tailscale app<br>Log in with the <strong>same account as in Step 2</strong><br>Make sure it shows as "Connected"</td>
+</tr>
+</tbody>
+</table>
+<div align="center">
+  <img src="assets/Images/remote-tail-login-1.png" alt="Mobile Tailscale Login" width="300" />
+</div>
+
+<h4>Step 5: Access AionUi in Remote Device Browser</h4>
+<ol>
+<li>
+<p><strong>Open Browser</strong>: Open your phone browser (Safari, Chrome, etc.)</p>
+</li>
+<li>
+<p><strong>Enter Access URL</strong>: Enter the access URL you combined in Step 3:</p>
+</li>
+</ol>
+<p><code>http://100.XX.5.123:25808</code></p>
+<p>Replace <code>100.XX.5.123</code> with the actual Tailscale IP address you got in Step 3.</p>
+<ol start="3">
+<li><strong>View Login Page</strong>: After entering the address, you'll see the AionUi login page</li>
+</ol>
+<div align="center">
+     <img src="assets/Images/remote-tail-login-page.jpg" alt="AionUi Login Page" width="300" />
+   </div>
+
+<ol start="4">
+<li><strong>Login</strong>: There are two login methods</li>
+</ol>
+<p><strong>Method 1: QR Code Scan One-Click Login (Recommended)</strong> ⭐</p>
+<ul>
+<li>On the login page, scan the QR code with your phone to log in instantly without entering a password</li>
+<li>More convenient and faster, recommended to use this method</li>
+</ul>
+<div align="center">
+     <img src="assets/Images/scan qr code.png" alt="Scan QR Code to Login" width="300" />
+   </div>
+
+<p><strong>Method 2: Username and Password Login</strong></p>
+<ul>
+<li>Username: <code>admin</code></li>
+<li>Password: initial password shown in Step 1 WebUI settings</li>
+</ul>
+<div align="center">
+     <img src="assets/Images/remote-cheak-password.png" alt="Check Password" width="300" />
+   </div>
+
+<ol start="5">
+<li><strong>Enter Chat Interface</strong>: After successful login, you'll enter the AionUi chat interface. Now you can use AionUi on your phone</li>
+</ol>
+<div align="center">
+     <img src="assets/Images/remote-tail-talk-homepage.jpg" alt="AionUi Chat Interface" width="300" />
+   </div>
+
+<ol start="6">
+<li><strong>Start Conversation</strong>: After starting a conversation, you can begin chatting with AionUi</li>
+</ol>
+<div align="center">
+     <img src="assets/Images/remote-tail-talk-chatdetail.jpg" alt="AionUi Conversation Interface" width="300" />
+   </div>
+
+<blockquote>
+<p>💡 <strong>Tips</strong>:
+- If you can't access, check if Tailscale on both devices shows as "Connected"
+- Make sure "Allow LAN Access" is enabled on the device running AionUi
+- On first access, the browser may show a security warning, which is normal - click "Continue" to proceed</p>
+</blockquote>
+<hr />
+<h3>Alternative: Command Line Start</h3>
+<p>If you prefer using the command line to start WebUI, you can use the following commands on the computer running AionUi:</p>
+<p><strong>Windows:</strong></p>
+<div class="codehilite"><pre><span></span><code>AionUi.exe --webui --remote
+</code></pre></div>
+
+<p><strong>Mac:</strong></p>
+<div class="codehilite"><pre><span></span><code>/Applications/AionUi.app/Contents/MacOS/AionUi<span class="w"> </span>--webui<span class="w"> </span>--remote
+</code></pre></div>
+
+<p><strong>Linux:</strong></p>
+<div class="codehilite"><pre><span></span><code>AionUi<span class="w"> </span>--webui<span class="w"> </span>--remote
+</code></pre></div>
+
+<p>After starting successfully, the terminal will display the access URL and initial password.</p>
+<hr />
+<h3>Common Commands</h3>
+<ul>
+<li>Get IP: <code>tailscale ip</code></li>
+<li>Check device status: <code>tailscale status</code></li>
+</ul>
+<hr />
+<p><a id="solution-2-server-deployment"></a></p>
+<h2>🖥️ Solution 2: Server Deployment</h2>
+<p>If you have a cloud server (e.g., AWS, Alibaba Cloud, Tencent Cloud, etc.), you can deploy AionUi directly on the server for public internet access.</p>
+<h3>When to Use?</h3>
+<ul>
+<li>Need 24/7 operation</li>
+<li>Need stable public internet access</li>
+<li>Have cloud server resources</li>
+<li>Want to access from anywhere via public IP</li>
+</ul>
+<blockquote>
+<p>⚠️ <strong>Note</strong>: WebUI currently supports single user (admin) only. Multiple people can access using the same admin account, but separate user accounts are not supported yet.</p>
+</blockquote>
+<h3>Prerequisites</h3>
+<ul>
+<li>Purchased cloud server (Linux system, Ubuntu recommended)</li>
+<li>Server has public IP</li>
+<li>AionUi installed</li>
+</ul>
+<hr />
+<h3>🐧 Linux Server Deployment (Recommended)</h3>
+<h4>Step 1: Create systemd Service File</h4>
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/systemd/system/aionui-webui.service
+</code></pre></div>
+
+<h4>Step 2: Add Configuration</h4>
+<div class="codehilite"><pre><span></span><code><span class="k">[Unit]</span>
+<span class="na">Description</span><span class="o">=</span><span class="s">AionUi WebUI Service</span>
+<span class="na">After</span><span class="o">=</span><span class="s">network.target</span>
+
+<span class="k">[Service]</span>
+<span class="na">Type</span><span class="o">=</span><span class="s">simple</span>
+<span class="na">User</span><span class="o">=</span><span class="s">YOUR_USERNAME</span>
+<span class="na">WorkingDirectory</span><span class="o">=</span><span class="s">/home/YOUR_USERNAME</span>
+<span class="na">ExecStart</span><span class="o">=</span><span class="s">/usr/bin/AionUi --webui --remote</span>
+<span class="na">Restart</span><span class="o">=</span><span class="s">on-failure</span>
+<span class="na">RestartSec</span><span class="o">=</span><span class="s">10</span>
+
+<span class="k">[Install]</span>
+<span class="na">WantedBy</span><span class="o">=</span><span class="s">multi-user.target</span>
+</code></pre></div>
+
+<blockquote>
+<p>💡 <strong>Tip</strong>: Replace <code>YOUR_USERNAME</code> and <code>/usr/bin/AionUi</code> with actual values. If AionUi is not in <code>/usr/bin/</code>, use the full path.</p>
+</blockquote>
+<h4>Step 3: Enable and Start Service</h4>
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
+sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>aionui-webui.service
+sudo<span class="w"> </span>systemctl<span class="w"> </span>start<span class="w"> </span>aionui-webui.service
+sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>aionui-webui.service
+</code></pre></div>
+
+<h4>Step 4: Configure Firewall</h4>
+<p>Open port 25808:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Ubuntu/Debian (ufw)</span>
+sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="m">25808</span>/tcp
+sudo<span class="w"> </span>ufw<span class="w"> </span>reload
+
+<span class="c1"># CentOS/RHEL (firewalld)</span>
+sudo<span class="w"> </span>firewall-cmd<span class="w"> </span>--permanent<span class="w"> </span>--add-port<span class="o">=</span><span class="m">25808</span>/tcp
+sudo<span class="w"> </span>firewall-cmd<span class="w"> </span>--reload
+</code></pre></div>
+
+<h4>Step 5: Get Access Address</h4>
+<p>Check service logs for access address:</p>
+<div class="codehilite"><pre><span></span><code>sudo<span class="w"> </span>journalctl<span class="w"> </span>-u<span class="w"> </span>aionui-webui.service<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s2">&quot;WebUI&quot;</span>
+</code></pre></div>
+
+<p>Or directly access using server public IP: <code>http://Your-Server-IP:25808</code></p>
+<p><strong>Common Management Commands:</strong></p>
+<ul>
+<li>View logs: <code>sudo journalctl -u aionui-webui.service -f</code></li>
+<li>Restart service: <code>sudo systemctl restart aionui-webui.service</code></li>
+<li>Stop service: <code>sudo systemctl stop aionui-webui.service</code></li>
+<li>Check status: <code>sudo systemctl status aionui-webui.service</code></li>
+</ul>
+<hr />
+<h3>🍎 macOS Server Deployment</h3>
+<h4>Step 1: Create LaunchAgent Configuration File</h4>
+<p>Create <code>~/Library/LaunchAgents/com.aionui.webui.plist</code>:</p>
+<div class="codehilite"><pre><span></span><code><span class="cp">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;</span>
+<span class="cp">&lt;!DOCTYPE plist PUBLIC &quot;-//Apple//DTD PLIST 1.0//EN&quot; &quot;http://www.apple.com/DTDs/PropertyList-1.0.dtd&quot;&gt;</span>
+<span class="nt">&lt;plist</span><span class="w"> </span><span class="na">version=</span><span class="s">&quot;1.0&quot;</span><span class="nt">&gt;</span>
+<span class="nt">&lt;dict&gt;</span>
+<span class="w">  </span><span class="nt">&lt;key&gt;</span>Label<span class="nt">&lt;/key&gt;</span>
+<span class="w">  </span><span class="nt">&lt;string&gt;</span>com.aionui.webui<span class="nt">&lt;/string&gt;</span>
+<span class="w">  </span><span class="nt">&lt;key&gt;</span>ProgramArguments<span class="nt">&lt;/key&gt;</span>
+<span class="w">  </span><span class="nt">&lt;array&gt;</span>
+<span class="w">    </span><span class="nt">&lt;string&gt;</span>/Applications/AionUi.app/Contents/MacOS/AionUi<span class="nt">&lt;/string&gt;</span>
+<span class="w">    </span><span class="nt">&lt;string&gt;</span>--webui<span class="nt">&lt;/string&gt;</span>
+<span class="w">    </span><span class="nt">&lt;string&gt;</span>--remote<span class="nt">&lt;/string&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/array&gt;</span>
+<span class="w">  </span><span class="nt">&lt;key&gt;</span>RunAtLoad<span class="nt">&lt;/key&gt;</span>
+<span class="w">  </span><span class="nt">&lt;true/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;key&gt;</span>KeepAlive<span class="nt">&lt;/key&gt;</span>
+<span class="w">  </span><span class="nt">&lt;true/&gt;</span>
+<span class="nt">&lt;/dict&gt;</span>
+<span class="nt">&lt;/plist&gt;</span>
+</code></pre></div>
+
+<h4>Step 2: Start Service</h4>
+<div class="codehilite"><pre><span></span><code>launchctl<span class="w"> </span>load<span class="w"> </span>~/Library/LaunchAgents/com.aionui.webui.plist
+launchctl<span class="w"> </span>start<span class="w"> </span>com.aionui.webui
+</code></pre></div>
+
+<h4>Step 3: Configure Firewall</h4>
+<p>Open port 25808 in "System Settings" → "Network" → "Firewall".</p>
+<hr />
+<h3>💡 Server Deployment Advantages</h3>
+<ul>
+<li>✅ <strong>24/7 Operation</strong>: Server auto-restarts, no manual maintenance needed</li>
+<li>✅ <strong>Stable and Reliable</strong>: Cloud servers typically have better network and stability</li>
+<li>✅ <strong>Public Network Access</strong>: Access your AionUi instance directly via public IP or domain</li>
+<li>✅ <strong>Remote Access</strong>: Access your AionUi instance from anywhere</li>
+</ul>
+<blockquote>
+<p>⚠️ <strong>Note</strong>: WebUI currently supports single user (admin) only. Multi-user functionality is under development.
+- ✅ <strong>Public Internet Access</strong>: Direct access via public IP or domain</p>
+</blockquote>
+<hr />
+<p><a id="security-recommendations"></a></p>
+<h2>🔒 Security Recommendations</h2>
+<p>⚠️ <strong>Important Security Tips</strong>:</p>
+<ol>
+<li><strong>Strong Passwords</strong>: Use complex admin passwords</li>
+<li><strong>Firewall Configuration</strong>: Only open necessary ports (25808)</li>
+<li><strong>Cloud Server Security Group</strong>: Configure security group rules to restrict access source IPs (if possible)</li>
+<li><strong>Regular Updates</strong>: Keep AionUi and system updated</li>
+<li><strong>Monitor Logs</strong>: Regularly check access logs and service status</li>
+<li><strong>Tailscale Encryption</strong>: Using Tailscale provides built-in end-to-end encryption, no additional configuration needed</li>
+</ol>
+<h3>Benefits of Using Tailscale</h3>
+<ul>
+<li>Simple configuration, just install and log in</li>
+<li>Encrypted data transmission</li>
+<li>No need to configure router or server</li>
+</ul>
+<hr />
+<p><a id="troubleshooting"></a></p>
+<h2>🛠️ Troubleshooting</h2>
+<h3>Tailscale Related Issues</h3>
+<p><strong>Q: Cannot connect to Tailscale network?</strong></p>
+<ol>
+<li>Check if all devices are logged in with the same account</li>
+<li>Confirm Tailscale client is running</li>
+<li>Check if firewall allows Tailscale traffic</li>
+<li>Try restarting Tailscale: <code>sudo tailscale restart</code></li>
+</ol>
+<p><strong>Q: Cannot access AionUi?</strong></p>
+<ol>
+<li>Confirm AionUi is started with <code>--remote</code> flag</li>
+<li>Check if Tailscale IP is correct: <code>tailscale ip</code></li>
+<li>Confirm port 25808 is not occupied</li>
+<li>Try using device name instead of IP to access</li>
+</ol>
+<p><strong>Q: How to check Tailscale connection status?</strong></p>
+<div class="codehilite"><pre><span></span><code>tailscale<span class="w"> </span>status
+</code></pre></div>
+
+<p>This will show all devices and their connection status.</p>
+<h3>Server Deployment Issues</h3>
+<p><strong>Q: Service cannot start?</strong></p>
+<ol>
+<li>Check if AionUi path is correct: <code>which AionUi</code> or <code>whereis AionUi</code></li>
+<li>Check user permissions: Ensure the user in service file has execution permissions</li>
+<li>View detailed errors: <code>sudo journalctl -u aionui-webui.service -n 50</code></li>
+</ol>
+<p><strong>Q: Cannot access server from internet?</strong></p>
+<ol>
+<li>Check if firewall has opened port 25808</li>
+<li>Check if cloud server security group rules allow port 25808</li>
+<li>Confirm AionUi is started with <code>--remote</code> flag</li>
+<li>Verify service is running: <code>sudo systemctl status aionui-webui.service</code></li>
+</ol>
+<p><strong>Q: How to check if port is open?</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Using telnet test</span>
+telnet<span class="w"> </span>Your-Server-IP<span class="w"> </span><span class="m">25808</span>
+
+<span class="c1"># Or using nc (netcat)</span>
+nc<span class="w"> </span>-zv<span class="w"> </span>Your-Server-IP<span class="w"> </span><span class="m">25808</span>
+
+<span class="c1"># Check local port listening</span>
+sudo<span class="w"> </span>netstat<span class="w"> </span>-tlnp<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="m">25808</span>
+</code></pre></div>
+
+<p><strong>Q: Service auto-restart failed?</strong></p>
+<ol>
+<li>Check logs for specific errors: <code>sudo journalctl -u aionui-webui.service</code></li>
+<li>Confirm AionUi executable path is correct</li>
+<li>Check disk space: <code>df -h</code></li>
+<li>Check memory usage: <code>free -h</code></li>
+</ol>
+<hr />
+<h2>🔗 Related Resources</h2>
+<ul>
+<li><a href="WebUI-Configuration-Guide.html">🌐 WebUI Configuration Guide</a> - WebUI basic configuration</li>
+<li><a href="WebUI-Configuration-Guide#tailscale.html">🔐 Tailscale Cross-Network Access</a> - Using Tailscale for access</li>
+<li><a href="WebUI-Configuration-Guide#remote.html">🌍 LAN Remote Access</a> - Remote access within same network</li>
+<li><a href="WebUI-Configuration-Guide#server.html">🖥️ Server Deployment</a> - Server deployment guide</li>
+<li><a href="https://tailscale.com/kb/">Tailscale Official Documentation</a> - Tailscale detailed documentation</li>
+</ul>
+<hr />
+<p><strong>Happy configuring remote internet access!</strong> 🚀</p>
+  </div>
+</div>
+</body>
+</html>

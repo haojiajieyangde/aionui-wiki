@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⏰ AionUi Scheduled Tasks Guide — AionUI Wiki</title>
+<style>
+:root {
+  --bg: #f8f9fa;
+  --sidebar-bg: #1a1d23;
+  --sidebar-text: #c9cdd4;
+  --sidebar-hover: #2d323c;
+  --sidebar-active: #3b82f6;
+  --content-bg: #ffffff;
+  --text: #1f2937;
+  --text-light: #6b7280;
+  --border: #e5e7eb;
+  --accent: #3b82f6;
+  --accent-light: #eff6ff;
+  --code-bg: #f1f5f9;
+  --header-height: 56px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+/* Header */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--header-height);
+  background: var(--sidebar-bg); color: white; z-index: 100;
+  display: flex; align-items: center; padding: 0 20px;
+  gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.header h1 { font-size: 18px; font-weight: 600; }
+.header .subtitle { font-size: 13px; color: #9ca3af; }
+.header .lang-switch { margin-left: auto; }
+.header .lang-switch a {
+  color: #9ca3af; font-size: 13px; padding: 4px 10px; border-radius: 4px;
+  background: rgba(255,255,255,0.08);
+}
+/* Sidebar */
+.sidebar {
+  position: fixed; top: var(--header-height); left: 0; bottom: 0; width: 260px;
+  background: var(--sidebar-bg); overflow-y: auto; z-index: 50;
+  padding: 12px 0;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+.sidebar .section { padding: 8px 16px 4px; font-size: 11px; text-transform: uppercase; color: #6b7280; letter-spacing: 0.05em; font-weight: 600; }
+.sidebar a {
+  display: block; padding: 6px 16px 6px 20px; color: var(--sidebar-text);
+  font-size: 14px; border-left: 3px solid transparent;
+  transition: all 0.15s; text-decoration: none;
+}
+.sidebar a:hover { background: var(--sidebar-hover); color: white; }
+.sidebar a.active { background: rgba(59,130,246,0.1); color: white; border-left-color: var(--sidebar-active); }
+/* Main content */
+.content {
+  margin-left: 260px; margin-top: var(--header-height);
+  padding: 40px 48px; max-width: 900px;
+}
+.content-inner {
+  background: var(--content-bg); border-radius: 8px;
+  padding: 40px 48px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.content h1 { font-size: 28px; font-weight: 700; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.content h2 { font-size: 22px; font-weight: 600; margin-top: 32px; margin-bottom: 12px; }
+.content h3 { font-size: 18px; font-weight: 600; margin-top: 24px; margin-bottom: 8px; }
+.content p { margin-bottom: 16px; }
+.content ul, .content ol { margin-bottom: 16px; padding-left: 24px; }
+.content li { margin-bottom: 4px; }
+.content table { border-collapse: collapse; width: 100%; margin-bottom: 16px; font-size: 14px; }
+.content th, .content td { padding: 8px 12px; border: 1px solid var(--border); text-align: left; }
+.content th { background: var(--accent-light); font-weight: 600; }
+.content code { background: var(--code-bg); padding: 2px 6px; border-radius: 3px; font-size: 13px; font-family: 'SF Mono', 'Fira Code', monospace; }
+.content pre { background: var(--code-bg); padding: 16px; border-radius: 6px; overflow-x: auto; margin-bottom: 16px; }
+.content pre code { background: none; padding: 0; }
+.content blockquote { border-left: 4px solid var(--accent); padding: 8px 16px; margin-bottom: 16px; background: var(--accent-light); border-radius: 0 4px 4px 0; }
+.content hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .content { margin-left: 0; padding: 16px; }
+  .content-inner { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>AionUI Wiki</h1>
+  <span class="subtitle">AionUI 官方文档镜像 — AI Agent 协作平台</span>
+  <div class="lang-switch">
+    <a href="index.html">English</a> <a href="index-zh.html">简体中文</a>
+  </div>
+</div>
+<div class="sidebar">
+  <div class="section">📖 Wiki Pages</div>
+  <div class="section" style="color:#3b82f6;">English</div>
+<a href="ACP-Setup.html">🤖 AionUi Multi-Agent Mode Configuration Tutorial</a>
+<a href="AI-Assistants-Ecosystem-Guide.html">🛠️ AionUi AI Assistants &amp; Skills Ecosystem Guide</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide.html">AionUi Image Generation Tool Model Configuration Guide</a>
+<a href="Assistant-Configuration-Guide.html">🤖 AionUi Assistant Configuration Guide</a>
+<a href="Configuration-Guides.html">📚 AionUi Configuration &amp; Usage Guides</a>
+<a href="DingTalk-Bot-Setup-Guide.html">🤖 DingTalk Bot Setup Guide</a>
+<a href="FAQ.html">❓ AionUi Frequently Asked Questions</a>
+<a href="Getting-Started.html">🚀 AionUi Quick Start Guide</a>
+<a href="Home.html">AionUi Wiki</a>
+<a href="LLM-Configuration.html">⚙️ AionUi LLM Configuration Tutorial</a>
+<a href="MCP-Configuration-Guide.html">🔌 AionUi MCP Configuration Guide</a>
+<a href="Preview-Panel-Guide.html">📄 AionUi Preview Panel Guide</a>
+<a href="Remote-Agent-Guide.html">🌐 Remote Agent Configuration Guide</a>
+<a href="Remote-Internet-Access-Guide.html">🌐 AionUi Remote Internet Access Tutorial</a>
+<a href="Scheduled-Tasks-Guide.html" class="active">⏰ AionUi Scheduled Tasks Guide</a>
+<a href="Use-Cases-Overview.html">🎯 Application Use Cases</a>
+<a href="WebUI-Configuration-Guide-v2.html">AionUi WebUI Configuration Guide (v2.0.0+)</a>
+<a href="WebUI-Configuration-Guide.html">AionUi WebUI Configuration Guide</a>
+<div class="section" style="margin-top:12px;color:#6b7280;">中文</div>
+<a href="ACP-Setup-Chinese.html">🤖 AionUi 多Agent模式配置教程</a>
+<a href="AI-Assistants-Ecosystem-Guide-Chinese.html">🛠️ AionUi AI 助手与技能生态指南</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide-Chinese.html">AionUi 图像处理工具模型配置指南</a>
+<a href="Assistant-Configuration-Guide-Chinese.html">🤖 AionUi 助手配置指南</a>
+<a href="Configuration-Guides-Chinese.html">📚 AionUi 配置与使用教程</a>
+<a href="DingTalk-Bot-Setup-Guide-Chinese.html">🤖 钉钉机器人创建指南</a>
+<a href="FAQ-Chinese.html">❓ AionUi 常见问题解答</a>
+<a href="Getting-Started-Chinese.html">🚀 AionUi 快速入门指南</a>
+<a href="Home-Chinese.html">AionUi Wiki</a>
+<a href="LLM-Configuration-Chinese.html">⚙️ AionUi 大模型配置教程</a>
+<a href="MCP-Configuration-Guide-Chinese.html">🔌 AionUi MCP 配置教程</a>
+<a href="Preview-Panel-Guide-Chinese.html">📄 AionUi 预览面板指南</a>
+<a href="Remote-Agent-Guide-Chinese.html">🌐 远程 Agent 配置教程</a>
+<a href="Remote-Internet-Access-Guide-Chinese.html">🌐 AionUi 远程外网连接教程</a>
+<a href="Scheduled-Tasks-Guide-Chinese.html">⏰ AionUi 定时任务指南</a>
+<a href="Use-Cases-Overview-Chinese.html">🎯 应用案例库</a>
+<a href="WebUI-Configuration-Guide-Chinese-v2.html">AionUi WebUI 配置指南（v2.0.0+）</a>
+<a href="WebUI-Configuration-Guide-Chinese.html">AionUi WebUI 配置指南</a>
+</div>
+<div class="content">
+  <div class="content-inner">
+<h1>⏰ AionUi Scheduled Tasks Guide</h1>
+<p>This guide explains how to use AionUi's scheduled tasks feature to automate your work and achieve true 7×24 hours unattended operation.</p>
+<p><strong><a href="Scheduled-Tasks-Guide.html">English</a></strong> | <a href="Scheduled-Tasks-Guide-Chinese.html">简体中文</a></p>
+<h2>🎯 What are Scheduled Tasks?</h2>
+<p>Scheduled tasks allow you to set up automatic operations that run at specified times. After configuration, the AI assistant will automatically execute according to your set schedule, truly achieving 7×24 hours unattended operation.</p>
+<h3>Key Features</h3>
+<ul>
+<li><strong>Natural Language Setup</strong> - Tell AI what to do using natural language, just like chatting normally</li>
+<li><strong>Flexible Scheduling</strong> - Support cron expressions for complex schedules (daily, weekly, monthly, custom intervals)</li>
+<li><strong>Easy Management</strong> - Create, modify, enable/disable, delete, and view scheduled tasks anytime</li>
+<li><strong>Conversation-Bound</strong> - Each scheduled task is bound to a conversation, maintaining context and history</li>
+<li><strong>Automatic Execution</strong> - Tasks run automatically at scheduled times, sending messages to the conversation</li>
+</ul>
+<hr />
+<h2>🚀 Quick Start</h2>
+<h3>Step 1: Create a Conversation</h3>
+<ol>
+<li>Open AionUi application</li>
+<li>Create a new conversation or use an existing one</li>
+<li>Make sure the conversation has a working directory associated (optional but recommended)</li>
+</ol>
+<h3>Step 2: Request a Scheduled Task</h3>
+<p>Simply tell the AI assistant what you want to schedule using natural language:</p>
+<p><strong>Example 1: Daily Reminder</strong></p>
+<div class="codehilite"><pre><span></span><code>Please remind me every day at 9:00 AM to check my email
+</code></pre></div>
+
+<p><strong>Example 2: Weekly Report</strong></p>
+<div class="codehilite"><pre><span></span><code>Create a task to generate a weekly summary every Monday at 8:00 AM
+</code></pre></div>
+
+<p><strong>Example 3: Regular Data Collection</strong></p>
+<div class="codehilite"><pre><span></span><code>Set up a task to collect data every 30 minutes
+</code></pre></div>
+
+<h3>Step 3: Confirm the Task</h3>
+<p>The AI will:
+1. Query existing tasks in the conversation
+2. If a task exists, ask if you want to replace it
+3. Create the scheduled task with the appropriate cron expression
+4. Confirm the task details</p>
+<hr />
+<h2>📋 How It Works</h2>
+<h3>Task Creation Process</h3>
+<p>When you request a scheduled task, the AI assistant follows this workflow:</p>
+<ol>
+<li><strong>Query Existing Tasks</strong> - Checks if the conversation already has a scheduled task</li>
+<li><strong>Ask for Confirmation</strong> - If a task exists, asks whether to replace it or keep it</li>
+<li><strong>Create Task</strong> - Generates the cron expression and creates the task</li>
+<li><strong>Confirm Details</strong> - Shows the task name, schedule, and message</li>
+</ol>
+<h3>Important Rules</h3>
+<ul>
+<li><strong>One Task Per Conversation</strong> - Each conversation can only have ONE scheduled task</li>
+<li><strong>Conversation Binding</strong> - Tasks are bound to specific conversations, maintaining context</li>
+<li><strong>Automatic Execution</strong> - When triggered, the task sends a message to the bound conversation</li>
+<li><strong>Context Preservation</strong> - The conversation maintains its full history and context</li>
+</ul>
+<hr />
+<h2>⏰ Cron Expression Guide</h2>
+<h3>Basic Cron Format</h3>
+<p>Cron expressions use the following format:</p>
+<div class="codehilite"><pre><span></span><code><span class="err">┌─────────────</span><span class="w"> </span><span class="n">minute</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="o">-</span><span class="mi">59</span><span class="p">)</span>
+<span class="err">│</span><span class="w"> </span><span class="err">┌─────────────</span><span class="w"> </span><span class="n">hour</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="o">-</span><span class="mi">23</span><span class="p">)</span>
+<span class="err">│</span><span class="w"> </span><span class="err">│</span><span class="w"> </span><span class="err">┌─────────────</span><span class="w"> </span><span class="n">day</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">month</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="mi">31</span><span class="p">)</span>
+<span class="err">│</span><span class="w"> </span><span class="err">│</span><span class="w"> </span><span class="err">│</span><span class="w"> </span><span class="err">┌─────────────</span><span class="w"> </span><span class="n">month</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="o">-</span><span class="mi">12</span><span class="p">)</span>
+<span class="err">│</span><span class="w"> </span><span class="err">│</span><span class="w"> </span><span class="err">│</span><span class="w"> </span><span class="err">│</span><span class="w"> </span><span class="err">┌─────────────</span><span class="w"> </span><span class="n">day</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">week</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="o">-</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="n">SUN</span><span class="o">-</span><span class="n">SAT</span><span class="p">)</span>
+<span class="err">│</span><span class="w"> </span><span class="err">│</span><span class="w"> </span><span class="err">│</span><span class="w"> </span><span class="err">│</span><span class="w"> </span><span class="err">│</span>
+<span class="o">*</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="o">*</span>
+</code></pre></div>
+
+<h3>Common Examples</h3>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0 9 * * *</code></td>
+<td>Every day at 9:00 AM</td>
+</tr>
+<tr>
+<td><code>0 9 * * MON</code></td>
+<td>Every Monday at 9:00 AM</td>
+</tr>
+<tr>
+<td><code>0 9 * * MON-FRI</code></td>
+<td>Weekdays at 9:00 AM</td>
+</tr>
+<tr>
+<td><code>*/30 * * * *</code></td>
+<td>Every 30 minutes</td>
+</tr>
+<tr>
+<td><code>0 */2 * * *</code></td>
+<td>Every 2 hours</td>
+</tr>
+<tr>
+<td><code>0 0 1 * *</code></td>
+<td>1st of every month at midnight</td>
+</tr>
+<tr>
+<td><code>0 18 * * FRI</code></td>
+<td>Every Friday at 6:00 PM</td>
+</tr>
+<tr>
+<td><code>0 9,18 * * *</code></td>
+<td>Every day at 9:00 AM and 6:00 PM</td>
+</tr>
+</tbody>
+</table>
+<h3>Special Characters</h3>
+<ul>
+<li><code>*</code> - Any value (matches all)</li>
+<li><code>,</code> - List separator (e.g., <code>1,3,5</code> for specific values)</li>
+<li><code>-</code> - Range (e.g., <code>MON-FRI</code> for weekdays)</li>
+<li><code>/</code> - Step (e.g., <code>*/15</code> for every 15 minutes)</li>
+</ul>
+<h3>Natural Language Examples</h3>
+<p>You don't need to know cron syntax! Just describe what you want:</p>
+<table>
+<thead>
+<tr>
+<th>What You Say</th>
+<th>Cron Expression Generated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Every day at 9 AM"</td>
+<td><code>0 9 * * *</code></td>
+</tr>
+<tr>
+<td>"Every Monday at 9 AM"</td>
+<td><code>0 9 * * MON</code></td>
+</tr>
+<tr>
+<td>"Weekdays at 9 AM"</td>
+<td><code>0 9 * * MON-FRI</code></td>
+</tr>
+<tr>
+<td>"Every 30 minutes"</td>
+<td><code>*/30 * * * *</code></td>
+</tr>
+<tr>
+<td>"Every 2 hours"</td>
+<td><code>0 */2 * * *</code></td>
+</tr>
+<tr>
+<td>"First day of month at midnight"</td>
+<td><code>0 0 1 * *</code></td>
+</tr>
+<tr>
+<td>"Every Friday at 6 PM"</td>
+<td><code>0 18 * * FRI</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>💡 Use Cases</h2>
+<h3>1. Scheduled Data Aggregation</h3>
+<p><strong>Scenario</strong>: Collect and summarize data regularly</p>
+<p><strong>Example</strong>:</p>
+<div class="codehilite"><pre><span></span><code>Create a task to summarize today&#39;s sales data every day at 6:00 PM
+</code></pre></div>
+
+<p><strong>Cron</strong>: <code>0 18 * * *</code></p>
+<h3>2. Regular Report Generation</h3>
+<p><strong>Scenario</strong>: Generate reports on a schedule</p>
+<p><strong>Example</strong>:</p>
+<div class="codehilite"><pre><span></span><code>Generate a weekly progress report every Monday at 8:00 AM
+</code></pre></div>
+
+<p><strong>Cron</strong>: <code>0 8 * * MON</code></p>
+<h3>3. Automatic File Organization</h3>
+<p><strong>Scenario</strong>: Organize files automatically</p>
+<p><strong>Example</strong>:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">Organize</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">download</span><span class="w"> </span><span class="n">folder</span><span class="w"> </span><span class="n">every</span><span class="w"> </span><span class="n">day</span><span class="w"> </span><span class="n">at</span><span class="w"> </span><span class="n">midnight</span>
+</code></pre></div>
+
+<p><strong>Cron</strong>: <code>0 0 * * *</code></p>
+<h3>4. Scheduled Reminders</h3>
+<p><strong>Scenario</strong>: Get reminders for important tasks</p>
+<p><strong>Example</strong>:</p>
+<div class="codehilite"><pre><span></span><code>Remind me to review my tasks every weekday at 9:00 AM
+</code></pre></div>
+
+<p><strong>Cron</strong>: <code>0 9 * * MON-FRI</code></p>
+<h3>5. Periodic Data Backup</h3>
+<p><strong>Scenario</strong>: Backup important data regularly</p>
+<p><strong>Example</strong>:</p>
+<div class="codehilite"><pre><span></span><code>Backup my project files every Sunday at 2:00 AM
+</code></pre></div>
+
+<p><strong>Cron</strong>: <code>0 2 * * SUN</code></p>
+<hr />
+<h2>🔧 Managing Scheduled Tasks</h2>
+<h3>View Current Task</h3>
+<p>Simply ask the AI:</p>
+<div class="codehilite"><pre><span></span><code><span class="nv">What</span><span class="w"> </span><span class="nv">scheduled</span><span class="w"> </span><span class="nv">tasks</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nv">I</span><span class="w"> </span><span class="nv">have</span>?
+</code></pre></div>
+
+<p>or</p>
+<div class="codehilite"><pre><span></span><code><span class="k">Show</span><span class="w"> </span><span class="nv">me</span><span class="w"> </span><span class="nv">my</span><span class="w"> </span><span class="nv">scheduled</span><span class="w"> </span><span class="nv">tasks</span>
+</code></pre></div>
+
+<h3>Modify a Task</h3>
+<p>To modify an existing task:</p>
+<ol>
+<li>Ask the AI to delete the current task</li>
+<li>Create a new task with updated schedule</li>
+</ol>
+<p><strong>Example</strong>:</p>
+<div class="codehilite"><pre><span></span><code>I want to change my daily reminder from 9 AM to 10 AM
+</code></pre></div>
+
+<p>The AI will:
+1. Query the existing task
+2. Ask for confirmation to replace it
+3. Create a new task with the updated schedule</p>
+<h3>Enable/Disable Task</h3>
+<p>Tasks can be enabled or disabled through the conversation interface. When disabled, the task won't execute but remains in the conversation.</p>
+<h3>Delete Task</h3>
+<p>Ask the AI to delete the task:</p>
+<div class="codehilite"><pre><span></span><code>Delete my scheduled task
+</code></pre></div>
+
+<p>or</p>
+<div class="codehilite"><pre><span></span><code>Remove the scheduled reminder
+</code></pre></div>
+
+<hr />
+<h2>⚠️ Important Notes</h2>
+<h3>Task Limitations</h3>
+<ul>
+<li><strong>One Task Per Conversation</strong> - Each conversation can only have one scheduled task</li>
+<li><strong>Conversation Required</strong> - Tasks must be bound to a conversation</li>
+<li><strong>Context Preservation</strong> - Tasks execute within the conversation's context</li>
+</ul>
+<h3>Best Practices</h3>
+<ol>
+<li><strong>Use Descriptive Names</strong> - Give your tasks clear, descriptive names</li>
+<li><strong>Test First</strong> - Test your task with a short interval before setting long schedules</li>
+<li><strong>Monitor Execution</strong> - Check the conversation to see task execution results</li>
+<li><strong>Keep Context</strong> - Maintain relevant context in the conversation for better task execution</li>
+</ol>
+<h3>Troubleshooting</h3>
+<p><strong>Task Not Executing?</strong>
+- Check if the task is enabled
+- Verify the cron expression is correct
+- Ensure AionUi is running
+- Check the conversation for error messages</p>
+<p><strong>Want to Change Schedule?</strong>
+- Delete the existing task
+- Create a new task with the updated schedule</p>
+<p><strong>Task Executing Too Often?</strong>
+- Review your cron expression
+- Make sure the interval is appropriate for your needs</p>
+<hr />
+<h2>🔗 Related Resources</h2>
+<ul>
+<li><a href="Assistant-Configuration-Guide.html">🤖 Assistant Configuration Guide</a> - Learn about assistants and skills</li>
+<li><a href="file-management.html">📁 File Management</a> - File organization use cases</li>
+<li><a href="FAQ.html">❓ FAQ</a> - Common questions and troubleshooting</li>
+</ul>
+<hr />
+<p><strong>Need Help?</strong>
+- 🐛 <a href="https://github.com/iOfficeAI/AionUi/issues">Report Issues</a>
+- 💬 <a href="https://github.com/iOfficeAI/AionUi/discussions">Community Discussions</a>
+- 📖 <a href="Home.html">Complete Documentation</a></p>
+<p><em>Automate your work and let AionUi handle repetitive tasks for you!</em> ⏰</p>
+  </div>
+</div>
+</body>
+</html>

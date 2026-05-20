@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AionUi 图像处理工具模型配置指南 — AionUI Wiki</title>
+<style>
+:root {
+  --bg: #f8f9fa;
+  --sidebar-bg: #1a1d23;
+  --sidebar-text: #c9cdd4;
+  --sidebar-hover: #2d323c;
+  --sidebar-active: #3b82f6;
+  --content-bg: #ffffff;
+  --text: #1f2937;
+  --text-light: #6b7280;
+  --border: #e5e7eb;
+  --accent: #3b82f6;
+  --accent-light: #eff6ff;
+  --code-bg: #f1f5f9;
+  --header-height: 56px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+/* Header */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--header-height);
+  background: var(--sidebar-bg); color: white; z-index: 100;
+  display: flex; align-items: center; padding: 0 20px;
+  gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.header h1 { font-size: 18px; font-weight: 600; }
+.header .subtitle { font-size: 13px; color: #9ca3af; }
+.header .lang-switch { margin-left: auto; }
+.header .lang-switch a {
+  color: #9ca3af; font-size: 13px; padding: 4px 10px; border-radius: 4px;
+  background: rgba(255,255,255,0.08);
+}
+/* Sidebar */
+.sidebar {
+  position: fixed; top: var(--header-height); left: 0; bottom: 0; width: 260px;
+  background: var(--sidebar-bg); overflow-y: auto; z-index: 50;
+  padding: 12px 0;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+.sidebar .section { padding: 8px 16px 4px; font-size: 11px; text-transform: uppercase; color: #6b7280; letter-spacing: 0.05em; font-weight: 600; }
+.sidebar a {
+  display: block; padding: 6px 16px 6px 20px; color: var(--sidebar-text);
+  font-size: 14px; border-left: 3px solid transparent;
+  transition: all 0.15s; text-decoration: none;
+}
+.sidebar a:hover { background: var(--sidebar-hover); color: white; }
+.sidebar a.active { background: rgba(59,130,246,0.1); color: white; border-left-color: var(--sidebar-active); }
+/* Main content */
+.content {
+  margin-left: 260px; margin-top: var(--header-height);
+  padding: 40px 48px; max-width: 900px;
+}
+.content-inner {
+  background: var(--content-bg); border-radius: 8px;
+  padding: 40px 48px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.content h1 { font-size: 28px; font-weight: 700; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.content h2 { font-size: 22px; font-weight: 600; margin-top: 32px; margin-bottom: 12px; }
+.content h3 { font-size: 18px; font-weight: 600; margin-top: 24px; margin-bottom: 8px; }
+.content p { margin-bottom: 16px; }
+.content ul, .content ol { margin-bottom: 16px; padding-left: 24px; }
+.content li { margin-bottom: 4px; }
+.content table { border-collapse: collapse; width: 100%; margin-bottom: 16px; font-size: 14px; }
+.content th, .content td { padding: 8px 12px; border: 1px solid var(--border); text-align: left; }
+.content th { background: var(--accent-light); font-weight: 600; }
+.content code { background: var(--code-bg); padding: 2px 6px; border-radius: 3px; font-size: 13px; font-family: 'SF Mono', 'Fira Code', monospace; }
+.content pre { background: var(--code-bg); padding: 16px; border-radius: 6px; overflow-x: auto; margin-bottom: 16px; }
+.content pre code { background: none; padding: 0; }
+.content blockquote { border-left: 4px solid var(--accent); padding: 8px 16px; margin-bottom: 16px; background: var(--accent-light); border-radius: 0 4px 4px 0; }
+.content hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .content { margin-left: 0; padding: 16px; }
+  .content-inner { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>AionUI Wiki</h1>
+  <span class="subtitle">AionUI 官方文档镜像 — AI Agent 协作平台</span>
+  <div class="lang-switch">
+    <a href="index.html">English</a> <a href="index-zh.html">简体中文</a>
+  </div>
+</div>
+<div class="sidebar">
+  <div class="section">📖 Wiki Pages</div>
+  <div class="section" style="color:#3b82f6;">中文</div>
+<a href="ACP-Setup-Chinese.html">🤖 AionUi 多Agent模式配置教程</a>
+<a href="AI-Assistants-Ecosystem-Guide-Chinese.html">🛠️ AionUi AI 助手与技能生态指南</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide-Chinese.html" class="active">AionUi 图像处理工具模型配置指南</a>
+<a href="Assistant-Configuration-Guide-Chinese.html">🤖 AionUi 助手配置指南</a>
+<a href="Configuration-Guides-Chinese.html">📚 AionUi 配置与使用教程</a>
+<a href="DingTalk-Bot-Setup-Guide-Chinese.html">🤖 钉钉机器人创建指南</a>
+<a href="FAQ-Chinese.html">❓ AionUi 常见问题解答</a>
+<a href="Getting-Started-Chinese.html">🚀 AionUi 快速入门指南</a>
+<a href="Home-Chinese.html">AionUi Wiki</a>
+<a href="LLM-Configuration-Chinese.html">⚙️ AionUi 大模型配置教程</a>
+<a href="MCP-Configuration-Guide-Chinese.html">🔌 AionUi MCP 配置教程</a>
+<a href="Preview-Panel-Guide-Chinese.html">📄 AionUi 预览面板指南</a>
+<a href="Remote-Agent-Guide-Chinese.html">🌐 远程 Agent 配置教程</a>
+<a href="Remote-Internet-Access-Guide-Chinese.html">🌐 AionUi 远程外网连接教程</a>
+<a href="Scheduled-Tasks-Guide-Chinese.html">⏰ AionUi 定时任务指南</a>
+<a href="Use-Cases-Overview-Chinese.html">🎯 应用案例库</a>
+<a href="WebUI-Configuration-Guide-Chinese-v2.html">AionUi WebUI 配置指南（v2.0.0+）</a>
+<a href="WebUI-Configuration-Guide-Chinese.html">AionUi WebUI 配置指南</a>
+<div class="section" style="margin-top:12px;color:#6b7280;">English</div>
+<a href="ACP-Setup.html">🤖 AionUi Multi-Agent Mode Configuration Tutorial</a>
+<a href="AI-Assistants-Ecosystem-Guide.html">🛠️ AionUi AI Assistants &amp; Skills Ecosystem Guide</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide.html">AionUi Image Generation Tool Model Configuration Guide</a>
+<a href="Assistant-Configuration-Guide.html">🤖 AionUi Assistant Configuration Guide</a>
+<a href="Configuration-Guides.html">📚 AionUi Configuration &amp; Usage Guides</a>
+<a href="DingTalk-Bot-Setup-Guide.html">🤖 DingTalk Bot Setup Guide</a>
+<a href="FAQ.html">❓ AionUi Frequently Asked Questions</a>
+<a href="Getting-Started.html">🚀 AionUi Quick Start Guide</a>
+<a href="Home.html">AionUi Wiki</a>
+<a href="LLM-Configuration.html">⚙️ AionUi LLM Configuration Tutorial</a>
+<a href="MCP-Configuration-Guide.html">🔌 AionUi MCP Configuration Guide</a>
+<a href="Preview-Panel-Guide.html">📄 AionUi Preview Panel Guide</a>
+<a href="Remote-Agent-Guide.html">🌐 Remote Agent Configuration Guide</a>
+<a href="Remote-Internet-Access-Guide.html">🌐 AionUi Remote Internet Access Tutorial</a>
+<a href="Scheduled-Tasks-Guide.html">⏰ AionUi Scheduled Tasks Guide</a>
+<a href="Use-Cases-Overview.html">🎯 Application Use Cases</a>
+<a href="WebUI-Configuration-Guide-v2.html">AionUi WebUI Configuration Guide (v2.0.0+)</a>
+<a href="WebUI-Configuration-Guide.html">AionUi WebUI Configuration Guide</a>
+</div>
+<div class="content">
+  <div class="content-inner">
+<h1>AionUi 图像处理工具模型配置指南</h1>
+<blockquote>
+<p>本指南将帮助您配置多种图像生成模型：
+1) Gemini 官方 2.5 Flash Image Preview 模型配置
+2) OpenRouter 平台付费图像模型配置
+3) 模型选择与使用建议</p>
+</blockquote>
+<p><a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide.html">English</a> | <strong><a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide-Chinese.html">简体中文</a></strong></p>
+<hr />
+<h2>一、Gemini 官方图像模型配置（推荐）</h2>
+<h3>1.1 获取 Gemini API Key</h3>
+<ol>
+<li>访问 Google AI Studio：<code>https://aistudio.google.com/</code></li>
+<li>使用 Google 账号登录。</li>
+<li>在 API Keys 页面创建新的 API Key。</li>
+</ol>
+<h3>1.2 在 AionUi 绑定 Gemini</h3>
+<ol>
+<li>打开 AionUi → 设置 → 大模型设置。</li>
+<li>新增模型，平台选择「Gemini」。</li>
+<li>输入 Gemini API Key 并保存。</li>
+</ol>
+<p><img alt="配置大模型示例" src="assets/Images/configure%20llm.png" /></p>
+<h3>1.3 配置 Gemini 图像模型</h3>
+<ol>
+<li>打开 AionUi → 设置 → 工具配置 → 生图工具。</li>
+<li>从 Gemini 平台中选择支持图像生成的模型（如 <code>gemini-2.5-flash-image-preview</code>）。</li>
+<li>如果 Gemini 平台没有图像模型，系统会自动添加 <code>gemini-2.5-flash-image-preview</code> 作为默认选项。</li>
+<li>确认模型支持图像生成功能后保存配置。</li>
+</ol>
+<p><img alt="设置工具大模型示例" src="assets/Images/set%20tool%20llm.png" /></p>
+<hr />
+<h2>二、OpenRouter 平台图像模型配置</h2>
+<h3>2.1 获取 OpenRouter API Key</h3>
+<ol>
+<li>访问 <code>https://openrouter.ai/</code>，使用 Google / GitHub / 邮箱注册并登录。</li>
+<li>打开 Keys 页面：<code>https://openrouter.ai/keys</code>。</li>
+<li>点击「Create Key」，给密钥起名（如「AionUi」），创建后复制保存（只显示一次）。</li>
+</ol>
+<p><img alt="创建 API Key 示例" src="assets/Images/open%20router%20create%20key.jpeg" /></p>
+<p><strong>重要提示</strong>：OpenRouter 平台上的大部分图像模型需要购买积分使用。不过，系统会自动为您添加 <code>google/gemini-2.5-flash-image-preview</code> 作为免费选项（如果平台中没有其他图像模型）。</p>
+<h3>2.2 在 AionUi 绑定 OpenRouter</h3>
+<ol>
+<li>打开 AionUi → 设置 → 大模型设置。</li>
+<li>新增模型，平台选择「OpenRouter」。</li>
+<li>将上一步复制的 API Key 粘贴进密钥输入框，保存。</li>
+</ol>
+<h3>2.3 配置图像模型</h3>
+<ol>
+<li>打开 AionUi → 设置 → 工具配置 → 生图工具。</li>
+<li>在模型选择处，从 OpenRouter 平台中选择带有图像生成能力的模型：
+   - 查找包含 <code>image</code>、<code>dall-e</code>、<code>midjourney</code>、<code>stable-diffusion</code>、<code>flux</code>、<code>diffusion</code>、<code>imagen</code> 等关键词的模型
+   - 如果 OpenRouter 平台没有图像模型，系统会自动添加 <code>google/gemini-2.5-flash-image-preview</code> 作为免费选项
+   - 选择适合您需求的图像生成模型
+   - 注意查看模型的价格和使用限制</li>
+</ol>
+<hr />
+<h2>三、验证配置成功</h2>
+<ol>
+<li>回到聊天，选择支持工具调用的大模型开启新会话。</li>
+<li>输入「你有哪些工具？」应能看到包含 <code>image-generation</code> 的工具列表。
+   <img alt="工具列表示例" src="assets/Images/tool%20check.png" /></li>
+<li>尝试下发生图指令，例如：「生成一张 1024×1024 的蓝色霓虹赛博朋克城市夜景」以验证。
+   <img alt="生图测试示例" src="assets/Images/image%20generation%20test.png" /></li>
+</ol>
+<hr />
+<h2>四、常见问题</h2>
+<h3>4.1 模型选择建议</h3>
+<p>在生图工具设置中，您需要选择一个图像模型。根据您的需求选择合适的模型：</p>
+<p><strong>按质量选择</strong>：
+- <strong>高质量</strong>：推荐 <code>gemini-2.5-flash-image-preview</code>（Gemini 官方，免费）
+- <strong>专业级</strong>：选择 DALL-E 系列、Midjourney 等商业模型（需付费）
+- <strong>开源模型</strong>：选择 Stable Diffusion、Flux 系列等开源模型</p>
+<p><strong>按速度选择</strong>：
+- <strong>快速生成</strong>：选择 Gemini 图像模型、Flux 系列等
+- <strong>标准速度</strong>：大多数商业图像生成模型</p>
+<p><strong>按成本选择</strong>：
+- <strong>免费选项</strong>：<code>gemini-2.5-flash-image-preview</code>（Gemini 官方）或 <code>google/gemini-2.5-flash-image-preview</code>（OpenRouter）
+- <strong>预算充足</strong>：选择商业图像生成模型获得最佳质量（DALL-E、Midjourney 等）
+- <strong>平衡性价比</strong>：选择性价比高的图像生成模型（Flux、Stable Diffusion 等）</p>
+<h3>4.2 配置问题</h3>
+<ul>
+<li><strong>API Key 无效</strong>：检查密钥是否正确复制，是否已激活</li>
+<li><strong>模型不可用</strong>：确认模型名称正确，平台配置无误</li>
+<li><strong>生成失败</strong>：检查网络连接，确认账户余额充足</li>
+</ul>
+<h3>4.3 使用问题</h3>
+<ul>
+<li><strong>工具不显示</strong>：确认已正确配置图像模型，重启 AionUi 后重试</li>
+<li><strong>生成质量差</strong>：尝试调整提示词描述，或更换其他图像模型</li>
+<li><strong>生成速度慢</strong>：选择生成速度较快的模型，或检查网络连接</li>
+</ul>
+<h3>4.4 平台支持说明</h3>
+<p><strong>当前支持的平台</strong>：
+- <strong>Gemini</strong>：官方 Gemini 平台，支持 <code>gemini-2.5-flash-image-preview</code> 等图像模型
+- <strong>OpenRouter</strong>：支持多种图像生成模型（DALL-E、Midjourney、Flux、Stable Diffusion 等）
+- <strong>New API</strong>：如果 New API 网关提供的模型中有图像生成模型，也可以使用
+- <strong>自定义平台</strong>：任何通过自定义平台配置的、模型名称包含图像生成关键词的模型都可以使用</p>
+<p><strong>支持的图像模型关键词</strong>：
+系统会自动识别包含以下关键词的模型名称：<code>flux</code>、<code>diffusion</code>、<code>stabilityai</code>、<code>sd-</code>、<code>dall</code>、<code>cogview</code>、<code>janus</code>、<code>midjourney</code>、<code>mj-</code>、<code>imagen</code>、<code>image</code> 等。</p>
+<p><strong>自动添加机制</strong>：
+- Gemini 平台：如果没有图像模型，系统会自动添加 <code>gemini-2.5-flash-image-preview</code>
+- OpenRouter 平台：如果没有图像模型，系统会自动添加 <code>google/gemini-2.5-flash-image-preview</code> 作为免费选项</p>
+<p>我们正在持续开发更多平台的支持，包括 ModelScope、Hugging Face 等开源模型平台，敬请期待！</p>
+<hr />
+<h2>五、参考链接</h2>
+<ul>
+<li><strong>OpenRouter</strong>：<code>https://openrouter.ai/</code> | <code>https://openrouter.ai/models</code></li>
+<li><strong>Google AI Studio</strong>：<code>https://aistudio.google.com/</code></li>
+<li><strong>AionUi 官方文档</strong>：查看最新配置说明</li>
+</ul>
+  </div>
+</div>
+</body>
+</html>

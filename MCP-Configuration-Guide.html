@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔌 AionUi MCP Configuration Guide — AionUI Wiki</title>
+<style>
+:root {
+  --bg: #f8f9fa;
+  --sidebar-bg: #1a1d23;
+  --sidebar-text: #c9cdd4;
+  --sidebar-hover: #2d323c;
+  --sidebar-active: #3b82f6;
+  --content-bg: #ffffff;
+  --text: #1f2937;
+  --text-light: #6b7280;
+  --border: #e5e7eb;
+  --accent: #3b82f6;
+  --accent-light: #eff6ff;
+  --code-bg: #f1f5f9;
+  --header-height: 56px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+/* Header */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--header-height);
+  background: var(--sidebar-bg); color: white; z-index: 100;
+  display: flex; align-items: center; padding: 0 20px;
+  gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.header h1 { font-size: 18px; font-weight: 600; }
+.header .subtitle { font-size: 13px; color: #9ca3af; }
+.header .lang-switch { margin-left: auto; }
+.header .lang-switch a {
+  color: #9ca3af; font-size: 13px; padding: 4px 10px; border-radius: 4px;
+  background: rgba(255,255,255,0.08);
+}
+/* Sidebar */
+.sidebar {
+  position: fixed; top: var(--header-height); left: 0; bottom: 0; width: 260px;
+  background: var(--sidebar-bg); overflow-y: auto; z-index: 50;
+  padding: 12px 0;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+.sidebar .section { padding: 8px 16px 4px; font-size: 11px; text-transform: uppercase; color: #6b7280; letter-spacing: 0.05em; font-weight: 600; }
+.sidebar a {
+  display: block; padding: 6px 16px 6px 20px; color: var(--sidebar-text);
+  font-size: 14px; border-left: 3px solid transparent;
+  transition: all 0.15s; text-decoration: none;
+}
+.sidebar a:hover { background: var(--sidebar-hover); color: white; }
+.sidebar a.active { background: rgba(59,130,246,0.1); color: white; border-left-color: var(--sidebar-active); }
+/* Main content */
+.content {
+  margin-left: 260px; margin-top: var(--header-height);
+  padding: 40px 48px; max-width: 900px;
+}
+.content-inner {
+  background: var(--content-bg); border-radius: 8px;
+  padding: 40px 48px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.content h1 { font-size: 28px; font-weight: 700; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.content h2 { font-size: 22px; font-weight: 600; margin-top: 32px; margin-bottom: 12px; }
+.content h3 { font-size: 18px; font-weight: 600; margin-top: 24px; margin-bottom: 8px; }
+.content p { margin-bottom: 16px; }
+.content ul, .content ol { margin-bottom: 16px; padding-left: 24px; }
+.content li { margin-bottom: 4px; }
+.content table { border-collapse: collapse; width: 100%; margin-bottom: 16px; font-size: 14px; }
+.content th, .content td { padding: 8px 12px; border: 1px solid var(--border); text-align: left; }
+.content th { background: var(--accent-light); font-weight: 600; }
+.content code { background: var(--code-bg); padding: 2px 6px; border-radius: 3px; font-size: 13px; font-family: 'SF Mono', 'Fira Code', monospace; }
+.content pre { background: var(--code-bg); padding: 16px; border-radius: 6px; overflow-x: auto; margin-bottom: 16px; }
+.content pre code { background: none; padding: 0; }
+.content blockquote { border-left: 4px solid var(--accent); padding: 8px 16px; margin-bottom: 16px; background: var(--accent-light); border-radius: 0 4px 4px 0; }
+.content hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .content { margin-left: 0; padding: 16px; }
+  .content-inner { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>AionUI Wiki</h1>
+  <span class="subtitle">AionUI 官方文档镜像 — AI Agent 协作平台</span>
+  <div class="lang-switch">
+    <a href="index.html">English</a> <a href="index-zh.html">简体中文</a>
+  </div>
+</div>
+<div class="sidebar">
+  <div class="section">📖 Wiki Pages</div>
+  <div class="section" style="color:#3b82f6;">English</div>
+<a href="ACP-Setup.html">🤖 AionUi Multi-Agent Mode Configuration Tutorial</a>
+<a href="AI-Assistants-Ecosystem-Guide.html">🛠️ AionUi AI Assistants &amp; Skills Ecosystem Guide</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide.html">AionUi Image Generation Tool Model Configuration Guide</a>
+<a href="Assistant-Configuration-Guide.html">🤖 AionUi Assistant Configuration Guide</a>
+<a href="Configuration-Guides.html">📚 AionUi Configuration &amp; Usage Guides</a>
+<a href="DingTalk-Bot-Setup-Guide.html">🤖 DingTalk Bot Setup Guide</a>
+<a href="FAQ.html">❓ AionUi Frequently Asked Questions</a>
+<a href="Getting-Started.html">🚀 AionUi Quick Start Guide</a>
+<a href="Home.html">AionUi Wiki</a>
+<a href="LLM-Configuration.html">⚙️ AionUi LLM Configuration Tutorial</a>
+<a href="MCP-Configuration-Guide.html" class="active">🔌 AionUi MCP Configuration Guide</a>
+<a href="Preview-Panel-Guide.html">📄 AionUi Preview Panel Guide</a>
+<a href="Remote-Agent-Guide.html">🌐 Remote Agent Configuration Guide</a>
+<a href="Remote-Internet-Access-Guide.html">🌐 AionUi Remote Internet Access Tutorial</a>
+<a href="Scheduled-Tasks-Guide.html">⏰ AionUi Scheduled Tasks Guide</a>
+<a href="Use-Cases-Overview.html">🎯 Application Use Cases</a>
+<a href="WebUI-Configuration-Guide-v2.html">AionUi WebUI Configuration Guide (v2.0.0+)</a>
+<a href="WebUI-Configuration-Guide.html">AionUi WebUI Configuration Guide</a>
+<div class="section" style="margin-top:12px;color:#6b7280;">中文</div>
+<a href="ACP-Setup-Chinese.html">🤖 AionUi 多Agent模式配置教程</a>
+<a href="AI-Assistants-Ecosystem-Guide-Chinese.html">🛠️ AionUi AI 助手与技能生态指南</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide-Chinese.html">AionUi 图像处理工具模型配置指南</a>
+<a href="Assistant-Configuration-Guide-Chinese.html">🤖 AionUi 助手配置指南</a>
+<a href="Configuration-Guides-Chinese.html">📚 AionUi 配置与使用教程</a>
+<a href="DingTalk-Bot-Setup-Guide-Chinese.html">🤖 钉钉机器人创建指南</a>
+<a href="FAQ-Chinese.html">❓ AionUi 常见问题解答</a>
+<a href="Getting-Started-Chinese.html">🚀 AionUi 快速入门指南</a>
+<a href="Home-Chinese.html">AionUi Wiki</a>
+<a href="LLM-Configuration-Chinese.html">⚙️ AionUi 大模型配置教程</a>
+<a href="MCP-Configuration-Guide-Chinese.html">🔌 AionUi MCP 配置教程</a>
+<a href="Preview-Panel-Guide-Chinese.html">📄 AionUi 预览面板指南</a>
+<a href="Remote-Agent-Guide-Chinese.html">🌐 远程 Agent 配置教程</a>
+<a href="Remote-Internet-Access-Guide-Chinese.html">🌐 AionUi 远程外网连接教程</a>
+<a href="Scheduled-Tasks-Guide-Chinese.html">⏰ AionUi 定时任务指南</a>
+<a href="Use-Cases-Overview-Chinese.html">🎯 应用案例库</a>
+<a href="WebUI-Configuration-Guide-Chinese-v2.html">AionUi WebUI 配置指南（v2.0.0+）</a>
+<a href="WebUI-Configuration-Guide-Chinese.html">AionUi WebUI 配置指南</a>
+</div>
+<div class="content">
+  <div class="content-inner">
+<h1>🔌 AionUi MCP Configuration Guide</h1>
+<p>Welcome to AionUi's MCP (Model Context Protocol) configuration guide! This tutorial will provide detailed instructions on how to configure and manage MCP services in AionUi, helping you easily extend your AI assistant's capabilities.</p>
+<p><strong><a href="MCP-Configuration-Guide.html">English</a></strong> | <a href="MCP-Configuration-Guide-Chinese.html">简体中文</a></p>
+<h2>🌟 What is MCP?</h2>
+<p><strong>MCP (Model Context Protocol)</strong> is an open standard that allows AI assistants to communicate securely and structurally with external tools and services. In AionUi, MCP enables you to:</p>
+<ul>
+<li><strong>Extend AI functionality</strong>: Connect to various external tools and services</li>
+<li><strong>Unified management</strong>: Manage all MCP services in one interface</li>
+<li><strong>Simplify configuration</strong>: Support multiple addition methods, reducing configuration difficulty</li>
+<li><strong>Real-time monitoring</strong>: Automatically test connection status to ensure service availability</li>
+</ul>
+<h3>How MCP Works</h3>
+<div class="codehilite"><pre><span></span><code>AI Assistant ←→ MCP Protocol ←→ External Tools/Services
+</code></pre></div>
+
+<p>MCP acts as a middleware layer, allowing AI assistants to:
+1. <strong>Discover tools</strong>: Automatically identify available tools and functions
+2. <strong>Call services</strong>: Securely execute external operations
+3. <strong>Get results</strong>: Receive and process data returned by services</p>
+<hr />
+<h2>🎯 MCP Implementation in AionUi</h2>
+<h3>Core Features</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Description</th>
+<th>Benefits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Unified Management Interface</strong></td>
+<td>Centralized management of all MCP services in settings</td>
+<td>Simple operation, clear overview</td>
+</tr>
+<tr>
+<td><strong>Multiple Addition Methods</strong></td>
+<td>Support for JSON configuration and one-click import</td>
+<td>Flexible adaptation to different needs</td>
+</tr>
+<tr>
+<td><strong>Automatic Connection Testing</strong></td>
+<td>Automatic validation of service availability after addition</td>
+<td>Ensures correct configuration</td>
+</tr>
+<tr>
+<td><strong>Batch Operations</strong></td>
+<td>One-click enable/disable multiple services</td>
+<td>Improves management efficiency</td>
+</tr>
+<tr>
+<td><strong>Status Monitoring</strong></td>
+<td>Real-time display of connection status and tool lists</td>
+<td>Facilitates troubleshooting</td>
+</tr>
+</tbody>
+</table>
+<h3>Supported Transport Methods</h3>
+<p>AionUi currently supports the following MCP transport methods:</p>
+<ol>
+<li><strong>stdio</strong>: Standard input/output (most common)</li>
+<li><strong>sse</strong>: Server-sent events</li>
+<li><strong>http</strong>: HTTP requests</li>
+<li><strong>streamable-http</strong>: Streamable HTTP</li>
+</ol>
+<hr />
+<h2>🚀 Quick Start</h2>
+<h3>Prerequisites</h3>
+<p>Before starting MCP configuration, ensure:</p>
+<ul>
+<li>✅ AionUi is properly installed and running</li>
+<li>✅ At least one AI model is configured (Gemini, OpenAI, etc.)</li>
+<li>✅ Basic understanding of JSON configuration format (optional)</li>
+</ul>
+<h3>Accessing MCP Management Interface</h3>
+<ol>
+<li><strong>Open AionUi</strong></li>
+<li><strong>Enter Settings Page</strong>
+   - Click the "Settings" icon in the left sidebar</li>
+<li><strong>Select Tools Settings</strong>
+   - Choose "Tools Settings" in the settings page</li>
+<li><strong>Find MCP Management</strong>
+   - Locate the "MCP Management" section in tools settings</li>
+</ol>
+<p><img alt="MCP Settings Entry Interface" src="assets/Images/mcp%20setting%20entrance.png" /></p>
+<hr />
+<h2>📋 Configuration Methods</h2>
+<h3>Method 1: Add via JSON Configuration</h3>
+<p>This is the most flexible configuration method, suitable for experienced users:</p>
+<h4>Step 1: Prepare JSON Configuration</h4>
+<p>The JSON configuration format for MCP services is as follows:</p>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;mcpServers&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;service-name&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">&quot;description&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Service description&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;command&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;command&quot;</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">&quot;args&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;arg1&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;arg2&quot;</span><span class="p">],</span>
+<span class="w">      </span><span class="nt">&quot;env&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">&quot;ENV_VAR_NAME&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;env_var_value&quot;</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h4>Step 2: Add Service</h4>
+<ol>
+<li>
+<p><strong>Click Add Button</strong>
+   - Click "Add MCP Service" button in MCP management interface
+   - Select "Add via JSON"</p>
+</li>
+<li>
+<p><strong>Input Configuration</strong>
+   - Paste JSON configuration in the popup dialog
+   - Click "Confirm" button</p>
+</li>
+<li>
+<p><strong>Automatic Testing</strong>
+   - AionUi will automatically test the connection
+   - Successfully connected services will show green checkmark</p>
+</li>
+</ol>
+<p><img alt="JSON Configuration Interface" src="assets/Images/mcp%20import%20from%20JSON.png" /></p>
+<h3>Method 2: One-Click Import from CLI</h3>
+<p>If you have already configured MCP in CLI tools, you can use the one-click import feature:</p>
+<h4>Step 1: Select CLI Tool</h4>
+<ol>
+<li>
+<p><strong>Click Add Button</strong>
+   - Click "Add MCP Service" button in MCP management interface
+   - Select "Import from CLI"</p>
+</li>
+<li>
+<p><strong>Choose CLI</strong>
+   - Select the CLI tool with configured MCP from the dropdown
+   - Supported agents: Built-in Agent, Claude Code, Qwen Code, etc.</p>
+</li>
+</ol>
+<h4>Step 2: Import Configuration</h4>
+<ol>
+<li>
+<p><strong>Click Import Button</strong>
+   - After selecting CLI, click "Import from CLI" button
+   - AionUi will automatically read the CLI's MCP configuration</p>
+</li>
+<li>
+<p><strong>Confirm Import</strong>
+   - Review the imported service list
+   - Click "Save" to complete the import</p>
+</li>
+</ol>
+<p><img alt="CLI One-Click Import Interface" src="assets/Images/MCP%20import%20form%20CLI.png" /></p>
+<hr />
+<h2>⚙️ Service Management</h2>
+<h3>View Service Status</h3>
+<p>In the MCP management interface, each service displays:</p>
+<ul>
+<li><strong>Service Name</strong>: MCP service identifier</li>
+<li><strong>Connection Status</strong>:</li>
+<li>✅ <strong>Connected</strong>: Service running normally</li>
+<li>❌ <strong>Connection Failed</strong>: Service unavailable</li>
+<li>🔄 <strong>Testing</strong>: Testing connection</li>
+<li>⚪ <strong>Disconnected</strong>: Service not started</li>
+<li><strong>Tool List</strong>: Click to expand and view available tools</li>
+</ul>
+<h3>Management Operations</h3>
+<h4>Enable/Disable Service</h4>
+<ol>
+<li>
+<p><strong>Toggle Switch</strong>
+   - Click the switch button on the right side of the service
+   - After enabling, it will automatically sync to all CLI tools</p>
+</li>
+<li>
+<p><strong>View Sync Status</strong>
+   - After successful enabling, CLI icons will appear next to the service name
+   - Indicates the service has been synced to corresponding CLI tools</p>
+</li>
+</ol>
+<h4>Test Connection</h4>
+<ol>
+<li>
+<p><strong>Manual Test</strong>
+   - Click the refresh button on the right side of the service
+   - Re-test the service connection status</p>
+</li>
+<li>
+<p><strong>View Results</strong>
+   - Status icon will be updated after testing
+   - Error information will be displayed if failed</p>
+</li>
+</ol>
+<h4>Edit Service</h4>
+<ol>
+<li>
+<p><strong>Enter Edit Mode</strong>
+   - Click the edit button on the right side of the service
+   - Modify service configuration</p>
+</li>
+<li>
+<p><strong>Save Changes</strong>
+   - Click save after modifications
+   - System will automatically re-test the connection</p>
+</li>
+</ol>
+<h4>Delete Service</h4>
+<ol>
+<li>
+<p><strong>Confirm Deletion</strong>
+   - Click the delete button on the right side of the service
+   - Click "Confirm" in the confirmation dialog</p>
+</li>
+<li>
+<p><strong>Clean Sync</strong>
+   - After deletion, it will automatically remove from all CLI tools
+   - Ensures configuration consistency</p>
+</li>
+</ol>
+<hr />
+<h2>🛠️ Usage Examples</h2>
+<h3>Example 1: File Management Tools</h3>
+<p>After configuring filesystem MCP service, you can:</p>
+<div class="codehilite"><pre><span></span><code><span class="nx">User</span><span class="p">:</span><span class="w"> </span><span class="nx">Help</span><span class="w"> </span><span class="nx">me</span><span class="w"> </span><span class="nx">organize</span><span class="w"> </span><span class="nx">the</span><span class="w"> </span><span class="nx">files</span><span class="w"> </span><span class="nx">on</span><span class="w"> </span><span class="nx">my</span><span class="w"> </span><span class="nx">desktop</span>
+<span class="nx">AI</span><span class="p">:</span><span class="w"> </span><span class="nx">I</span><span class="err">&#39;</span><span class="nx">ll</span><span class="w"> </span><span class="nx">help</span><span class="w"> </span><span class="nx">you</span><span class="w"> </span><span class="nx">organize</span><span class="w"> </span><span class="nx">your</span><span class="w"> </span><span class="nx">desktop</span><span class="w"> </span><span class="nx">files</span><span class="p">.</span><span class="w"> </span><span class="nx">Let</span><span class="w"> </span><span class="nx">me</span><span class="w"> </span><span class="nx">first</span><span class="w"> </span><span class="nx">check</span><span class="w"> </span><span class="nx">what</span><span class="w"> </span><span class="nx">files</span><span class="w"> </span><span class="nx">are</span><span class="w"> </span><span class="nx">on</span><span class="w"> </span><span class="nx">your</span><span class="w"> </span><span class="nx">desktop</span><span class="o">...</span>
+
+<span class="p">[</span><span class="nx">Calling</span><span class="w"> </span><span class="nx">filesystem</span><span class="w"> </span><span class="nx">MCP</span><span class="p">]</span>
+<span class="o">-</span><span class="w"> </span><span class="nx">Scan</span><span class="w"> </span><span class="nx">desktop</span><span class="w"> </span><span class="nx">directory</span>
+<span class="o">-</span><span class="w"> </span><span class="nx">Categorize</span><span class="w"> </span><span class="nx">by</span><span class="w"> </span><span class="nx">file</span><span class="w"> </span><span class="k">type</span>
+<span class="o">-</span><span class="w"> </span><span class="nx">Create</span><span class="w"> </span><span class="nx">organized</span><span class="w"> </span><span class="nx">folder</span><span class="w"> </span><span class="nx">structure</span>
+<span class="o">-</span><span class="w"> </span><span class="nx">Move</span><span class="w"> </span><span class="nx">files</span><span class="w"> </span><span class="nx">to</span><span class="w"> </span><span class="nx">corresponding</span><span class="w"> </span><span class="nx">folders</span>
+
+<span class="nx">Organization</span><span class="w"> </span><span class="nx">complete</span><span class="p">!</span><span class="w"> </span><span class="nx">I</span><span class="err">&#39;</span><span class="nx">ve</span><span class="w"> </span><span class="nx">categorized</span><span class="w"> </span><span class="k">and</span><span class="w"> </span><span class="nx">organized</span><span class="w"> </span><span class="nx">your</span><span class="w"> </span><span class="nx">desktop</span><span class="w"> </span><span class="nx">files</span><span class="w"> </span><span class="nx">by</span><span class="w"> </span><span class="k">type</span><span class="p">.</span>
+</code></pre></div>
+
+<h3>Example 2: Browser Automation</h3>
+<p>After configuring Chrome DevTools MCP, you can:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">User</span><span class="p">:</span><span class="w"> </span><span class="n">Help</span><span class="w"> </span><span class="n">me</span><span class="w"> </span><span class="n">open</span><span class="w"> </span><span class="n">GitHub</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">search</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">AionUi</span><span class="w"> </span><span class="n">project</span>
+<span class="n">AI</span><span class="p">:</span><span class="w"> </span><span class="n">I</span><span class="s1">&#39;ll help you open GitHub and search for the AionUi project.</span>
+
+<span class="p">[</span><span class="n">Calling</span><span class="w"> </span><span class="n">chrome</span><span class="o">-</span><span class="n">devtools</span><span class="w"> </span><span class="n">MCP</span><span class="p">]</span>
+<span class="o">-</span><span class="w"> </span><span class="n">Open</span><span class="w"> </span><span class="n">Chrome</span><span class="w"> </span><span class="n">browser</span>
+<span class="o">-</span><span class="w"> </span><span class="n">Navigate</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">GitHub</span><span class="o">.</span><span class="n">com</span>
+<span class="o">-</span><span class="w"> </span><span class="n">Enter</span><span class="w"> </span><span class="s2">&quot;AionUi&quot;</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">search</span><span class="w"> </span><span class="n">box</span>
+<span class="o">-</span><span class="w"> </span><span class="n">Execute</span><span class="w"> </span><span class="n">search</span><span class="w"> </span><span class="n">operation</span>
+
+<span class="n">Search</span><span class="w"> </span><span class="n">complete</span><span class="o">!</span><span class="w"> </span><span class="n">I</span><span class="s1">&#39;ve opened GitHub and searched for the AionUi project for you.</span>
+</code></pre></div>
+
+<h3>Example 3: Git Operations</h3>
+<p>After configuring Git MCP service, you can:</p>
+<div class="codehilite"><pre><span></span><code><span class="nv">User</span>:<span class="w"> </span><span class="nv">Help</span><span class="w"> </span><span class="nv">me</span><span class="w"> </span><span class="nv">check</span><span class="w"> </span><span class="nv">the</span><span class="w"> </span><span class="nv">commit</span><span class="w"> </span><span class="nv">history</span><span class="w"> </span><span class="nv">of</span><span class="w"> </span><span class="nv">the</span><span class="w"> </span><span class="nv">current</span><span class="w"> </span><span class="nv">project</span>
+<span class="nv">AI</span>:<span class="w"> </span><span class="nv">I</span><span class="s1">&#39;ll help you check the project&#39;</span><span class="nv">s</span><span class="w"> </span><span class="nv">commit</span><span class="w"> </span><span class="nv">history</span>.
+
+[<span class="nv">Calling</span><span class="w"> </span><span class="nv">git</span><span class="w"> </span><span class="nv">MCP</span>]
+<span class="o">-</span><span class="w"> </span><span class="k">Connect</span><span class="w"> </span><span class="nv">to</span><span class="w"> </span><span class="nv">Git</span><span class="w"> </span><span class="nv">repository</span>
+<span class="o">-</span><span class="w"> </span><span class="nv">Get</span><span class="w"> </span><span class="nv">commit</span><span class="w"> </span><span class="nv">history</span><span class="w"> </span><span class="nv">records</span>
+<span class="o">-</span><span class="w"> </span><span class="nv">Format</span><span class="w"> </span><span class="nv">and</span><span class="w"> </span><span class="nv">output</span><span class="w"> </span><span class="nv">commit</span><span class="w"> </span><span class="nv">information</span>
+
+<span class="nv">Commit</span><span class="w"> </span><span class="nv">History</span>:
+<span class="nv">commit</span><span class="w"> </span><span class="nv">abc123</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">Fix</span><span class="w"> </span><span class="nv">login</span><span class="w"> </span><span class="nv">functionality</span><span class="w"> </span><span class="ss">(</span><span class="mi">2024</span><span class="o">-</span><span class="mi">01</span><span class="o">-</span><span class="mi">15</span><span class="ss">)</span>
+<span class="nv">commit</span><span class="w"> </span><span class="nv">def456</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">Add</span><span class="w"> </span><span class="nv">user</span><span class="w"> </span><span class="nv">management</span><span class="w"> </span><span class="nv">module</span><span class="w"> </span><span class="ss">(</span><span class="mi">2024</span><span class="o">-</span><span class="mi">01</span><span class="o">-</span><span class="mi">14</span><span class="ss">)</span>
+<span class="nv">commit</span><span class="w"> </span><span class="nv">ghi789</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">Initialize</span><span class="w"> </span><span class="nv">project</span><span class="w"> </span><span class="ss">(</span><span class="mi">2024</span><span class="o">-</span><span class="mi">01</span><span class="o">-</span><span class="mi">13</span><span class="ss">)</span>
+</code></pre></div>
+
+<h3>Example 4: Memory Management</h3>
+<p>After configuring Memory MCP service, you can:</p>
+<div class="codehilite"><pre><span></span><code><span class="nv">User</span>:<span class="w"> </span><span class="nv">Help</span><span class="w"> </span><span class="nv">me</span><span class="w"> </span><span class="nv">remember</span><span class="w"> </span><span class="nv">this</span><span class="w"> </span><span class="nv">important</span><span class="w"> </span><span class="nv">information</span>:<span class="w"> </span><span class="nv">project</span><span class="w"> </span><span class="nv">deadline</span><span class="w"> </span><span class="nv">is</span><span class="w"> </span><span class="k">next</span><span class="w"> </span><span class="nv">Friday</span>
+<span class="nv">AI</span>:<span class="w"> </span><span class="nv">I</span><span class="err">&#39;ll help you remember this important information.</span>
+
+<span class="err">[Calling memory MCP]</span>
+<span class="err">- Store important information in memory</span>
+<span class="err">- Set reminder tags</span>
+<span class="err">- Confirm save success</span>
+
+<span class="nv">Information</span><span class="w"> </span><span class="nv">saved</span><span class="o">!</span><span class="w"> </span><span class="nv">I</span><span class="err">&#39;ve remembered &quot;project deadline is next Friday&quot; as important information.</span>
+</code></pre></div>
+
+<hr />
+<h2>🔧 Troubleshooting</h2>
+<h3>Common Issues and Solutions</h3>
+<h4>1. Service Connection Failed</h4>
+<p><strong>Problem</strong>: MCP service shows red X, cannot connect</p>
+<p><strong>Possible Causes</strong>:
+- Incorrect command path
+- Dependencies not installed
+- Network connection issues
+- Insufficient permissions</p>
+<p><strong>Solutions</strong>:
+1. <strong>Check Command</strong>: Ensure <code>command</code> and <code>args</code> configuration is correct
+2. <strong>Install Dependencies</strong>: Run <code>npm install -g package-name</code> to install required packages
+3. <strong>Check Network</strong>: Ensure network connection is normal
+4. <strong>Permission Check</strong>: Ensure sufficient system permissions</p>
+<h4>2. Empty Tool List</h4>
+<p><strong>Problem</strong>: Service connects successfully, but tool list is empty</p>
+<p><strong>Possible Causes</strong>:
+- MCP service doesn't properly implement tool interface
+- Service version incompatibility
+- Missing configuration parameters</p>
+<p><strong>Solutions</strong>:
+1. <strong>Check Service</strong>: Ensure MCP service implementation is correct
+2. <strong>Update Version</strong>: Use the latest version of the service
+3. <strong>Complete Configuration</strong>: Add necessary environment variables</p>
+<h4>3. CLI Sync Failed</h4>
+<p><strong>Problem</strong>: Service works normally in AionUi, but CLI tools cannot use it</p>
+<p><strong>Possible Causes</strong>:
+- CLI tool version is too old
+- Configuration format incompatibility
+- CLI tool not properly installed</p>
+<p><strong>Solutions</strong>:
+1. <strong>Update CLI</strong>: Upgrade to the latest version
+2. <strong>Re-sync</strong>: Disable and re-enable the service
+3. <strong>Check Installation</strong>: Ensure CLI tool is properly installed</p>
+<hr />
+<h2>🔗 Related Resources</h2>
+<h3>Official Documentation</h3>
+<ul>
+<li><strong><a href="https://modelcontextprotocol.io/">MCP Official Specification</a></strong> - Official MCP protocol documentation</li>
+<li><strong><a href="https://github.com/iOfficeAI/AionUi">AionUi GitHub</a></strong> - AionUi project homepage</li>
+<li><strong><a href="https://github.com/modelcontextprotocol/servers">MCP Server List</a></strong> - Official MCP servers</li>
+</ul>
+<h3>Community Resources</h3>
+<ul>
+<li><strong><a href="https://github.com/iOfficeAI/AionUi/discussions">GitHub Discussions</a></strong> - Community discussions and feedback</li>
+<li><strong><a href="https://github.com/iOfficeAI/AionUi/issues">Issue Reports</a></strong> - Report bugs and feature requests</li>
+<li><strong><a href="https://github.com/iOfficeAI/AionUi/releases">Release Notes</a></strong> - View latest versions and updates</li>
+</ul>
+<h3>Learning Resources</h3>
+<ul>
+<li><strong><a href="Getting-Started.html">Quick Start Guide</a></strong> - AionUi basic configuration</li>
+<li><strong><a href="LLM-Configuration.html">LLM Configuration</a></strong> - AI model configuration tutorial</li>
+<li><strong><a href="ACP-Setup.html">Multi-Agent Mode Setup</a></strong> - CLI tool integration tutorial</li>
+<li><strong><a href="FAQ.html">FAQ</a></strong> - Q&amp;A and troubleshooting</li>
+</ul>
+<hr />
+<p><strong>Start your MCP journey and make your AI assistant more powerful!</strong> 🚀</p>
+  </div>
+</div>
+</body>
+</html>

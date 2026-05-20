@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📄 AionUi Preview Panel Guide — AionUI Wiki</title>
+<style>
+:root {
+  --bg: #f8f9fa;
+  --sidebar-bg: #1a1d23;
+  --sidebar-text: #c9cdd4;
+  --sidebar-hover: #2d323c;
+  --sidebar-active: #3b82f6;
+  --content-bg: #ffffff;
+  --text: #1f2937;
+  --text-light: #6b7280;
+  --border: #e5e7eb;
+  --accent: #3b82f6;
+  --accent-light: #eff6ff;
+  --code-bg: #f1f5f9;
+  --header-height: 56px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+/* Header */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--header-height);
+  background: var(--sidebar-bg); color: white; z-index: 100;
+  display: flex; align-items: center; padding: 0 20px;
+  gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.header h1 { font-size: 18px; font-weight: 600; }
+.header .subtitle { font-size: 13px; color: #9ca3af; }
+.header .lang-switch { margin-left: auto; }
+.header .lang-switch a {
+  color: #9ca3af; font-size: 13px; padding: 4px 10px; border-radius: 4px;
+  background: rgba(255,255,255,0.08);
+}
+/* Sidebar */
+.sidebar {
+  position: fixed; top: var(--header-height); left: 0; bottom: 0; width: 260px;
+  background: var(--sidebar-bg); overflow-y: auto; z-index: 50;
+  padding: 12px 0;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+.sidebar .section { padding: 8px 16px 4px; font-size: 11px; text-transform: uppercase; color: #6b7280; letter-spacing: 0.05em; font-weight: 600; }
+.sidebar a {
+  display: block; padding: 6px 16px 6px 20px; color: var(--sidebar-text);
+  font-size: 14px; border-left: 3px solid transparent;
+  transition: all 0.15s; text-decoration: none;
+}
+.sidebar a:hover { background: var(--sidebar-hover); color: white; }
+.sidebar a.active { background: rgba(59,130,246,0.1); color: white; border-left-color: var(--sidebar-active); }
+/* Main content */
+.content {
+  margin-left: 260px; margin-top: var(--header-height);
+  padding: 40px 48px; max-width: 900px;
+}
+.content-inner {
+  background: var(--content-bg); border-radius: 8px;
+  padding: 40px 48px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.content h1 { font-size: 28px; font-weight: 700; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.content h2 { font-size: 22px; font-weight: 600; margin-top: 32px; margin-bottom: 12px; }
+.content h3 { font-size: 18px; font-weight: 600; margin-top: 24px; margin-bottom: 8px; }
+.content p { margin-bottom: 16px; }
+.content ul, .content ol { margin-bottom: 16px; padding-left: 24px; }
+.content li { margin-bottom: 4px; }
+.content table { border-collapse: collapse; width: 100%; margin-bottom: 16px; font-size: 14px; }
+.content th, .content td { padding: 8px 12px; border: 1px solid var(--border); text-align: left; }
+.content th { background: var(--accent-light); font-weight: 600; }
+.content code { background: var(--code-bg); padding: 2px 6px; border-radius: 3px; font-size: 13px; font-family: 'SF Mono', 'Fira Code', monospace; }
+.content pre { background: var(--code-bg); padding: 16px; border-radius: 6px; overflow-x: auto; margin-bottom: 16px; }
+.content pre code { background: none; padding: 0; }
+.content blockquote { border-left: 4px solid var(--accent); padding: 8px 16px; margin-bottom: 16px; background: var(--accent-light); border-radius: 0 4px 4px 0; }
+.content hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .content { margin-left: 0; padding: 16px; }
+  .content-inner { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>AionUI Wiki</h1>
+  <span class="subtitle">AionUI 官方文档镜像 — AI Agent 协作平台</span>
+  <div class="lang-switch">
+    <a href="index.html">English</a> <a href="index-zh.html">简体中文</a>
+  </div>
+</div>
+<div class="sidebar">
+  <div class="section">📖 Wiki Pages</div>
+  <div class="section" style="color:#3b82f6;">English</div>
+<a href="ACP-Setup.html">🤖 AionUi Multi-Agent Mode Configuration Tutorial</a>
+<a href="AI-Assistants-Ecosystem-Guide.html">🛠️ AionUi AI Assistants &amp; Skills Ecosystem Guide</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide.html">AionUi Image Generation Tool Model Configuration Guide</a>
+<a href="Assistant-Configuration-Guide.html">🤖 AionUi Assistant Configuration Guide</a>
+<a href="Configuration-Guides.html">📚 AionUi Configuration &amp; Usage Guides</a>
+<a href="DingTalk-Bot-Setup-Guide.html">🤖 DingTalk Bot Setup Guide</a>
+<a href="FAQ.html">❓ AionUi Frequently Asked Questions</a>
+<a href="Getting-Started.html">🚀 AionUi Quick Start Guide</a>
+<a href="Home.html">AionUi Wiki</a>
+<a href="LLM-Configuration.html">⚙️ AionUi LLM Configuration Tutorial</a>
+<a href="MCP-Configuration-Guide.html">🔌 AionUi MCP Configuration Guide</a>
+<a href="Preview-Panel-Guide.html" class="active">📄 AionUi Preview Panel Guide</a>
+<a href="Remote-Agent-Guide.html">🌐 Remote Agent Configuration Guide</a>
+<a href="Remote-Internet-Access-Guide.html">🌐 AionUi Remote Internet Access Tutorial</a>
+<a href="Scheduled-Tasks-Guide.html">⏰ AionUi Scheduled Tasks Guide</a>
+<a href="Use-Cases-Overview.html">🎯 Application Use Cases</a>
+<a href="WebUI-Configuration-Guide-v2.html">AionUi WebUI Configuration Guide (v2.0.0+)</a>
+<a href="WebUI-Configuration-Guide.html">AionUi WebUI Configuration Guide</a>
+<div class="section" style="margin-top:12px;color:#6b7280;">中文</div>
+<a href="ACP-Setup-Chinese.html">🤖 AionUi 多Agent模式配置教程</a>
+<a href="AI-Assistants-Ecosystem-Guide-Chinese.html">🛠️ AionUi AI 助手与技能生态指南</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide-Chinese.html">AionUi 图像处理工具模型配置指南</a>
+<a href="Assistant-Configuration-Guide-Chinese.html">🤖 AionUi 助手配置指南</a>
+<a href="Configuration-Guides-Chinese.html">📚 AionUi 配置与使用教程</a>
+<a href="DingTalk-Bot-Setup-Guide-Chinese.html">🤖 钉钉机器人创建指南</a>
+<a href="FAQ-Chinese.html">❓ AionUi 常见问题解答</a>
+<a href="Getting-Started-Chinese.html">🚀 AionUi 快速入门指南</a>
+<a href="Home-Chinese.html">AionUi Wiki</a>
+<a href="LLM-Configuration-Chinese.html">⚙️ AionUi 大模型配置教程</a>
+<a href="MCP-Configuration-Guide-Chinese.html">🔌 AionUi MCP 配置教程</a>
+<a href="Preview-Panel-Guide-Chinese.html">📄 AionUi 预览面板指南</a>
+<a href="Remote-Agent-Guide-Chinese.html">🌐 远程 Agent 配置教程</a>
+<a href="Remote-Internet-Access-Guide-Chinese.html">🌐 AionUi 远程外网连接教程</a>
+<a href="Scheduled-Tasks-Guide-Chinese.html">⏰ AionUi 定时任务指南</a>
+<a href="Use-Cases-Overview-Chinese.html">🎯 应用案例库</a>
+<a href="WebUI-Configuration-Guide-Chinese-v2.html">AionUi WebUI 配置指南（v2.0.0+）</a>
+<a href="WebUI-Configuration-Guide-Chinese.html">AionUi WebUI 配置指南</a>
+</div>
+<div class="content">
+  <div class="content-inner">
+<h1>📄 AionUi Preview Panel Guide</h1>
+<p>This guide explains how to use AionUi's comprehensive preview panel system, which supports 10+ file formats with real-time editing capabilities.</p>
+<p><strong><a href="Preview-Panel-Guide.html">English</a></strong> | <a href="Preview-Panel-Guide-Chinese.html">简体中文</a></p>
+<h2>🎯 What is the Preview Panel?</h2>
+<p>The Preview Panel is AionUi's file preview and editing system, supporting viewing and editing of multiple file formats. It provides instant preview of AI-generated results, real-time editing capabilities, and multi-tab management - all without switching applications.</p>
+<h3>Key Features</h3>
+<ul>
+<li>✅ <strong>View Results Instantly</strong> - After AI generates files, view preview immediately without switching apps</li>
+<li>✅ <strong>Real-time Tracking + Editable</strong> - Automatically tracks file changes, editor and preview sync intelligently</li>
+<li>✅ <strong>Multi-Tab Support</strong> - Open multiple files simultaneously, each in its own tab with smart tab management</li>
+<li>✅ <strong>Version History</strong> - View and restore historical versions of files (Git-based)</li>
+</ul>
+<hr />
+<h2>📋 Supported Formats</h2>
+<h3>Document Formats</h3>
+<h4><strong>PDF</strong> (<code>.pdf</code>)</h4>
+<ul>
+<li>Full PDF document viewing</li>
+<li>Page navigation</li>
+<li>Zoom controls</li>
+<li>Text selection (where applicable)</li>
+</ul>
+<h4><strong>Word Documents</strong></h4>
+<ul>
+<li><code>.doc</code>, <code>.docx</code>, <code>.odt</code> formats</li>
+<li>Document structure viewing</li>
+<li>Content preview</li>
+<li>Formatting display</li>
+</ul>
+<h4><strong>Excel Spreadsheets</strong></h4>
+<ul>
+<li><code>.xls</code>, <code>.xlsx</code>, <code>.ods</code>, <code>.csv</code> formats</li>
+<li>Spreadsheet viewing</li>
+<li>Data display</li>
+<li>Formula viewing</li>
+</ul>
+<h4><strong>PowerPoint Presentations</strong></h4>
+<ul>
+<li><code>.ppt</code>, <code>.pptx</code>, <code>.odp</code> formats</li>
+<li>Slide preview</li>
+<li>Presentation structure</li>
+<li>Content display</li>
+</ul>
+<hr />
+<h3>Code Formats</h3>
+<p>Supports <strong>30+ programming languages</strong> with syntax highlighting:</p>
+<ul>
+<li><strong>JavaScript</strong> (<code>.js</code>, <code>.jsx</code>)</li>
+<li><strong>TypeScript</strong> (<code>.ts</code>, <code>.tsx</code>)</li>
+<li><strong>Python</strong> (<code>.py</code>)</li>
+<li><strong>Java</strong> (<code>.java</code>)</li>
+<li><strong>Go</strong> (<code>.go</code>)</li>
+<li><strong>Rust</strong> (<code>.rs</code>)</li>
+<li><strong>C/C++</strong> (<code>.c</code>, <code>.cpp</code>, <code>.h</code>)</li>
+<li><strong>CSS</strong> (<code>.css</code>)</li>
+<li><strong>JSON</strong> (<code>.json</code>)</li>
+<li><strong>XML</strong> (<code>.xml</code>)</li>
+<li><strong>YAML</strong> (<code>.yaml</code>, <code>.yml</code>)</li>
+<li><strong>Shell Scripts</strong> (<code>.sh</code>, <code>.bash</code>)</li>
+<li>And many more...</li>
+</ul>
+<p><strong>Features</strong>:
+- Syntax highlighting
+- Code formatting
+- Line numbers
+- Code folding</p>
+<hr />
+<h3>Markup Formats</h3>
+<h4><strong>Markdown</strong> (<code>.md</code>, <code>.markdown</code>)</h4>
+<ul>
+<li>Full Markdown rendering</li>
+<li>Live preview</li>
+<li>Split-screen editing</li>
+<li>WYSIWYG editing support</li>
+</ul>
+<h4><strong>HTML</strong> (<code>.html</code>, <code>.htm</code>)</h4>
+<ul>
+<li>HTML rendering</li>
+<li>Real-time preview</li>
+<li>Source editing</li>
+<li>Visual editing</li>
+</ul>
+<hr />
+<h3>Image Formats</h3>
+<p>Supports multiple image formats:
+- <strong>PNG</strong> (<code>.png</code>)
+- <strong>JPG/JPEG</strong> (<code>.jpg</code>, <code>.jpeg</code>)
+- <strong>GIF</strong> (<code>.gif</code>)
+- <strong>SVG</strong> (<code>.svg</code>)
+- <strong>WebP</strong> (<code>.webp</code>)
+- <strong>BMP</strong> (<code>.bmp</code>)
+- <strong>ICO</strong> (<code>.ico</code>)
+- <strong>TIFF</strong> (<code>.tiff</code>)
+- <strong>AVIF</strong> (<code>.avif</code>)</p>
+<p><strong>Features</strong>:
+- Image viewing
+- Zoom controls
+- Full-screen mode
+- Image information</p>
+<hr />
+<h3>Other Formats</h3>
+<h4><strong>Diff Files</strong> (<code>.diff</code>, <code>.patch</code>)</h4>
+<ul>
+<li>Diff comparison viewing</li>
+<li>Change highlighting</li>
+<li>Line-by-line comparison</li>
+<li>Color-coded changes</li>
+</ul>
+<hr />
+<h2>🚀 Using the Preview Panel</h2>
+<h3>Opening Files</h3>
+<p>Files are automatically opened in the preview panel when:</p>
+<ol>
+<li><strong>AI generates files</strong> - Automatically previewed after generation</li>
+<li><strong>You click on files</strong> - Click any file in the workspace or conversation</li>
+<li><strong>Files are referenced</strong> - Files mentioned in conversations can be opened</li>
+</ol>
+<h3>Multi-Tab Management</h3>
+<ul>
+<li><strong>Open Multiple Files</strong> - Each file opens in its own tab</li>
+<li><strong>Smart Tab Reuse</strong> - Same file won't be opened multiple times</li>
+<li><strong>Tab Overflow</strong> - Automatically shows fade effect and scroll support</li>
+<li><strong>Context Menu</strong> - Right-click tabs for:</li>
+<li>Close current tab</li>
+<li>Close other tabs</li>
+<li>Close all tabs</li>
+</ul>
+<h3>Keyboard Shortcuts</h3>
+<ul>
+<li><strong><code>Cmd/Ctrl + S</code></strong> - Save current file</li>
+<li><strong><code>Cmd/Ctrl + W</code></strong> - Close current tab</li>
+<li><strong><code>Cmd/Ctrl + K, Cmd/Ctrl + W</code></strong> - Close all tabs</li>
+<li><strong><code>Cmd/Ctrl + Tab</code></strong> - Switch between tabs</li>
+</ul>
+<hr />
+<h2>✏️ Editing Capabilities</h2>
+<h3>Markdown Editor</h3>
+<p><strong>Features</strong>:
+- Live preview mode
+- Split-screen mode (editor + preview)
+- WYSIWYG editing
+- Markdown syntax support
+- Real-time synchronization</p>
+<p><strong>Usage</strong>:
+1. Open a Markdown file
+2. Edit in the editor panel
+3. See live preview update
+4. Use split-screen for side-by-side editing</p>
+<h3>Code Editor</h3>
+<p><strong>Features</strong>:
+- Monaco Editor integration
+- Syntax highlighting
+- Code completion
+- Error detection
+- Multi-cursor editing</p>
+<p><strong>Usage</strong>:
+1. Open a code file
+2. Edit directly in the editor
+3. Save with <code>Cmd/Ctrl + S</code>
+4. Changes are tracked automatically</p>
+<h3>HTML Editor</h3>
+<p><strong>Features</strong>:
+- Real-time HTML editing
+- Visual preview
+- Source code editing
+- Live updates</p>
+<p><strong>Usage</strong>:
+1. Open an HTML file
+2. Edit HTML source
+3. See real-time preview
+4. Save changes</p>
+<hr />
+<h2>🔄 Real-time Features</h2>
+<h3>Automatic File Tracking</h3>
+<p>The preview panel automatically tracks file changes:</p>
+<ul>
+<li><strong>Auto-refresh</strong> - Updates when files are modified</li>
+<li><strong>Debounce optimization</strong> - Prevents excessive updates</li>
+<li><strong>Change detection</strong> - Highlights unsaved changes</li>
+<li><strong>Sync with workspace</strong> - Stays in sync with file system</li>
+</ul>
+<h3>Version History</h3>
+<p>View and restore historical versions:</p>
+<ol>
+<li><strong>Git Integration</strong> - Uses Git for version tracking</li>
+<li><strong>View History</strong> - See all previous versions</li>
+<li><strong>Restore Versions</strong> - Restore any previous version</li>
+<li><strong>Compare Versions</strong> - Compare different versions</li>
+</ol>
+<p><strong>Accessing Version History</strong>:
+- Right-click on file in preview
+- Select "View History"
+- Browse through versions
+- Restore desired version</p>
+<hr />
+<h2>💡 Best Practices</h2>
+<h3>File Organization</h3>
+<ul>
+<li><strong>Use Workspace</strong> - Associate workspace for better file management</li>
+<li><strong>Keep Files Organized</strong> - Organize files in logical folders</li>
+<li><strong>Use Descriptive Names</strong> - Name files clearly for easy identification</li>
+</ul>
+<h3>Editing Workflow</h3>
+<ol>
+<li><strong>Preview First</strong> - Always preview before editing</li>
+<li><strong>Save Regularly</strong> - Use <code>Cmd/Ctrl + S</code> frequently</li>
+<li><strong>Check Changes</strong> - Review changes before saving</li>
+<li><strong>Use Version History</strong> - Leverage version history for safety</li>
+</ol>
+<h3>Performance Tips</h3>
+<ul>
+<li><strong>Close Unused Tabs</strong> - Close tabs you're not using</li>
+<li><strong>Limit Open Files</strong> - Don't open too many files simultaneously</li>
+<li><strong>Use Split-Screen Wisely</strong> - Use split-screen only when needed</li>
+</ul>
+<hr />
+<h2>🛠️ Advanced Features</h2>
+<h3>Split-Screen Preview</h3>
+<p>For Markdown and HTML files:</p>
+<ol>
+<li>Open file in preview</li>
+<li>Enable split-screen mode</li>
+<li>Edit on one side, preview on the other</li>
+<li>Scroll synchronization</li>
+</ol>
+<h3>Dirty Detection</h3>
+<ul>
+<li><strong>Unsaved Changes</strong> - Shows indicator for unsaved changes</li>
+<li><strong>Save Prompt</strong> - Prompts before closing unsaved files</li>
+<li><strong>Auto-save</strong> - Optional auto-save feature</li>
+</ul>
+<h3>File Operations</h3>
+<ul>
+<li><strong>Save</strong> - <code>Cmd/Ctrl + S</code></li>
+<li><strong>Close</strong> - <code>Cmd/Ctrl + W</code></li>
+<li><strong>Reopen</strong> - Reopen recently closed files</li>
+<li><strong>Reload</strong> - Reload file from disk</li>
+</ul>
+<hr />
+<h2>⚠️ Important Notes</h2>
+<h3>File Limitations</h3>
+<ul>
+<li><strong>Workspace Files</strong> - Best experience with workspace-associated files</li>
+<li><strong>Large Files</strong> - Very large files may take time to load</li>
+<li><strong>Binary Files</strong> - Some binary formats have limited preview</li>
+</ul>
+<h3>Editing Considerations</h3>
+<ul>
+<li><strong>Save Changes</strong> - Always save before closing</li>
+<li><strong>Version Control</strong> - Changes are tracked via Git</li>
+<li><strong>Backup</strong> - Important files should be backed up</li>
+</ul>
+<hr />
+<h2>🔗 Related Resources</h2>
+<ul>
+<li><a href="file-management.html">📁 File Management</a> - File organization use cases</li>
+<li><a href="AI-Assistants-Ecosystem-Guide.html">🤖 AI Assistants Guide</a> - Using assistants with preview</li>
+<li><a href="FAQ.html">❓ FAQ</a> - Common questions and troubleshooting</li>
+</ul>
+<hr />
+<p><strong>Need Help?</strong>
+- 🐛 <a href="https://github.com/iOfficeAI/AionUi/issues">Report Issues</a>
+- 💬 <a href="https://github.com/iOfficeAI/AionUi/discussions">Community Discussions</a>
+- 📖 <a href="Home.html">Complete Documentation</a></p>
+<p><em>Preview and edit files seamlessly without leaving AionUi!</em> 📄</p>
+  </div>
+</div>
+</body>
+</html>

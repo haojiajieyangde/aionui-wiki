@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚙️ AionUi LLM Configuration Tutorial — AionUI Wiki</title>
+<style>
+:root {
+  --bg: #f8f9fa;
+  --sidebar-bg: #1a1d23;
+  --sidebar-text: #c9cdd4;
+  --sidebar-hover: #2d323c;
+  --sidebar-active: #3b82f6;
+  --content-bg: #ffffff;
+  --text: #1f2937;
+  --text-light: #6b7280;
+  --border: #e5e7eb;
+  --accent: #3b82f6;
+  --accent-light: #eff6ff;
+  --code-bg: #f1f5f9;
+  --header-height: 56px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+/* Header */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--header-height);
+  background: var(--sidebar-bg); color: white; z-index: 100;
+  display: flex; align-items: center; padding: 0 20px;
+  gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.header h1 { font-size: 18px; font-weight: 600; }
+.header .subtitle { font-size: 13px; color: #9ca3af; }
+.header .lang-switch { margin-left: auto; }
+.header .lang-switch a {
+  color: #9ca3af; font-size: 13px; padding: 4px 10px; border-radius: 4px;
+  background: rgba(255,255,255,0.08);
+}
+/* Sidebar */
+.sidebar {
+  position: fixed; top: var(--header-height); left: 0; bottom: 0; width: 260px;
+  background: var(--sidebar-bg); overflow-y: auto; z-index: 50;
+  padding: 12px 0;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+.sidebar .section { padding: 8px 16px 4px; font-size: 11px; text-transform: uppercase; color: #6b7280; letter-spacing: 0.05em; font-weight: 600; }
+.sidebar a {
+  display: block; padding: 6px 16px 6px 20px; color: var(--sidebar-text);
+  font-size: 14px; border-left: 3px solid transparent;
+  transition: all 0.15s; text-decoration: none;
+}
+.sidebar a:hover { background: var(--sidebar-hover); color: white; }
+.sidebar a.active { background: rgba(59,130,246,0.1); color: white; border-left-color: var(--sidebar-active); }
+/* Main content */
+.content {
+  margin-left: 260px; margin-top: var(--header-height);
+  padding: 40px 48px; max-width: 900px;
+}
+.content-inner {
+  background: var(--content-bg); border-radius: 8px;
+  padding: 40px 48px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.content h1 { font-size: 28px; font-weight: 700; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.content h2 { font-size: 22px; font-weight: 600; margin-top: 32px; margin-bottom: 12px; }
+.content h3 { font-size: 18px; font-weight: 600; margin-top: 24px; margin-bottom: 8px; }
+.content p { margin-bottom: 16px; }
+.content ul, .content ol { margin-bottom: 16px; padding-left: 24px; }
+.content li { margin-bottom: 4px; }
+.content table { border-collapse: collapse; width: 100%; margin-bottom: 16px; font-size: 14px; }
+.content th, .content td { padding: 8px 12px; border: 1px solid var(--border); text-align: left; }
+.content th { background: var(--accent-light); font-weight: 600; }
+.content code { background: var(--code-bg); padding: 2px 6px; border-radius: 3px; font-size: 13px; font-family: 'SF Mono', 'Fira Code', monospace; }
+.content pre { background: var(--code-bg); padding: 16px; border-radius: 6px; overflow-x: auto; margin-bottom: 16px; }
+.content pre code { background: none; padding: 0; }
+.content blockquote { border-left: 4px solid var(--accent); padding: 8px 16px; margin-bottom: 16px; background: var(--accent-light); border-radius: 0 4px 4px 0; }
+.content hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .content { margin-left: 0; padding: 16px; }
+  .content-inner { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>AionUI Wiki</h1>
+  <span class="subtitle">AionUI 官方文档镜像 — AI Agent 协作平台</span>
+  <div class="lang-switch">
+    <a href="index.html">English</a> <a href="index-zh.html">简体中文</a>
+  </div>
+</div>
+<div class="sidebar">
+  <div class="section">📖 Wiki Pages</div>
+  <div class="section" style="color:#3b82f6;">English</div>
+<a href="ACP-Setup.html">🤖 AionUi Multi-Agent Mode Configuration Tutorial</a>
+<a href="AI-Assistants-Ecosystem-Guide.html">🛠️ AionUi AI Assistants &amp; Skills Ecosystem Guide</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide.html">AionUi Image Generation Tool Model Configuration Guide</a>
+<a href="Assistant-Configuration-Guide.html">🤖 AionUi Assistant Configuration Guide</a>
+<a href="Configuration-Guides.html">📚 AionUi Configuration &amp; Usage Guides</a>
+<a href="DingTalk-Bot-Setup-Guide.html">🤖 DingTalk Bot Setup Guide</a>
+<a href="FAQ.html">❓ AionUi Frequently Asked Questions</a>
+<a href="Getting-Started.html">🚀 AionUi Quick Start Guide</a>
+<a href="Home.html">AionUi Wiki</a>
+<a href="LLM-Configuration.html" class="active">⚙️ AionUi LLM Configuration Tutorial</a>
+<a href="MCP-Configuration-Guide.html">🔌 AionUi MCP Configuration Guide</a>
+<a href="Preview-Panel-Guide.html">📄 AionUi Preview Panel Guide</a>
+<a href="Remote-Agent-Guide.html">🌐 Remote Agent Configuration Guide</a>
+<a href="Remote-Internet-Access-Guide.html">🌐 AionUi Remote Internet Access Tutorial</a>
+<a href="Scheduled-Tasks-Guide.html">⏰ AionUi Scheduled Tasks Guide</a>
+<a href="Use-Cases-Overview.html">🎯 Application Use Cases</a>
+<a href="WebUI-Configuration-Guide-v2.html">AionUi WebUI Configuration Guide (v2.0.0+)</a>
+<a href="WebUI-Configuration-Guide.html">AionUi WebUI Configuration Guide</a>
+<div class="section" style="margin-top:12px;color:#6b7280;">中文</div>
+<a href="ACP-Setup-Chinese.html">🤖 AionUi 多Agent模式配置教程</a>
+<a href="AI-Assistants-Ecosystem-Guide-Chinese.html">🛠️ AionUi AI 助手与技能生态指南</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide-Chinese.html">AionUi 图像处理工具模型配置指南</a>
+<a href="Assistant-Configuration-Guide-Chinese.html">🤖 AionUi 助手配置指南</a>
+<a href="Configuration-Guides-Chinese.html">📚 AionUi 配置与使用教程</a>
+<a href="DingTalk-Bot-Setup-Guide-Chinese.html">🤖 钉钉机器人创建指南</a>
+<a href="FAQ-Chinese.html">❓ AionUi 常见问题解答</a>
+<a href="Getting-Started-Chinese.html">🚀 AionUi 快速入门指南</a>
+<a href="Home-Chinese.html">AionUi Wiki</a>
+<a href="LLM-Configuration-Chinese.html">⚙️ AionUi 大模型配置教程</a>
+<a href="MCP-Configuration-Guide-Chinese.html">🔌 AionUi MCP 配置教程</a>
+<a href="Preview-Panel-Guide-Chinese.html">📄 AionUi 预览面板指南</a>
+<a href="Remote-Agent-Guide-Chinese.html">🌐 远程 Agent 配置教程</a>
+<a href="Remote-Internet-Access-Guide-Chinese.html">🌐 AionUi 远程外网连接教程</a>
+<a href="Scheduled-Tasks-Guide-Chinese.html">⏰ AionUi 定时任务指南</a>
+<a href="Use-Cases-Overview-Chinese.html">🎯 应用案例库</a>
+<a href="WebUI-Configuration-Guide-Chinese-v2.html">AionUi WebUI 配置指南（v2.0.0+）</a>
+<a href="WebUI-Configuration-Guide-Chinese.html">AionUi WebUI 配置指南</a>
+</div>
+<div class="content">
+  <div class="content-inner">
+<h1>⚙️ AionUi LLM Configuration Tutorial</h1>
+<p>This tutorial will detail how to configure various large language models in AionUi, including Gemini, OpenAI, ModelScope, OpenRouter and other platforms, as well as advanced features like multi-API key rotation.</p>
+<p><strong><a href="LLM-Configuration.html">English</a></strong> | <a href="LLM-Configuration-Chinese.html">简体中文</a></p>
+<h2>🎯 Configuration Overview</h2>
+<p>AionUi supports <strong>25+ LLM platforms</strong>, including official platforms, cloud providers, Chinese platforms, and international platforms. Each platform has different configuration methods:</p>
+<h3>Platform Categories</h3>
+<p><strong>Official Platforms</strong>
+- <strong>Gemini</strong> - API Key / Google Login | ✅ Multi-Key Support | Image generation, tool calling
+- <strong>Gemini (Vertex AI)</strong> - API Key | ✅ Multi-Key Support | Enterprise-grade AI services
+- <strong>OpenAI</strong> - API Key | ✅ Multi-Key Support | Function calling, image generation
+- <strong>Anthropic</strong> - API Key | ✅ Multi-Key Support | Claude series models</p>
+<p><strong>Cloud Providers</strong>
+- <strong>AWS Bedrock</strong> - Access Key / Profile | ❌ Multi-Key Support | AWS enterprise AI services
+- <strong>New API</strong> - API Key | ✅ Multi-Key Support | Unified multi-model gateway</p>
+<p><strong>Chinese Platforms</strong>
+- <strong>Dashscope (Qwen)</strong> - API Key | ✅ Multi-Key Support | Qwen series
+- <strong>Zhipu</strong> - API Key | ✅ Multi-Key Support | Zhipu AI
+- <strong>Moonshot (China)</strong> - API Key | ✅ Multi-Key Support | Moonshot (China)
+- <strong>Moonshot (Global)</strong> - API Key | ✅ Multi-Key Support | Moonshot (Global)
+- <strong>Qianfan</strong> - API Key | ✅ Multi-Key Support | Baidu Qianfan
+- <strong>Hunyuan</strong> - API Key | ✅ Multi-Key Support | Tencent Hunyuan
+- <strong>Lingyi</strong> - API Key | ✅ Multi-Key Support | Lingyi Wanwu
+- <strong>ModelScope</strong> - API Key | ✅ Multi-Key Support | ModelScope community
+- <strong>InfiniAI</strong> - API Key | ✅ Multi-Key Support | InfiniAI
+- <strong>Ctyun</strong> - API Key | ✅ Multi-Key Support | China Telecom Cloud
+- <strong>StepFun</strong> - API Key | ✅ Multi-Key Support | StepFun</p>
+<p><strong>International Platforms</strong>
+- <strong>DeepSeek</strong> - API Key | ✅ Multi-Key Support | DeepSeek models
+- <strong>MiniMax</strong> - API Key | ✅ Multi-Key Support | MiniMax AI
+- <strong>OpenRouter</strong> - API Key | ✅ Multi-Key Support | Multi-model aggregation gateway
+- <strong>SiliconFlow-CN</strong> - API Key | ✅ Multi-Key Support | SiliconFlow (China)
+- <strong>SiliconFlow</strong> - API Key | ✅ Multi-Key Support | SiliconFlow (Global)
+- <strong>xAI</strong> - API Key | ✅ Multi-Key Support | xAI Grok models
+- <strong>Ark</strong> - API Key | ✅ Multi-Key Support | Volcengine Ark
+- <strong>Poe</strong> - API Key | ✅ Multi-Key Support | Poe platform</p>
+<p><strong>Custom Platform</strong>
+- <strong>Custom</strong> - API Key | ✅ Multi-Key Support | OpenAI-compatible interface (supports Ollama, LM Studio, and other local models)</p>
+<hr />
+<h2>🌟 Method 1: Google Account Login (Recommended)</h2>
+<h3>Advantages</h3>
+<ul>
+<li><strong>No API Key Required</strong>: Direct Google account login</li>
+<li><strong>Auto Update</strong>: Token automatically refreshes, no manual maintenance</li>
+<li><strong>Secure &amp; Reliable</strong>: Uses OAuth 2.0 standard authentication</li>
+<li><strong>Complete Features</strong>: Supports all Gemini functionality</li>
+</ul>
+<h3>Configuration Steps</h3>
+<ol>
+<li>
+<p><strong>Enter Gemini Settings</strong>
+   - Click the "Settings" icon in the left sidebar
+   - Select "Gemini Settings"</p>
+</li>
+<li>
+<p><strong>Google Login</strong>
+   - Click the "Google Login" button
+   - Complete Google account login in the popup browser window
+   - Authorize AionUi to access your Google account</p>
+</li>
+</ol>
+<p><img alt="Google login configuration screenshot - showing login button and authorization page" src="assets/Images/login%20before.png" /></p>
+<ol start="3">
+<li><strong>Verify Login Status</strong>
+   - After successful login, the interface will display your Google account information
+   - You can click "Logout" button to switch accounts</li>
+</ol>
+<p><img alt="Google account status screenshot - showing logged-in account info" src="assets/Images/login%20setting.png" /></p>
+<h3>Common Login Issues</h3>
+<p>If you encounter problems with Google login, try the following solutions:</p>
+<h4>1. Network Issues</h4>
+<ul>
+<li><strong>VPN Setup</strong>: It's recommended to set VPN to US region</li>
+<li><strong>Proxy Configuration</strong>: Fill in proxy address in Gemini settings</li>
+<li><strong>Network Check</strong>: Ensure stable network connection and normal access to Google services</li>
+</ul>
+<h4>2. Cloud Project ID Issues</h4>
+<ul>
+<li><strong>Solution</strong>: Need to create Google Cloud Project, detailed steps please refer to the "📋 Google Cloud Project ID Creation Detailed Tutorial" section in <a href="Getting-Started.html">Getting Started Guide</a></li>
+</ul>
+<hr />
+<h2>🔑 Method 2: API Key Configuration</h2>
+<p><img alt="LLM configuration interface screenshot - showing model configuration and platform selection" src="assets/Images/model%20setting.png" /></p>
+<h3>Gemini Platform Configuration</h3>
+<ol>
+<li>
+<p><strong>Get Gemini API Key</strong>
+   - Visit <a href="https://aistudio.google.com/">Google AI Studio</a>
+   - Login with Google account
+   - Create new API Key in "API Keys" page</p>
+</li>
+<li>
+<p><strong>Configure in AionUi</strong>
+   - Click the "Settings" icon in the left sidebar
+   - Select "Model Settings"
+   - Click "Add Model" button
+   - Select platform: <strong>Gemini</strong>
+   - Enter API Key
+   - System will automatically fetch available model list</p>
+</li>
+</ol>
+<h3>New API Platform Configuration</h3>
+<p>New API is a unified multi-model gateway that aggregates access to various LLM models.</p>
+<ol>
+<li>
+<p><strong>Get New API Key</strong>
+   - Visit <a href="https://github.com/QuantumNous/new-api">New API GitHub</a> to learn about deployment
+   - Or use an existing New API service
+   - Get API Key</p>
+</li>
+<li>
+<p><strong>Configure in AionUi</strong>
+   - Select platform: <strong>New API</strong>
+   - Enter Base URL (New API service address)
+   - Enter API Key
+   - Select models (supports multiple protocols: OpenAI, Gemini, Anthropic)
+   - Optional: Configure protocol overrides for specific models (modelProtocols)</p>
+</li>
+</ol>
+<blockquote>
+<p>💡 <strong>Tip</strong>: New API supports configuring different protocols for different models, e.g., Gemini models use <code>gemini</code> protocol, Claude models use <code>anthropic</code> protocol.</p>
+</blockquote>
+<h3>AWS Bedrock Platform Configuration</h3>
+<p>AWS Bedrock is AWS's enterprise AI service platform, supporting multiple authentication methods.</p>
+<ol>
+<li>
+<p><strong>Prepare AWS Credentials</strong>
+   - <strong>Method 1: Access Key</strong></p>
+<ul>
+<li>Create a user in AWS IAM and generate Access Key ID and Secret Access Key</li>
+<li>Ensure the user has Bedrock access permissions</li>
+<li><strong>Method 2: Profile</strong></li>
+<li>Configure AWS CLI Profile locally (<code>aws configure --profile &lt;profile-name&gt;</code>)</li>
+<li>Use the configured Profile name</li>
+</ul>
+</li>
+<li>
+<p><strong>Configure in AionUi</strong>
+   - Select platform: <strong>AWS Bedrock</strong>
+   - Select authentication method: <strong>Access Key</strong> or <strong>Profile</strong>
+   - <strong>If selecting Access Key</strong>:</p>
+<ul>
+<li>Enter AWS Region (e.g., <code>us-east-1</code>)</li>
+<li>Enter Access Key ID</li>
+<li>Enter Secret Access Key</li>
+<li><strong>If selecting Profile</strong>:</li>
+<li>Enter AWS Region</li>
+<li>Enter Profile name (AWS CLI Profile configured locally)</li>
+<li>System will automatically fetch available Claude model list</li>
+</ul>
+</li>
+</ol>
+<p><strong>Supported AWS Regions</strong>:
+- <code>us-east-1</code> - US East (N. Virginia)
+- <code>us-west-2</code> - US West (Oregon)
+- <code>eu-west-1</code> - Europe (Ireland)
+- <code>eu-central-1</code> - Europe (Frankfurt)
+- <code>ap-southeast-1</code> - Asia Pacific (Singapore)
+- <code>ap-northeast-1</code> - Asia Pacific (Tokyo)
+- <code>ap-southeast-2</code> - Asia Pacific (Sydney)
+- <code>ca-central-1</code> - Canada (Central)</p>
+<h3>Gemini (Vertex AI) Platform Configuration</h3>
+<p>Vertex AI is Google Cloud's enterprise AI service platform.</p>
+<ol>
+<li>
+<p><strong>Get Vertex AI Credentials</strong>
+   - Create a project in Google Cloud Console
+   - Enable Vertex AI API
+   - Create a service account and download JSON key file
+   - Or use Application Default Credentials (ADC)</p>
+</li>
+<li>
+<p><strong>Configure in AionUi</strong>
+   - Select platform: <strong>Gemini (Vertex AI)</strong>
+   - Enter Google Cloud Project ID
+   - Enter API Key (or configure service account)
+   - System will automatically fetch available Vertex AI model list</p>
+</li>
+</ol>
+<h3>Custom Platform Configuration</h3>
+<p>Custom platform allows you to configure any model service that supports OpenAI-compatible interface, including locally deployed models.</p>
+<ol>
+<li>
+<p><strong>Get API Key</strong>
+   - Visit the corresponding platform's API Key management page
+   - Login to account and create new API Key
+   - Copy API Key for later use</p>
+</li>
+<li>
+<p><strong>Configure in AionUi</strong>
+   - Select platform: <strong>Custom</strong>
+   - Enter corresponding Base URL
+   - Enter API Key
+   - Select models to use</p>
+</li>
+</ol>
+<p><strong>Common Platform Base URLs</strong>:
+- <strong>OpenAI</strong>: <code>https://api.openai.com/v1</code>
+- <strong>Anthropic</strong>: <code>https://api.anthropic.com/v1</code>
+- <strong>xAI</strong>: <code>https://api.x.ai/v1</code>
+- <strong>DeepSeek</strong>: <code>https://api.deepseek.com/v1</code>
+- <strong>Moonshot (China)</strong>: <code>https://api.moonshot.cn/v1</code>
+- <strong>Moonshot (Global)</strong>: <code>https://api.moonshot.ai/v1</code>
+- <strong>Zhipu</strong>: <code>https://open.bigmodel.cn/api/paas/v4</code>
+- <strong>Dashscope</strong>: <code>https://dashscope.aliyuncs.com/compatible-mode/v1</code>
+- <strong>SiliconFlow-CN</strong>: <code>https://api.siliconflow.cn/v1</code>
+- <strong>SiliconFlow</strong>: <code>https://api.siliconflow.com/v1</code>
+- <strong>Ark</strong>: <code>https://ark.cn-beijing.volces.com/api/v3</code>
+- <strong>Qianfan</strong>: <code>https://qianfan.baidubce.com/v2</code>
+- <strong>Hunyuan</strong>: <code>https://api.hunyuan.cloud.tencent.com/v1</code>
+- <strong>Lingyi</strong>: <code>https://api.lingyiwanwu.com/v1</code>
+- <strong>Poe</strong>: <code>https://api.poe.com/v1</code>
+- <strong>InfiniAI</strong>: <code>https://cloud.infini-ai.com/maas/v1</code>
+- <strong>Ctyun</strong>: <code>https://wishub-x1.ctyun.cn/v1</code>
+- <strong>StepFun</strong>: <code>https://api.stepfun.com/v1</code></p>
+<p><strong>Local Model Support</strong>:
+- <strong>Ollama</strong>: <code>http://localhost:11434/v1</code> (local deployment)
+- <strong>LM Studio</strong>: <code>http://localhost:1234/v1</code> (local deployment)</p>
+<h3>Preset Platform Quick Configuration</h3>
+<p>AionUi provides multiple preset platforms. After selection, Base URL is automatically filled. You only need to enter the API Key.</p>
+<p><strong>Chinese Platform Configuration Examples</strong>:</p>
+<ol>
+<li>
+<p><strong>Dashscope (Qwen)</strong>
+   - Visit <a href="https://dashscope.console.aliyun.com/">Dashscope Console</a>
+   - Create API Key
+   - In AionUi, select <strong>Dashscope</strong>, enter API Key</p>
+</li>
+<li>
+<p><strong>Zhipu (Zhipu AI)</strong>
+   - Visit <a href="https://open.bigmodel.cn/">Zhipu Open Platform</a>
+   - Create API Key
+   - In AionUi, select <strong>Zhipu</strong>, enter API Key</p>
+</li>
+<li>
+<p><strong>Moonshot</strong>
+   - Visit <a href="https://platform.moonshot.cn/">Moonshot Console</a>
+   - Create API Key
+   - In AionUi, select <strong>Moonshot (China)</strong> or <strong>Moonshot (Global)</strong>, enter API Key</p>
+</li>
+<li>
+<p><strong>ModelScope</strong>
+   - Visit <a href="https://modelscope.cn/my/myaccesstoken">ModelScope</a>
+   - Login with Alibaba Cloud account, create access token
+   - In AionUi, select <strong>ModelScope</strong>, enter API Key</p>
+</li>
+</ol>
+<p><strong>International Platform Configuration Examples</strong>:</p>
+<ol>
+<li>
+<p><strong>OpenRouter</strong>
+   - Visit <a href="https://openrouter.ai/keys">OpenRouter</a>
+   - Register account and create API Key
+   - In AionUi, select <strong>OpenRouter</strong>, enter API Key
+   - Supports access to various open-source and commercial models</p>
+</li>
+<li>
+<p><strong>DeepSeek</strong>
+   - Visit <a href="https://platform.deepseek.com/">DeepSeek Console</a>
+   - Create API Key
+   - In AionUi, select <strong>DeepSeek</strong>, enter API Key</p>
+</li>
+<li>
+<p><strong>SiliconFlow</strong>
+   - Visit <a href="https://siliconflow.cn/">SiliconFlow</a> or <a href="https://siliconflow.com/">SiliconFlow Global</a>
+   - Create API Key
+   - In AionUi, select <strong>SiliconFlow-CN</strong> or <strong>SiliconFlow</strong>, enter API Key</p>
+</li>
+</ol>
+<blockquote>
+<p>💡 <strong>Tip</strong>: All preset platforms support multi-API key rotation. Simply enter multiple keys (comma or line break separated) in the API Key field.</p>
+</blockquote>
+<hr />
+<h2>🔄 Multi-API Key Rotation Configuration</h2>
+<h3>Feature Description</h3>
+<p>AionUi supports automatic multi-API key rotation to improve service reliability and availability:</p>
+<ul>
+<li><strong>Automatic Rotation</strong>: Automatically switch to next key when current key encounters errors</li>
+<li><strong>Smart Blacklist</strong>: Failed keys are temporarily blacklisted for 90 seconds</li>
+<li><strong>Error Recovery</strong>: Blacklisted keys automatically recover after expiration</li>
+<li><strong>Load Balancing</strong>: Randomly select starting key to distribute request pressure</li>
+</ul>
+<h3>Configuration Method</h3>
+<ol>
+<li>
+<p><strong>Enter Multiple Keys in API Key Field</strong>
+   <code>sk-xxx1,sk-xxx2,sk-xxx3</code>
+   Or use line breaks:
+   <code>sk-xxx1
+   sk-xxx2
+   sk-xxx3</code></p>
+</li>
+<li>
+<p><strong>Supported Platforms</strong>
+   - ✅ <strong>Gemini</strong>: Supports multi-key rotation
+   - ✅ <strong>Gemini (Vertex AI)</strong>: Supports multi-key rotation
+   - ✅ <strong>OpenAI</strong>: Supports multi-key rotation
+   - ✅ <strong>Anthropic</strong>: Supports multi-key rotation
+   - ✅ <strong>Custom Platform</strong>: Supports multi-key rotation (using OpenAI-compatible interface)
+   - ✅ <strong>New API</strong>: Supports multi-key rotation
+   - ✅ <strong>All platforms using OpenAI-compatible interface</strong>: Supports multi-key rotation</p>
+<ul>
+<li>ModelScope, OpenRouter, Dashscope, DeepSeek, MiniMax, SiliconFlow, Zhipu, Moonshot, xAI, Ark, Qianfan, Hunyuan, Lingyi, Poe, InfiniAI, Ctyun, StepFun, etc.</li>
+<li>❌ <strong>AWS Bedrock</strong>: Does not support multi-key rotation (uses AWS credential authentication)</li>
+</ul>
+</li>
+</ol>
+<p><img alt="Multi-API Key configuration screenshot - showing multiple key input format" src="assets/Images/multi-key.png" /></p>
+<h3>Rotation Mechanism Details</h3>
+<ol>
+<li>
+<p><strong>Error Detection</strong>
+   - Detect errors like 401 (authentication failed), 429 (rate limit), 503 (service unavailable)
+   - Automatically add current key to blacklist</p>
+</li>
+<li>
+<p><strong>Automatic Switching</strong>
+   - Randomly select next key from available key list
+   - Update environment variables, reinitialize client</p>
+</li>
+<li>
+<p><strong>Blacklist Management</strong>
+   - Failed keys are blacklisted for 90 seconds
+   - Blacklisted keys automatically recover after expiration
+   - Avoid performance issues from frequent switching</p>
+</li>
+</ol>
+<hr />
+<h2>❓ Common Questions</h2>
+<h3>Q: How to know if configuration is successful?</h3>
+<p><strong>A</strong>: Check methods:
+- Can see configured platforms and models in model list
+- Can select configured models in conversation interface
+- Can receive normal replies when sending messages</p>
+<h3>Q: Multi-API key rotation not working?</h3>
+<p><strong>A</strong>: Check points:
+- Ensure key format is correct (comma or line break separated)
+- Check if platform supports multi-key (supported platforms: Gemini, Vertex AI, OpenAI, Anthropic, New API, and all platforms using OpenAI-compatible interface)
+- Check console logs to understand rotation status
+- Note: AWS Bedrock does not support multi-key rotation as it uses AWS credential authentication instead of API Key</p>
+<h3>Q: Model list empty or loading failed?</h3>
+<p><strong>A</strong>: Possible reasons:
+- API key invalid or expired
+- Base URL configuration error
+- Network connection issues
+- Platform service temporarily unavailable</p>
+<h3>Q: How to switch between different models?</h3>
+<p><strong>A</strong>: Switching methods:
+- Select different models when starting a new conversation
+- Model switching during current conversation is not currently supported
+- System will remember your selection preferences</p>
+<h3>Q: Configured models not visible in conversation?</h3>
+<p><strong>A</strong>: Check configuration:
+- Ensure model supports <code>function_calling</code> capability
+- Re-save configuration and restart application</p>
+<hr />
+<h2>📚 Related Documentation</h2>
+<ul>
+<li><strong>Quick Start</strong>: <a href="Getting-Started.html">Quick Start Guide</a></li>
+<li><strong>Image Generation Configuration</strong>: <a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide.html">Image Generation Setup</a></li>
+<li><strong>Multi-Agent Mode Configuration</strong>: <a href="ACP-Setup.html">Multi-Agent Mode Setup</a></li>
+<li><strong>Common Questions</strong>: <a href="FAQ.html">FAQ</a></li>
+</ul>
+<hr />
+<p><strong>Need Help?</strong>
+- 🐛 <a href="https://github.com/iOfficeAI/AionUi/issues">Report Issues</a>
+- 💬 <a href="https://github.com/iOfficeAI/AionUi/discussions">Community Discussions</a>
+- 📖 <a href="Home.html">Complete Documentation</a></p>
+<p><em>After configuration, you can enjoy multi-platform, multi-model AI experience!</em></p>
+  </div>
+</div>
+</body>
+</html>

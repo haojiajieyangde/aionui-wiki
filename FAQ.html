@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❓ AionUi Frequently Asked Questions — AionUI Wiki</title>
+<style>
+:root {
+  --bg: #f8f9fa;
+  --sidebar-bg: #1a1d23;
+  --sidebar-text: #c9cdd4;
+  --sidebar-hover: #2d323c;
+  --sidebar-active: #3b82f6;
+  --content-bg: #ffffff;
+  --text: #1f2937;
+  --text-light: #6b7280;
+  --border: #e5e7eb;
+  --accent: #3b82f6;
+  --accent-light: #eff6ff;
+  --code-bg: #f1f5f9;
+  --header-height: 56px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+/* Header */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--header-height);
+  background: var(--sidebar-bg); color: white; z-index: 100;
+  display: flex; align-items: center; padding: 0 20px;
+  gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.header h1 { font-size: 18px; font-weight: 600; }
+.header .subtitle { font-size: 13px; color: #9ca3af; }
+.header .lang-switch { margin-left: auto; }
+.header .lang-switch a {
+  color: #9ca3af; font-size: 13px; padding: 4px 10px; border-radius: 4px;
+  background: rgba(255,255,255,0.08);
+}
+/* Sidebar */
+.sidebar {
+  position: fixed; top: var(--header-height); left: 0; bottom: 0; width: 260px;
+  background: var(--sidebar-bg); overflow-y: auto; z-index: 50;
+  padding: 12px 0;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+.sidebar .section { padding: 8px 16px 4px; font-size: 11px; text-transform: uppercase; color: #6b7280; letter-spacing: 0.05em; font-weight: 600; }
+.sidebar a {
+  display: block; padding: 6px 16px 6px 20px; color: var(--sidebar-text);
+  font-size: 14px; border-left: 3px solid transparent;
+  transition: all 0.15s; text-decoration: none;
+}
+.sidebar a:hover { background: var(--sidebar-hover); color: white; }
+.sidebar a.active { background: rgba(59,130,246,0.1); color: white; border-left-color: var(--sidebar-active); }
+/* Main content */
+.content {
+  margin-left: 260px; margin-top: var(--header-height);
+  padding: 40px 48px; max-width: 900px;
+}
+.content-inner {
+  background: var(--content-bg); border-radius: 8px;
+  padding: 40px 48px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.content h1 { font-size: 28px; font-weight: 700; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.content h2 { font-size: 22px; font-weight: 600; margin-top: 32px; margin-bottom: 12px; }
+.content h3 { font-size: 18px; font-weight: 600; margin-top: 24px; margin-bottom: 8px; }
+.content p { margin-bottom: 16px; }
+.content ul, .content ol { margin-bottom: 16px; padding-left: 24px; }
+.content li { margin-bottom: 4px; }
+.content table { border-collapse: collapse; width: 100%; margin-bottom: 16px; font-size: 14px; }
+.content th, .content td { padding: 8px 12px; border: 1px solid var(--border); text-align: left; }
+.content th { background: var(--accent-light); font-weight: 600; }
+.content code { background: var(--code-bg); padding: 2px 6px; border-radius: 3px; font-size: 13px; font-family: 'SF Mono', 'Fira Code', monospace; }
+.content pre { background: var(--code-bg); padding: 16px; border-radius: 6px; overflow-x: auto; margin-bottom: 16px; }
+.content pre code { background: none; padding: 0; }
+.content blockquote { border-left: 4px solid var(--accent); padding: 8px 16px; margin-bottom: 16px; background: var(--accent-light); border-radius: 0 4px 4px 0; }
+.content hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .content { margin-left: 0; padding: 16px; }
+  .content-inner { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>AionUI Wiki</h1>
+  <span class="subtitle">AionUI 官方文档镜像 — AI Agent 协作平台</span>
+  <div class="lang-switch">
+    <a href="index.html">English</a> <a href="index-zh.html">简体中文</a>
+  </div>
+</div>
+<div class="sidebar">
+  <div class="section">📖 Wiki Pages</div>
+  <div class="section" style="color:#3b82f6;">English</div>
+<a href="ACP-Setup.html">🤖 AionUi Multi-Agent Mode Configuration Tutorial</a>
+<a href="AI-Assistants-Ecosystem-Guide.html">🛠️ AionUi AI Assistants &amp; Skills Ecosystem Guide</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide.html">AionUi Image Generation Tool Model Configuration Guide</a>
+<a href="Assistant-Configuration-Guide.html">🤖 AionUi Assistant Configuration Guide</a>
+<a href="Configuration-Guides.html">📚 AionUi Configuration &amp; Usage Guides</a>
+<a href="DingTalk-Bot-Setup-Guide.html">🤖 DingTalk Bot Setup Guide</a>
+<a href="FAQ.html" class="active">❓ AionUi Frequently Asked Questions</a>
+<a href="Getting-Started.html">🚀 AionUi Quick Start Guide</a>
+<a href="Home.html">AionUi Wiki</a>
+<a href="LLM-Configuration.html">⚙️ AionUi LLM Configuration Tutorial</a>
+<a href="MCP-Configuration-Guide.html">🔌 AionUi MCP Configuration Guide</a>
+<a href="Preview-Panel-Guide.html">📄 AionUi Preview Panel Guide</a>
+<a href="Remote-Agent-Guide.html">🌐 Remote Agent Configuration Guide</a>
+<a href="Remote-Internet-Access-Guide.html">🌐 AionUi Remote Internet Access Tutorial</a>
+<a href="Scheduled-Tasks-Guide.html">⏰ AionUi Scheduled Tasks Guide</a>
+<a href="Use-Cases-Overview.html">🎯 Application Use Cases</a>
+<a href="WebUI-Configuration-Guide-v2.html">AionUi WebUI Configuration Guide (v2.0.0+)</a>
+<a href="WebUI-Configuration-Guide.html">AionUi WebUI Configuration Guide</a>
+<div class="section" style="margin-top:12px;color:#6b7280;">中文</div>
+<a href="ACP-Setup-Chinese.html">🤖 AionUi 多Agent模式配置教程</a>
+<a href="AI-Assistants-Ecosystem-Guide-Chinese.html">🛠️ AionUi AI 助手与技能生态指南</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide-Chinese.html">AionUi 图像处理工具模型配置指南</a>
+<a href="Assistant-Configuration-Guide-Chinese.html">🤖 AionUi 助手配置指南</a>
+<a href="Configuration-Guides-Chinese.html">📚 AionUi 配置与使用教程</a>
+<a href="DingTalk-Bot-Setup-Guide-Chinese.html">🤖 钉钉机器人创建指南</a>
+<a href="FAQ-Chinese.html">❓ AionUi 常见问题解答</a>
+<a href="Getting-Started-Chinese.html">🚀 AionUi 快速入门指南</a>
+<a href="Home-Chinese.html">AionUi Wiki</a>
+<a href="LLM-Configuration-Chinese.html">⚙️ AionUi 大模型配置教程</a>
+<a href="MCP-Configuration-Guide-Chinese.html">🔌 AionUi MCP 配置教程</a>
+<a href="Preview-Panel-Guide-Chinese.html">📄 AionUi 预览面板指南</a>
+<a href="Remote-Agent-Guide-Chinese.html">🌐 远程 Agent 配置教程</a>
+<a href="Remote-Internet-Access-Guide-Chinese.html">🌐 AionUi 远程外网连接教程</a>
+<a href="Scheduled-Tasks-Guide-Chinese.html">⏰ AionUi 定时任务指南</a>
+<a href="Use-Cases-Overview-Chinese.html">🎯 应用案例库</a>
+<a href="WebUI-Configuration-Guide-Chinese-v2.html">AionUi WebUI 配置指南（v2.0.0+）</a>
+<a href="WebUI-Configuration-Guide-Chinese.html">AionUi WebUI 配置指南</a>
+</div>
+<div class="content">
+  <div class="content-inner">
+<h1>❓ AionUi Frequently Asked Questions</h1>
+<p>This FAQ covers the most common questions and issues users encounter when using AionUi.</p>
+<p><strong><a href="FAQ.html">English</a></strong> | <a href="FAQ-Chinese.html">简体中文</a></p>
+<hr />
+<h2>🚀 Installation &amp; Setup</h2>
+<h3>Q: How do I install AionUi?</h3>
+<p><strong>A:</strong> AionUi is available for Windows, macOS, and Linux. Download the latest release from our <a href="https://github.com/iOfficeAI/AionUi/releases">GitHub releases page</a> and follow the installation instructions for your operating system.</p>
+<h3>Q: What are the system requirements?</h3>
+<p><strong>A:</strong> 
+- <strong>Operating System</strong>: Windows 10+, macOS 10.15+, or Linux (Ubuntu 18.04+)
+- <strong>Memory</strong>: Minimum 4GB RAM, recommended 8GB+
+- <strong>Storage</strong>: At least 2GB free space
+- <strong>Network</strong>: Internet connection for AI model access</p>
+<h3>Q: Can I run AionUi on older operating systems?</h3>
+<p><strong>A:</strong> AionUi requires modern operating systems due to its Electron-based architecture. We recommend updating to supported versions for the best experience.</p>
+<hr />
+<h2>🔑 Authentication &amp; API Keys</h2>
+<h3>Q: Do I need to create API keys for all platforms?</h3>
+<p><strong>A:</strong> No, you can start with just one platform. We recommend beginning with Google Gemini (free) or OpenAI (if you have credits). You can add more platforms later as needed.</p>
+<h3>Q: How do I get a Google Gemini API key?</h3>
+<p><strong>A:</strong> 
+1. Visit <a href="https://aistudio.google.com/">Google AI Studio</a>
+2. Sign in with your Google account
+3. Navigate to "Get API Key" and create a new key
+4. Copy the key and paste it into AionUi's LLM settings</p>
+<h3>Q: My API key isn't working. What should I check?</h3>
+<p><strong>A:</strong> 
+- Verify the key is correctly copied (no extra spaces or characters)
+- Check if the key has expired or been revoked
+- Ensure you have sufficient credits/quota remaining
+- Try regenerating the key from the platform's dashboard</p>
+<h3>Q: Can I use multiple API keys for the same platform?</h3>
+<p><strong>A:</strong> Yes! AionUi supports multiple API keys per platform with automatic rotation. This helps with rate limits and reliability.</p>
+<hr />
+<h2>🤖 AI Models &amp; Agents</h2>
+<h3>Q: What is AionUi?</h3>
+<p><strong>A:</strong> AionUi is a <strong>free, open-source, Cowork app with AI Agents</strong> - a desktop application where AI agents work alongside you on your computer. AionUi ships with a complete AI agent engine built in, so it works the moment you install it. Key features include:
+- <strong>Built-in Agent | Zero Setup</strong> - Complete AI agent engine built in, no CLI tools to install
+- <strong>Multi-Agent Collaboration</strong> - If you already have CLI agents (Claude Code, Qwen Code, Codex, and 15+ more), AionUi auto-detects and integrates them
+- <strong>Automated Task Execution</strong> - AI agents can independently execute tasks, run scripts, read/write files, and operate tools automatically
+- <strong>Workflow Automation</strong> - Complete workflow automation capabilities with file system operations and task completion
+- <strong>Cross-Platform Support</strong> - Available on macOS, Windows, and Linux
+- <strong>Free &amp; Open Source</strong> - Complete open source solution with no subscription fees</p>
+<h3>Q: What's the difference between Built-in Agent and Multi-Agent Mode?</h3>
+<p><strong>A:</strong> Main differences:
+- <strong>Built-in Agent Mode</strong>: AionUi's built-in core functionality, used by default after installation, supports image generation, tool scheduling and other complete features - no CLI tools to install
+- <strong>Multi-Agent Mode</strong>: If you already have external CLI tools installed, AionUi auto-detects and integrates them through ACP protocol, currently has relatively simple functionality, future MCP settings will enhance integration</p>
+<h3>Q: Which agent should I choose?</h3>
+<p><strong>A:</strong> Selection recommendations:
+- <strong>Daily use</strong>: Recommend Built-in Agent mode, most complete functionality, ready to use out of the box - no setup required
+- <strong>Professional needs</strong>: If you already have specific CLI tools installed (like Claude Code, Qwen Code, etc.), you can use Multi-Agent Mode to integrate them
+- <strong>Future planning</strong>: MCP functionality will allow Multi-Agent Mode to enjoy more unified features</p>
+<h3>Q: How do I switch between different AI models?</h3>
+<p><strong>A:</strong> Model switching is not currently supported. Switching to different agents will automatically use their default models:
+- Built-in Agent Mode: Uses configured default models
+- Multi-Agent Mode: Choose different agents on the welcome page, each agent uses its default model
+- <strong>Note</strong>: Model switching during current conversation is not currently supported</p>
+<h3>Q: Why can't I see image generation tools?</h3>
+<p><strong>A:</strong> Check the following configuration:
+- Enable image generation in "Tools Settings"
+- Select a model that supports image generation
+- Refer to <a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide.html">Image Generation Configuration Guide</a></p>
+<hr />
+<h2>🖼️ Image Generation</h2>
+<h3>Q: Which image generation models are recommended?</h3>
+<p><strong>A:</strong> We recommend Gemini 2.5 Flash Image Preview for high-quality image generation. Check Google AI Studio for current pricing policies.</p>
+<h3>Q: How do I configure image generation?</h3>
+<p><strong>A:</strong> 
+1. Set up a platform with image models (Gemini or OpenRouter)
+2. Go to Settings → Tools → Image Generation
+3. Select an image generation model
+4. Test with a simple prompt like "Generate a sunset landscape"</p>
+<h3>Q: My image generation is slow. How can I improve it?</h3>
+<p><strong>A:</strong> 
+- Choose faster models (like Gemini image models)
+- Reduce image resolution requirements
+- Check your internet connection
+- Consider upgrading to premium models for better performance</p>
+<hr />
+<h2>🔧 Configuration &amp; Settings</h2>
+<h3>Q: Where are my settings stored?</h3>
+<p><strong>A:</strong> All conversations are saved locally:
+- <strong>macOS</strong>: <code>~/Library/Application Support/AionUi/</code>
+- <strong>Windows</strong>: <code>%APPDATA%/AionUi/</code>
+- <strong>Linux</strong>: <code>~/.config/AionUi/</code></p>
+<h3>Q: How do I backup my configuration?</h3>
+<p><strong>A:</strong> 
+1. Manually copy the configuration file directory
+2. Export your configuration file
+3. Store it safely for future restoration</p>
+<h3>Q: Can I reset AionUi to default settings?</h3>
+<p><strong>A:</strong> Yes, you can reset settings:
+1. Close AionUi completely
+2. Delete the configuration folder
+3. Restart AionUi to create fresh settings</p>
+<hr />
+<h2>🚨 Troubleshooting</h2>
+<h3>Q: AionUi won't start. What should I do?</h3>
+<p><strong>A:</strong> 
+1. Check if another instance is already running
+2. Restart your computer
+3. Reinstall AionUi if the problem persists
+4. Check our <a href="https://github.com/iOfficeAI/AionUi/issues">GitHub issues</a> for known problems</p>
+<h3>Q: I'm getting "API key invalid" errors.</h3>
+<p><strong>A:</strong> 
+- Verify the key is correctly entered
+- Check if the key has expired
+- Ensure you have sufficient credits
+- Try regenerating the key</p>
+<h3>Q: My conversations are not saving.</h3>
+<p><strong>A:</strong> 
+- Check if you have write permissions to the AionUi data directory
+- Ensure sufficient disk space is available
+- Try restarting AionUi</p>
+<h3>Q: The interface is slow or unresponsive.</h3>
+<p><strong>A:</strong> 
+- Close unnecessary applications to free up memory
+- Check your internet connection
+- Try reducing the number of concurrent conversations
+- Restart AionUi</p>
+<hr />
+<h2>🔄 Updates &amp; Maintenance</h2>
+<h3>Q: How do I update AionUi?</h3>
+<p><strong>A:</strong> 
+- <strong>Automatic</strong>: AionUi will notify you of updates
+- <strong>Manual</strong>: Download the latest version from GitHub releases
+- <strong>Settings</strong>: Check for updates in Settings → About</p>
+<h3>Q: Will updating affect my settings and conversations?</h3>
+<p><strong>A:</strong> No, updates preserve your settings and conversation history. However, we recommend backing up important data before major updates.</p>
+<h3>Q: How often is AionUi updated?</h3>
+<p><strong>A:</strong> We release updates regularly with new features, bug fixes, and improvements. Follow our <a href="https://github.com/iOfficeAI/AionUi/releases">GitHub releases</a> for the latest updates.</p>
+<hr />
+<h2>🔒 Security &amp; Privacy</h2>
+<h3>Q: Is my data secure?</h3>
+<p><strong>A:</strong> 
+- Conversations are stored locally on your device
+- API keys are encrypted and stored securely
+- We don't collect personal data without your consent
+- Review our privacy policy for detailed information</p>
+<h3>Q: How do I delete my conversation history?</h3>
+<p><strong>A:</strong> 
+1. Manually delete conversation data from the configuration file directory
+2. Or delete the entire configuration folder to reset all data
+3. Restart AionUi to apply changes</p>
+<hr />
+<h2>🤝 Community &amp; Support</h2>
+<h3>Q: Where can I get help?</h3>
+<p><strong>A:</strong> 
+- <strong>GitHub Issues</strong>: Report bugs and request features
+- <strong>GitHub Discussions</strong>: Ask questions and share tips
+- <strong>Documentation</strong>: Check our comprehensive guides
+- <strong>Community</strong>: Join our user community for support</p>
+<h3>Q: How can I contribute to AionUi?</h3>
+<p><strong>A:</strong> 
+- <strong>Code</strong>: Submit pull requests for bug fixes and features
+- <strong>Documentation</strong>: Help improve our guides and tutorials
+- <strong>Testing</strong>: Report issues and provide feedback
+- <strong>Community</strong>: Help other users in discussions</p>
+<h3>Q: Is AionUi open source?</h3>
+<p><strong>A:</strong> Yes! AionUi is <strong>completely free and open source</strong> and available on GitHub. As a free, open-source Cowork app with AI Agents, AionUi provides:
+- Full source code access
+- Community-driven development
+- No subscription fees or hidden costs
+- Transparent development process
+- We welcome contributions from the community</p>
+<hr />
+<h2>📚 Additional Resources</h2>
+<ul>
+<li><strong><a href="Getting-Started.html">Getting Started Guide</a></strong>: Complete setup tutorial</li>
+<li><strong><a href="LLM-Configuration.html">LLM Configuration</a></strong>: Detailed model setup guide</li>
+<li><strong><a href="ACP-Setup.html">Multi-Agent Mode Setup</a></strong>: External CLI tool integration</li>
+<li><strong><a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide.html">Image Generation Setup</a></strong>: Image generation configuration</li>
+</ul>
+<hr />
+<p><em>Still have questions? <a href="https://github.com/iOfficeAI/AionUi/issues">Open an issue</a> or <a href="https://github.com/iOfficeAI/AionUi/discussions">start a discussion</a> on GitHub!</em></p>
+  </div>
+</div>
+</body>
+</html>

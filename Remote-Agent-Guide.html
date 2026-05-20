@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌐 Remote Agent Configuration Guide — AionUI Wiki</title>
+<style>
+:root {
+  --bg: #f8f9fa;
+  --sidebar-bg: #1a1d23;
+  --sidebar-text: #c9cdd4;
+  --sidebar-hover: #2d323c;
+  --sidebar-active: #3b82f6;
+  --content-bg: #ffffff;
+  --text: #1f2937;
+  --text-light: #6b7280;
+  --border: #e5e7eb;
+  --accent: #3b82f6;
+  --accent-light: #eff6ff;
+  --code-bg: #f1f5f9;
+  --header-height: 56px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+/* Header */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--header-height);
+  background: var(--sidebar-bg); color: white; z-index: 100;
+  display: flex; align-items: center; padding: 0 20px;
+  gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.header h1 { font-size: 18px; font-weight: 600; }
+.header .subtitle { font-size: 13px; color: #9ca3af; }
+.header .lang-switch { margin-left: auto; }
+.header .lang-switch a {
+  color: #9ca3af; font-size: 13px; padding: 4px 10px; border-radius: 4px;
+  background: rgba(255,255,255,0.08);
+}
+/* Sidebar */
+.sidebar {
+  position: fixed; top: var(--header-height); left: 0; bottom: 0; width: 260px;
+  background: var(--sidebar-bg); overflow-y: auto; z-index: 50;
+  padding: 12px 0;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+.sidebar .section { padding: 8px 16px 4px; font-size: 11px; text-transform: uppercase; color: #6b7280; letter-spacing: 0.05em; font-weight: 600; }
+.sidebar a {
+  display: block; padding: 6px 16px 6px 20px; color: var(--sidebar-text);
+  font-size: 14px; border-left: 3px solid transparent;
+  transition: all 0.15s; text-decoration: none;
+}
+.sidebar a:hover { background: var(--sidebar-hover); color: white; }
+.sidebar a.active { background: rgba(59,130,246,0.1); color: white; border-left-color: var(--sidebar-active); }
+/* Main content */
+.content {
+  margin-left: 260px; margin-top: var(--header-height);
+  padding: 40px 48px; max-width: 900px;
+}
+.content-inner {
+  background: var(--content-bg); border-radius: 8px;
+  padding: 40px 48px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.content h1 { font-size: 28px; font-weight: 700; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.content h2 { font-size: 22px; font-weight: 600; margin-top: 32px; margin-bottom: 12px; }
+.content h3 { font-size: 18px; font-weight: 600; margin-top: 24px; margin-bottom: 8px; }
+.content p { margin-bottom: 16px; }
+.content ul, .content ol { margin-bottom: 16px; padding-left: 24px; }
+.content li { margin-bottom: 4px; }
+.content table { border-collapse: collapse; width: 100%; margin-bottom: 16px; font-size: 14px; }
+.content th, .content td { padding: 8px 12px; border: 1px solid var(--border); text-align: left; }
+.content th { background: var(--accent-light); font-weight: 600; }
+.content code { background: var(--code-bg); padding: 2px 6px; border-radius: 3px; font-size: 13px; font-family: 'SF Mono', 'Fira Code', monospace; }
+.content pre { background: var(--code-bg); padding: 16px; border-radius: 6px; overflow-x: auto; margin-bottom: 16px; }
+.content pre code { background: none; padding: 0; }
+.content blockquote { border-left: 4px solid var(--accent); padding: 8px 16px; margin-bottom: 16px; background: var(--accent-light); border-radius: 0 4px 4px 0; }
+.content hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .content { margin-left: 0; padding: 16px; }
+  .content-inner { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>AionUI Wiki</h1>
+  <span class="subtitle">AionUI 官方文档镜像 — AI Agent 协作平台</span>
+  <div class="lang-switch">
+    <a href="index.html">English</a> <a href="index-zh.html">简体中文</a>
+  </div>
+</div>
+<div class="sidebar">
+  <div class="section">📖 Wiki Pages</div>
+  <div class="section" style="color:#3b82f6;">English</div>
+<a href="ACP-Setup.html">🤖 AionUi Multi-Agent Mode Configuration Tutorial</a>
+<a href="AI-Assistants-Ecosystem-Guide.html">🛠️ AionUi AI Assistants &amp; Skills Ecosystem Guide</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide.html">AionUi Image Generation Tool Model Configuration Guide</a>
+<a href="Assistant-Configuration-Guide.html">🤖 AionUi Assistant Configuration Guide</a>
+<a href="Configuration-Guides.html">📚 AionUi Configuration &amp; Usage Guides</a>
+<a href="DingTalk-Bot-Setup-Guide.html">🤖 DingTalk Bot Setup Guide</a>
+<a href="FAQ.html">❓ AionUi Frequently Asked Questions</a>
+<a href="Getting-Started.html">🚀 AionUi Quick Start Guide</a>
+<a href="Home.html">AionUi Wiki</a>
+<a href="LLM-Configuration.html">⚙️ AionUi LLM Configuration Tutorial</a>
+<a href="MCP-Configuration-Guide.html">🔌 AionUi MCP Configuration Guide</a>
+<a href="Preview-Panel-Guide.html">📄 AionUi Preview Panel Guide</a>
+<a href="Remote-Agent-Guide.html" class="active">🌐 Remote Agent Configuration Guide</a>
+<a href="Remote-Internet-Access-Guide.html">🌐 AionUi Remote Internet Access Tutorial</a>
+<a href="Scheduled-Tasks-Guide.html">⏰ AionUi Scheduled Tasks Guide</a>
+<a href="Use-Cases-Overview.html">🎯 Application Use Cases</a>
+<a href="WebUI-Configuration-Guide-v2.html">AionUi WebUI Configuration Guide (v2.0.0+)</a>
+<a href="WebUI-Configuration-Guide.html">AionUi WebUI Configuration Guide</a>
+<div class="section" style="margin-top:12px;color:#6b7280;">中文</div>
+<a href="ACP-Setup-Chinese.html">🤖 AionUi 多Agent模式配置教程</a>
+<a href="AI-Assistants-Ecosystem-Guide-Chinese.html">🛠️ AionUi AI 助手与技能生态指南</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide-Chinese.html">AionUi 图像处理工具模型配置指南</a>
+<a href="Assistant-Configuration-Guide-Chinese.html">🤖 AionUi 助手配置指南</a>
+<a href="Configuration-Guides-Chinese.html">📚 AionUi 配置与使用教程</a>
+<a href="DingTalk-Bot-Setup-Guide-Chinese.html">🤖 钉钉机器人创建指南</a>
+<a href="FAQ-Chinese.html">❓ AionUi 常见问题解答</a>
+<a href="Getting-Started-Chinese.html">🚀 AionUi 快速入门指南</a>
+<a href="Home-Chinese.html">AionUi Wiki</a>
+<a href="LLM-Configuration-Chinese.html">⚙️ AionUi 大模型配置教程</a>
+<a href="MCP-Configuration-Guide-Chinese.html">🔌 AionUi MCP 配置教程</a>
+<a href="Preview-Panel-Guide-Chinese.html">📄 AionUi 预览面板指南</a>
+<a href="Remote-Agent-Guide-Chinese.html">🌐 远程 Agent 配置教程</a>
+<a href="Remote-Internet-Access-Guide-Chinese.html">🌐 AionUi 远程外网连接教程</a>
+<a href="Scheduled-Tasks-Guide-Chinese.html">⏰ AionUi 定时任务指南</a>
+<a href="Use-Cases-Overview-Chinese.html">🎯 应用案例库</a>
+<a href="WebUI-Configuration-Guide-Chinese-v2.html">AionUi WebUI 配置指南（v2.0.0+）</a>
+<a href="WebUI-Configuration-Guide-Chinese.html">AionUi WebUI 配置指南</a>
+</div>
+<div class="content">
+  <div class="content-inner">
+<h1>🌐 Remote Agent Configuration Guide</h1>
+<p>This guide covers how to configure and use Remote Agents in AionUi — connect to remote AI agent services via WebSocket without installing any CLI tools locally.</p>
+<p><strong><a href="Remote-Agent-Guide.html">English</a></strong> | <a href="Remote-Agent-Guide-Chinese.html">简体中文</a></p>
+<h2>🎯 Remote Agent Overview</h2>
+<p>Remote Agent is a feature that allows you to connect AionUi to <strong>remote AI agent services</strong> running on other machines (servers, cloud instances, office PCs, etc.) via WebSocket. Unlike the Multi-Agent Mode which requires local CLI tool installation, Remote Agent connects over the network — no local setup needed.</p>
+<h3>Key Features</h3>
+<ul>
+<li><strong>Zero Local Installation</strong> — Connect to remote agent services directly, no CLI tools to install</li>
+<li><strong>Secure Connection</strong> — Ed25519 device identity + Bearer Token authentication</li>
+<li><strong>Device Pairing</strong> — OpenClaw Gateway's pairing approval mechanism for secure device registration</li>
+<li><strong>Full Agent Capabilities</strong> — Text chat, thinking display, tool calls, and permission management</li>
+<li><strong>Session Persistence</strong> — Resume conversations across reconnections</li>
+<li><strong>Multiple Instances</strong> — Connect to multiple remote agents on different servers simultaneously</li>
+</ul>
+<h3>Remote Agent vs Multi-Agent Mode vs Built-in Agent</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Built-in Agent</th>
+<th>Multi-Agent Mode (ACP)</th>
+<th>Remote Agent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Installation</strong></td>
+<td>Built into AionUi</td>
+<td>Requires local CLI tools</td>
+<td>No local installation needed</td>
+</tr>
+<tr>
+<td><strong>Connection</strong></td>
+<td>Local</td>
+<td>Local process (stdin/stdout)</td>
+<td>WebSocket over network</td>
+</tr>
+<tr>
+<td><strong>Use Case</strong></td>
+<td>Daily use</td>
+<td>Professional users with CLI tools</td>
+<td>Access agents on remote servers</td>
+</tr>
+<tr>
+<td><strong>Protocol</strong></td>
+<td>Internal</td>
+<td>ACP (Agent Client Protocol)</td>
+<td>OpenClaw Gateway Protocol</td>
+</tr>
+<tr>
+<td><strong>Setup Difficulty</strong></td>
+<td>None</td>
+<td>Intermediate</td>
+<td>Easy</td>
+</tr>
+</tbody>
+</table>
+<h3>Supported Protocols</h3>
+<table>
+<thead>
+<tr>
+<th>Protocol</th>
+<th>Status</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OpenClaw Gateway</strong></td>
+<td>✅ Supported</td>
+<td>WebSocket-based, full agent capabilities</td>
+</tr>
+<tr>
+<td><strong>ZeroClaw</strong></td>
+<td>🚧 Planned</td>
+<td>Coming in future release</td>
+</tr>
+<tr>
+<td><strong>ACP over Network</strong></td>
+<td>🚧 Planned</td>
+<td>Coming in future release</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>💡 <strong>Tip</strong>: Currently only the OpenClaw Gateway protocol is supported. You need a remote machine running an OpenClaw Gateway server to connect to.</p>
+</blockquote>
+<hr />
+<h2>🚀 Prerequisites</h2>
+<p>Before configuring a Remote Agent, ensure you have:</p>
+<ol>
+<li><strong>AionUi</strong> installed and running (v1.x or later with Remote Agent support)</li>
+<li><strong>A remote OpenClaw Gateway</strong> running on another machine, accessible over the network</li>
+<li><strong>Connection details</strong>:
+   - Gateway WebSocket URL (e.g. <code>wss://your-server.example.com:18789</code>)
+   - Authentication token (if required by the Gateway)</li>
+</ol>
+<blockquote>
+<p>📖 <strong>Setting up an OpenClaw Gateway</strong>: Refer to the <a href="https://github.com/openclaw/openclaw">OpenClaw documentation</a> for instructions on deploying a Gateway server.</p>
+</blockquote>
+<hr />
+<h2>⚙️ Step 1: Open Remote Agent Settings</h2>
+<ol>
+<li>Open <strong>AionUi</strong></li>
+<li>Click the <strong>Settings</strong> icon (gear icon) in the sidebar</li>
+<li>Navigate to <strong>Agents</strong> tab</li>
+<li>Click the <strong>Remote Agents</strong> tab at the top</li>
+</ol>
+<p>You will see the Remote Agent management panel. If no remote agents are configured yet, you'll see an empty state with a prompt to connect your first agent.</p>
+<!-- ![Remote Agent Settings](assets/Images/remote-agent-settings.png) -->
+
+<hr />
+<h2>➕ Step 2: Add a Remote Agent</h2>
+<ol>
+<li>Click the <strong>"Add"</strong> button (or <strong>"Connect your first Agent"</strong> if it's your first time)</li>
+<li>Fill in the configuration form:</li>
+</ol>
+<h3>Configuration Fields</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name</strong></td>
+<td>Yes</td>
+<td>A friendly name for this agent (e.g. "Office Server Agent")</td>
+</tr>
+<tr>
+<td><strong>Avatar</strong></td>
+<td>No</td>
+<td>Click the emoji to pick a custom avatar (default: 🤖)</td>
+</tr>
+<tr>
+<td><strong>URL</strong></td>
+<td>Yes</td>
+<td>The WebSocket URL of the remote Gateway (e.g. <code>wss://server.example.com:18789</code>)</td>
+</tr>
+<tr>
+<td><strong>Authentication</strong></td>
+<td>Yes</td>
+<td>Choose <code>None</code> or <code>Bearer Token</code></td>
+</tr>
+<tr>
+<td><strong>Token</strong></td>
+<td>If auth = Bearer</td>
+<td>The authentication token provided by the Gateway admin</td>
+</tr>
+<tr>
+<td><strong>Description</strong></td>
+<td>No</td>
+<td>Optional notes about this agent</td>
+</tr>
+<tr>
+<td><strong>Allow Insecure Connection</strong></td>
+<td>No</td>
+<td>Enable to skip TLS certificate verification (for self-signed certificates)</td>
+</tr>
+</tbody>
+</table>
+<h3>URL Format</h3>
+<ul>
+<li>Preferred format: <code>wss://hostname:port</code> (secure WebSocket)</li>
+<li>Also accepted: <code>ws://hostname:port</code> (insecure WebSocket)</li>
+<li>If you enter a URL without a protocol prefix, <code>wss://</code> is automatically prepended</li>
+</ul>
+<h3>Test Connection</h3>
+<p>Before saving, you can click <strong>"Test Connection"</strong> to verify that the WebSocket URL is reachable:</p>
+<ul>
+<li>✅ <strong>Connection successful</strong> — The URL is reachable and the WebSocket handshake succeeded</li>
+<li>❌ <strong>Connection failed</strong> — Check the URL, network connectivity, and firewall rules</li>
+</ul>
+<blockquote>
+<p>⚠️ <strong>Note</strong>: "Test Connection" only checks network connectivity. It does <strong>not</strong> perform full authentication or device pairing. The full handshake happens when you save.</p>
+</blockquote>
+<hr />
+<h2>🔐 Step 3: Device Pairing (OpenClaw Handshake)</h2>
+<p>When you click <strong>"Save"</strong>, AionUi performs a full OpenClaw Gateway handshake. This is a security process that includes:</p>
+<ol>
+<li><strong>Device Identity Generation</strong> — AionUi automatically generates a unique Ed25519 keypair for this remote agent (stored securely in the local database, separate from any local OpenClaw installation)</li>
+<li><strong>Challenge-Response Authentication</strong> — The Gateway sends a challenge; AionUi signs it with the device's private key</li>
+<li><strong>Token Verification</strong> — If configured, the Bearer Token is also sent for authentication</li>
+</ol>
+<h3>Three Possible Outcomes</h3>
+<h4>✅ Success (Instant Approval)</h4>
+<p>If the Gateway automatically approves the device:
+- Status changes to <strong>Connected</strong> (green badge)
+- A device token is issued and saved for future connections
+- The modal closes automatically
+- You're ready to start chatting!</p>
+<h4>⏳ Pending Approval</h4>
+<p>If the Gateway requires manual admin approval for new devices:
+- The modal shows a <strong>"Waiting for gateway approval..."</strong> spinner
+- A countdown timer starts (5 minutes maximum)
+- AionUi polls the Gateway every 5 seconds</p>
+<p><strong>What to do</strong>:
+1. Go to the OpenClaw Gateway admin interface on the remote server
+2. Approve the pending device pairing request
+3. Once approved, AionUi automatically detects it and completes the connection</p>
+<p>If the 5-minute window expires:
+- The modal shows <strong>"Approval request expired"</strong>
+- The configuration is still saved with <code>pending</code> status
+- You can retry the handshake later by editing the agent</p>
+<h4>❌ Error</h4>
+<p>If the connection or authentication fails:
+- An error message is displayed with details
+- The configuration is saved with <code>error</code> status
+- Check the URL, token, and network connectivity, then try again</p>
+<hr />
+<h2>💬 Step 4: Start a Conversation</h2>
+<p>Once a remote agent is connected:</p>
+<ol>
+<li>Go to the <strong>Home / Welcome</strong> page</li>
+<li>You'll see the remote agent listed among available agents (with its custom name and avatar)</li>
+<li>Select the remote agent</li>
+<li>Type your message and start chatting!</li>
+</ol>
+<h3>Conversation Features</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Supported</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Text messages</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Streaming responses</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Thinking / reasoning display</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Tool calls</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Permission approval requests</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>File attachments (in message)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Session resume on reconnection</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>💡 <strong>Tip</strong>: Remote agent conversations work just like local agent conversations. You can have multiple conversations with the same remote agent simultaneously — each gets its own independent session.</p>
+</blockquote>
+<hr />
+<h2>✏️ Managing Remote Agents</h2>
+<h3>Edit a Remote Agent</h3>
+<ol>
+<li>Go to <strong>Settings &gt; Agents &gt; Remote Agents</strong></li>
+<li>Click the <strong>Edit</strong> (pencil) icon on the agent card</li>
+<li>Modify the configuration and click <strong>Save</strong></li>
+<li>If you changed the URL or token, a new handshake will be performed</li>
+</ol>
+<h3>Delete a Remote Agent</h3>
+<ol>
+<li>Go to <strong>Settings &gt; Agents &gt; Remote Agents</strong></li>
+<li>Click the <strong>Delete</strong> (minus) icon on the agent card</li>
+<li>Confirm the deletion</li>
+</ol>
+<blockquote>
+<p>⚠️ <strong>Note</strong>: Deleting a remote agent does not delete existing conversations. Those conversations will become inactive (unable to send new messages).</p>
+</blockquote>
+<h3>Status Indicators</h3>
+<p>Each remote agent card shows a status badge:</p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Badge Color</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Connected</strong></td>
+<td>🟢 Green</td>
+<td>Successfully paired and ready to use</td>
+</tr>
+<tr>
+<td><strong>Pending</strong></td>
+<td>🟠 Orange</td>
+<td>Awaiting Gateway admin approval</td>
+</tr>
+<tr>
+<td><strong>Error</strong></td>
+<td>🔴 Red</td>
+<td>Connection or authentication failed</td>
+</tr>
+<tr>
+<td><strong>Unknown</strong></td>
+<td>⚪ Gray</td>
+<td>Not yet tested</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>🔧 Advanced Configuration</h2>
+<h3>Allow Insecure Connection (Self-Signed Certificates)</h3>
+<p>If the remote Gateway uses a self-signed TLS certificate:</p>
+<ol>
+<li>Edit the remote agent configuration</li>
+<li>Enable <strong>"Allow Insecure Connection"</strong></li>
+<li>Save the configuration</li>
+</ol>
+<blockquote>
+<p>⚠️ <strong>Security Warning</strong>: This skips TLS certificate verification. Only use this for trusted internal servers with self-signed certificates. Do not enable this for connections over the public internet.</p>
+</blockquote>
+<h3>Device Identity</h3>
+<p>Each remote agent configuration has its own independent Ed25519 device identity:</p>
+<ul>
+<li><strong>Automatically generated</strong> when you create a remote agent</li>
+<li><strong>Stored in the local database</strong> (encrypted)</li>
+<li><strong>Completely independent</strong> from any local OpenClaw CLI installation (<code>~/.openclaw/identity/</code>)</li>
+<li><strong>Not shared</strong> between different remote agent configurations</li>
+</ul>
+<p>This means:
+- Adding a remote agent won't affect your local OpenClaw setup
+- Each remote agent has a unique device fingerprint on the Gateway
+- Deleting a remote agent removes its device identity from the local database</p>
+<hr />
+<h2>❓ FAQ</h2>
+<h3>Q: What is the OpenClaw Gateway?</h3>
+<p><strong>A</strong>: OpenClaw Gateway is a WebSocket-based server that exposes AI agent capabilities over the network. It handles authentication, session management, and message routing. Think of it as a "remote access server" for AI agents.</p>
+<h3>Q: Do I need to install OpenClaw locally?</h3>
+<p><strong>A</strong>: <strong>No.</strong> Remote Agent connects directly to a remote Gateway server. You don't need any local CLI installation. The device identity is generated and managed entirely within AionUi.</p>
+<h3>Q: Can I connect to multiple remote agents?</h3>
+<p><strong>A</strong>: <strong>Yes.</strong> You can add as many remote agent configurations as you need, each pointing to a different Gateway server (or even the same server with different credentials).</p>
+<h3>Q: What happens if the remote server goes offline?</h3>
+<p><strong>A</strong>: The conversation will show a disconnection status. When the server comes back online, you can resume the conversation — AionUi stores the session key and will attempt to restore the previous session.</p>
+<h3>Q: Is my authentication token stored securely?</h3>
+<p><strong>A</strong>: <strong>Yes.</strong> All authentication tokens and device private keys are encrypted before being stored in the local SQLite database.</p>
+<h3>Q: What's the difference between "Test Connection" and the handshake on save?</h3>
+<p><strong>A</strong>: 
+- <strong>Test Connection</strong>: A lightweight check that only verifies the WebSocket URL is reachable (opens and closes a connection). No authentication is performed.
+- <strong>Save (Handshake)</strong>: Performs the full OpenClaw authentication protocol including device identity verification, token authentication, and device pairing.</p>
+<hr />
+<h2>🔧 Troubleshooting</h2>
+<h3>Connection Failed</h3>
+<ol>
+<li><strong>Check the URL format</strong> — Ensure it's a valid WebSocket URL (e.g. <code>wss://hostname:port</code>)</li>
+<li><strong>Check network connectivity</strong> — Can you reach the server from your machine? Try <code>ping hostname</code></li>
+<li><strong>Check firewall rules</strong> — Ensure the Gateway port is open and accessible</li>
+<li><strong>Check the Gateway is running</strong> — Verify the OpenClaw Gateway process is active on the remote server</li>
+</ol>
+<h3>Authentication Failed</h3>
+<ol>
+<li><strong>Check the Bearer Token</strong> — Ensure the token matches what the Gateway expects</li>
+<li><strong>Check token expiration</strong> — Some tokens may expire; get a fresh one from the Gateway admin</li>
+<li><strong>Try without authentication</strong> — If the Gateway allows unauthenticated access, set auth type to "None"</li>
+</ol>
+<h3>Pairing Approval Never Completes</h3>
+<ol>
+<li><strong>Check the Gateway admin interface</strong> — Look for pending device approval requests</li>
+<li><strong>Verify the Gateway's approval mode</strong> — Some Gateways auto-approve; others require manual approval</li>
+<li><strong>Check the 5-minute window</strong> — Approval requests expire after 5 minutes. If expired, re-edit and save the agent to trigger a new handshake</li>
+</ol>
+<h3>TLS Certificate Errors</h3>
+<ol>
+<li><strong>Self-signed certificates</strong> — Enable "Allow Insecure Connection" in the agent settings</li>
+<li><strong>Expired certificates</strong> — Ask the Gateway admin to renew the TLS certificate</li>
+<li><strong>Wrong hostname</strong> — Ensure the URL hostname matches the certificate's CN/SAN</li>
+</ol>
+<hr />
+<h2>📚 Related Documentation</h2>
+<ul>
+<li><strong>Quick Start</strong>: <a href="Getting-Started.html">Getting Started</a></li>
+<li><strong>Multi-Agent Mode</strong>: <a href="ACP-Setup.html">ACP Setup</a></li>
+<li><strong>WebUI &amp; Remote Access</strong>: <a href="WebUI-Configuration-Guide.html">WebUI Configuration</a></li>
+<li><strong>FAQ</strong>: <a href="FAQ.html">FAQ</a></li>
+</ul>
+<hr />
+<p><strong>Need Help?</strong>
+- 🐛 <a href="https://github.com/iOfficeAI/AionUi/issues">Report Issues</a>
+- 💬 <a href="https://github.com/iOfficeAI/AionUi/discussions">Community Discussions</a>
+- 📖 <a href="Home.html">Complete Documentation</a></p>
+<p><em>Remote Agent lets you access powerful AI agent capabilities from anywhere — no local installation required!</em></p>
+  </div>
+</div>
+</body>
+</html>

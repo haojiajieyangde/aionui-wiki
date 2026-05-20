@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌐 远程 Agent 配置教程 — AionUI Wiki</title>
+<style>
+:root {
+  --bg: #f8f9fa;
+  --sidebar-bg: #1a1d23;
+  --sidebar-text: #c9cdd4;
+  --sidebar-hover: #2d323c;
+  --sidebar-active: #3b82f6;
+  --content-bg: #ffffff;
+  --text: #1f2937;
+  --text-light: #6b7280;
+  --border: #e5e7eb;
+  --accent: #3b82f6;
+  --accent-light: #eff6ff;
+  --code-bg: #f1f5f9;
+  --header-height: 56px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+/* Header */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--header-height);
+  background: var(--sidebar-bg); color: white; z-index: 100;
+  display: flex; align-items: center; padding: 0 20px;
+  gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.header h1 { font-size: 18px; font-weight: 600; }
+.header .subtitle { font-size: 13px; color: #9ca3af; }
+.header .lang-switch { margin-left: auto; }
+.header .lang-switch a {
+  color: #9ca3af; font-size: 13px; padding: 4px 10px; border-radius: 4px;
+  background: rgba(255,255,255,0.08);
+}
+/* Sidebar */
+.sidebar {
+  position: fixed; top: var(--header-height); left: 0; bottom: 0; width: 260px;
+  background: var(--sidebar-bg); overflow-y: auto; z-index: 50;
+  padding: 12px 0;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+.sidebar .section { padding: 8px 16px 4px; font-size: 11px; text-transform: uppercase; color: #6b7280; letter-spacing: 0.05em; font-weight: 600; }
+.sidebar a {
+  display: block; padding: 6px 16px 6px 20px; color: var(--sidebar-text);
+  font-size: 14px; border-left: 3px solid transparent;
+  transition: all 0.15s; text-decoration: none;
+}
+.sidebar a:hover { background: var(--sidebar-hover); color: white; }
+.sidebar a.active { background: rgba(59,130,246,0.1); color: white; border-left-color: var(--sidebar-active); }
+/* Main content */
+.content {
+  margin-left: 260px; margin-top: var(--header-height);
+  padding: 40px 48px; max-width: 900px;
+}
+.content-inner {
+  background: var(--content-bg); border-radius: 8px;
+  padding: 40px 48px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.content h1 { font-size: 28px; font-weight: 700; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.content h2 { font-size: 22px; font-weight: 600; margin-top: 32px; margin-bottom: 12px; }
+.content h3 { font-size: 18px; font-weight: 600; margin-top: 24px; margin-bottom: 8px; }
+.content p { margin-bottom: 16px; }
+.content ul, .content ol { margin-bottom: 16px; padding-left: 24px; }
+.content li { margin-bottom: 4px; }
+.content table { border-collapse: collapse; width: 100%; margin-bottom: 16px; font-size: 14px; }
+.content th, .content td { padding: 8px 12px; border: 1px solid var(--border); text-align: left; }
+.content th { background: var(--accent-light); font-weight: 600; }
+.content code { background: var(--code-bg); padding: 2px 6px; border-radius: 3px; font-size: 13px; font-family: 'SF Mono', 'Fira Code', monospace; }
+.content pre { background: var(--code-bg); padding: 16px; border-radius: 6px; overflow-x: auto; margin-bottom: 16px; }
+.content pre code { background: none; padding: 0; }
+.content blockquote { border-left: 4px solid var(--accent); padding: 8px 16px; margin-bottom: 16px; background: var(--accent-light); border-radius: 0 4px 4px 0; }
+.content hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .content { margin-left: 0; padding: 16px; }
+  .content-inner { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>AionUI Wiki</h1>
+  <span class="subtitle">AionUI 官方文档镜像 — AI Agent 协作平台</span>
+  <div class="lang-switch">
+    <a href="index.html">English</a> <a href="index-zh.html">简体中文</a>
+  </div>
+</div>
+<div class="sidebar">
+  <div class="section">📖 Wiki Pages</div>
+  <div class="section" style="color:#3b82f6;">中文</div>
+<a href="ACP-Setup-Chinese.html">🤖 AionUi 多Agent模式配置教程</a>
+<a href="AI-Assistants-Ecosystem-Guide-Chinese.html">🛠️ AionUi AI 助手与技能生态指南</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide-Chinese.html">AionUi 图像处理工具模型配置指南</a>
+<a href="Assistant-Configuration-Guide-Chinese.html">🤖 AionUi 助手配置指南</a>
+<a href="Configuration-Guides-Chinese.html">📚 AionUi 配置与使用教程</a>
+<a href="DingTalk-Bot-Setup-Guide-Chinese.html">🤖 钉钉机器人创建指南</a>
+<a href="FAQ-Chinese.html">❓ AionUi 常见问题解答</a>
+<a href="Getting-Started-Chinese.html">🚀 AionUi 快速入门指南</a>
+<a href="Home-Chinese.html">AionUi Wiki</a>
+<a href="LLM-Configuration-Chinese.html">⚙️ AionUi 大模型配置教程</a>
+<a href="MCP-Configuration-Guide-Chinese.html">🔌 AionUi MCP 配置教程</a>
+<a href="Preview-Panel-Guide-Chinese.html">📄 AionUi 预览面板指南</a>
+<a href="Remote-Agent-Guide-Chinese.html" class="active">🌐 远程 Agent 配置教程</a>
+<a href="Remote-Internet-Access-Guide-Chinese.html">🌐 AionUi 远程外网连接教程</a>
+<a href="Scheduled-Tasks-Guide-Chinese.html">⏰ AionUi 定时任务指南</a>
+<a href="Use-Cases-Overview-Chinese.html">🎯 应用案例库</a>
+<a href="WebUI-Configuration-Guide-Chinese-v2.html">AionUi WebUI 配置指南（v2.0.0+）</a>
+<a href="WebUI-Configuration-Guide-Chinese.html">AionUi WebUI 配置指南</a>
+<div class="section" style="margin-top:12px;color:#6b7280;">English</div>
+<a href="ACP-Setup.html">🤖 AionUi Multi-Agent Mode Configuration Tutorial</a>
+<a href="AI-Assistants-Ecosystem-Guide.html">🛠️ AionUi AI Assistants &amp; Skills Ecosystem Guide</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide.html">AionUi Image Generation Tool Model Configuration Guide</a>
+<a href="Assistant-Configuration-Guide.html">🤖 AionUi Assistant Configuration Guide</a>
+<a href="Configuration-Guides.html">📚 AionUi Configuration &amp; Usage Guides</a>
+<a href="DingTalk-Bot-Setup-Guide.html">🤖 DingTalk Bot Setup Guide</a>
+<a href="FAQ.html">❓ AionUi Frequently Asked Questions</a>
+<a href="Getting-Started.html">🚀 AionUi Quick Start Guide</a>
+<a href="Home.html">AionUi Wiki</a>
+<a href="LLM-Configuration.html">⚙️ AionUi LLM Configuration Tutorial</a>
+<a href="MCP-Configuration-Guide.html">🔌 AionUi MCP Configuration Guide</a>
+<a href="Preview-Panel-Guide.html">📄 AionUi Preview Panel Guide</a>
+<a href="Remote-Agent-Guide.html">🌐 Remote Agent Configuration Guide</a>
+<a href="Remote-Internet-Access-Guide.html">🌐 AionUi Remote Internet Access Tutorial</a>
+<a href="Scheduled-Tasks-Guide.html">⏰ AionUi Scheduled Tasks Guide</a>
+<a href="Use-Cases-Overview.html">🎯 Application Use Cases</a>
+<a href="WebUI-Configuration-Guide-v2.html">AionUi WebUI Configuration Guide (v2.0.0+)</a>
+<a href="WebUI-Configuration-Guide.html">AionUi WebUI Configuration Guide</a>
+</div>
+<div class="content">
+  <div class="content-inner">
+<h1>🌐 远程 Agent 配置教程</h1>
+<p>本教程详细介绍如何在 AionUi 中配置和使用远程 Agent —— 通过 WebSocket 连接远端 AI Agent 服务，无需在本地安装任何 CLI 工具。</p>
+<p><a href="Remote-Agent-Guide.html">English</a> | <strong><a href="Remote-Agent-Guide-Chinese.html">简体中文</a></strong></p>
+<h2>🎯 远程 Agent 概览</h2>
+<p>远程 Agent 功能允许你将 AionUi 连接到运行在<strong>其他机器</strong>（服务器、云实例、办公室电脑等）上的 AI Agent 服务。与需要本地安装 CLI 工具的多 Agent 模式不同，远程 Agent 通过网络连接 —— 无需本地安装。</p>
+<h3>核心特性</h3>
+<ul>
+<li><strong>零本地安装</strong> — 直接连接远程 Agent 服务，无需安装 CLI 工具</li>
+<li><strong>安全连接</strong> — Ed25519 设备身份 + Bearer Token 认证</li>
+<li><strong>设备配对</strong> — OpenClaw Gateway 的配对审批机制，确保安全的设备注册</li>
+<li><strong>完整 Agent 能力</strong> — 文本对话、思考展示、工具调用、权限管理</li>
+<li><strong>会话持久化</strong> — 支持断线后恢复会话</li>
+<li><strong>多实例支持</strong> — 同时连接多个不同服务器上的远程 Agent</li>
+</ul>
+<h3>远程 Agent vs 多 Agent 模式 vs 内置 Agent</h3>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>内置 Agent</th>
+<th>多 Agent 模式 (ACP)</th>
+<th>远程 Agent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>安装要求</strong></td>
+<td>AionUi 内置</td>
+<td>需要本地安装 CLI 工具</td>
+<td>无需本地安装</td>
+</tr>
+<tr>
+<td><strong>连接方式</strong></td>
+<td>本地</td>
+<td>本地进程 (stdin/stdout)</td>
+<td>网络 WebSocket</td>
+</tr>
+<tr>
+<td><strong>适用场景</strong></td>
+<td>日常使用</td>
+<td>专业用户使用 CLI 工具</td>
+<td>访问远程服务器上的 Agent</td>
+</tr>
+<tr>
+<td><strong>通信协议</strong></td>
+<td>内部</td>
+<td>ACP（Agent Client Protocol）</td>
+<td>OpenClaw Gateway Protocol</td>
+</tr>
+<tr>
+<td><strong>配置难度</strong></td>
+<td>无</td>
+<td>中等</td>
+<td>简单</td>
+</tr>
+</tbody>
+</table>
+<h3>支持的协议</h3>
+<table>
+<thead>
+<tr>
+<th>协议</th>
+<th>状态</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OpenClaw Gateway</strong></td>
+<td>✅ 已支持</td>
+<td>基于 WebSocket，完整 Agent 能力</td>
+</tr>
+<tr>
+<td><strong>ZeroClaw</strong></td>
+<td>🚧 规划中</td>
+<td>后续版本支持</td>
+</tr>
+<tr>
+<td><strong>ACP over Network</strong></td>
+<td>🚧 规划中</td>
+<td>后续版本支持</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>💡 <strong>提示</strong>：目前仅支持 OpenClaw Gateway 协议。你需要一台远程机器运行 OpenClaw Gateway 服务端才能连接。</p>
+</blockquote>
+<hr />
+<h2>🚀 前置条件</h2>
+<p>配置远程 Agent 之前，请确保：</p>
+<ol>
+<li><strong>AionUi</strong> 已安装并运行（v1.x 或更高版本，需支持远程 Agent 功能）</li>
+<li><strong>远程 OpenClaw Gateway</strong> 已在另一台机器上运行，且可通过网络访问</li>
+<li><strong>连接信息</strong>：
+   - Gateway WebSocket 地址（如 <code>wss://your-server.example.com:18789</code>）
+   - 认证 Token（如 Gateway 要求）</li>
+</ol>
+<blockquote>
+<p>📖 <strong>部署 OpenClaw Gateway</strong>：请参考 <a href="https://github.com/openclaw/openclaw">OpenClaw 文档</a> 了解如何部署 Gateway 服务端。</p>
+</blockquote>
+<hr />
+<h2>⚙️ 第一步：打开远程 Agent 设置</h2>
+<ol>
+<li>打开 <strong>AionUi</strong></li>
+<li>点击侧栏的 <strong>设置</strong> 图标（齿轮图标）</li>
+<li>导航到 <strong>Agents</strong> 标签页</li>
+<li>点击顶部的 <strong>远端 Agents</strong> 标签</li>
+</ol>
+<p>你将看到远程 Agent 管理面板。如果尚未配置任何远程 Agent，会显示空状态并提示连接第一个 Agent。</p>
+<!-- ![远程 Agent 设置](assets/Images/remote-agent-settings.png) -->
+
+<hr />
+<h2>➕ 第二步：添加远程 Agent</h2>
+<ol>
+<li>点击 <strong>「添加」</strong> 按钮（或首次使用时点击 <strong>「连接第一个 Agent」</strong>）</li>
+<li>填写配置表单：</li>
+</ol>
+<h3>配置字段</h3>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>必填</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>名称</strong></td>
+<td>是</td>
+<td>自定义名称（如"办公室服务器 Agent"）</td>
+</tr>
+<tr>
+<td><strong>头像</strong></td>
+<td>否</td>
+<td>点击 emoji 选择自定义头像（默认：🤖）</td>
+</tr>
+<tr>
+<td><strong>URL</strong></td>
+<td>是</td>
+<td>远程 Gateway 的 WebSocket 地址（如 <code>wss://server.example.com:18789</code>）</td>
+</tr>
+<tr>
+<td><strong>认证方式</strong></td>
+<td>是</td>
+<td>选择 <code>无</code> 或 <code>Bearer Token</code></td>
+</tr>
+<tr>
+<td><strong>Token</strong></td>
+<td>认证=Bearer 时</td>
+<td>Gateway 管理员提供的认证 Token</td>
+</tr>
+<tr>
+<td><strong>描述</strong></td>
+<td>否</td>
+<td>可选的备注信息</td>
+</tr>
+<tr>
+<td><strong>允许不安全连接</strong></td>
+<td>否</td>
+<td>启用后跳过 TLS 证书验证（用于自签名证书）</td>
+</tr>
+</tbody>
+</table>
+<h3>URL 格式</h3>
+<ul>
+<li>推荐格式：<code>wss://hostname:port</code>（安全 WebSocket）</li>
+<li>也接受：<code>ws://hostname:port</code>（非安全 WebSocket）</li>
+<li>如果输入的 URL 没有协议前缀，会自动补全 <code>wss://</code></li>
+</ul>
+<h3>测试连接</h3>
+<p>保存之前，可以点击 <strong>「测试连接」</strong> 验证 WebSocket 地址是否可达：</p>
+<ul>
+<li>✅ <strong>连接成功</strong> — URL 可达且 WebSocket 握手成功</li>
+<li>❌ <strong>连接失败</strong> — 请检查 URL、网络连接和防火墙规则</li>
+</ul>
+<blockquote>
+<p>⚠️ <strong>注意</strong>：「测试连接」仅检查网络连通性，<strong>不会</strong>执行完整的认证或设备配对。完整握手在保存时进行。</p>
+</blockquote>
+<hr />
+<h2>🔐 第三步：设备配对（OpenClaw 握手）</h2>
+<p>点击 <strong>「保存」</strong> 后，AionUi 会执行完整的 OpenClaw Gateway 握手。这是一个安全流程，包括：</p>
+<ol>
+<li><strong>生成设备身份</strong> — AionUi 自动为此远程 Agent 生成唯一的 Ed25519 密钥对（安全存储在本地数据库中，与本地 OpenClaw 安装完全隔离）</li>
+<li><strong>挑战-响应认证</strong> — Gateway 发送挑战，AionUi 用设备私钥签名回应</li>
+<li><strong>Token 验证</strong> — 如已配置，Bearer Token 也会一并发送进行认证</li>
+</ol>
+<h3>三种可能的结果</h3>
+<h4>✅ 成功（自动批准）</h4>
+<p>如果 Gateway 自动批准设备：
+- 状态变为 <strong>已连接</strong>（绿色标记）
+- 设备令牌已签发并保存，供后续连接使用
+- 弹窗自动关闭
+- 可以开始对话了！</p>
+<h4>⏳ 等待审批</h4>
+<p>如果 Gateway 要求管理员手动批准新设备：
+- 弹窗显示 <strong>「等待网关审批...」</strong> 加载动画
+- 开始倒计时（最长 5 分钟）
+- AionUi 每 5 秒轮询 Gateway</p>
+<p><strong>需要做的</strong>：
+1. 前往远程服务器上的 OpenClaw Gateway 管理界面
+2. 批准等待中的设备配对请求
+3. 批准后，AionUi 自动检测并完成连接</p>
+<p>如果 5 分钟超时：
+- 弹窗显示 <strong>「审批请求已过期」</strong>
+- 配置仍然保存，状态为 <code>pending</code>（待审批）
+- 可以之后通过编辑 Agent 重新触发握手</p>
+<h4>❌ 错误</h4>
+<p>如果连接或认证失败：
+- 显示错误详情
+- 配置保存，状态为 <code>error</code>
+- 请检查 URL、Token 和网络连接后重试</p>
+<hr />
+<h2>💬 第四步：开始对话</h2>
+<p>远程 Agent 连接成功后：</p>
+<ol>
+<li>进入 <strong>首页 / 欢迎页</strong></li>
+<li>在可用 Agent 列表中可以看到远程 Agent（显示自定义名称和头像）</li>
+<li>选择远程 Agent</li>
+<li>输入消息，开始对话！</li>
+</ol>
+<h3>对话功能</h3>
+<table>
+<thead>
+<tr>
+<th>功能</th>
+<th>支持状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文本消息</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>流式响应</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>思考 / 推理展示</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>工具调用</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>权限审批请求</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>文件附件（消息中）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>断线后恢复会话</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>💡 <strong>提示</strong>：远程 Agent 对话的使用体验与本地 Agent 对话完全一致。你可以同时与同一个远程 Agent 进行多个对话 —— 每个对话拥有独立的会话。</p>
+</blockquote>
+<hr />
+<h2>✏️ 管理远程 Agent</h2>
+<h3>编辑远程 Agent</h3>
+<ol>
+<li>进入 <strong>设置 &gt; Agents &gt; 远端 Agents</strong></li>
+<li>点击 Agent 卡片上的 <strong>编辑</strong>（铅笔）图标</li>
+<li>修改配置后点击 <strong>保存</strong></li>
+<li>如果修改了 URL 或 Token，会重新执行握手</li>
+</ol>
+<h3>删除远程 Agent</h3>
+<ol>
+<li>进入 <strong>设置 &gt; Agents &gt; 远端 Agents</strong></li>
+<li>点击 Agent 卡片上的 <strong>删除</strong>（减号）图标</li>
+<li>确认删除</li>
+</ol>
+<blockquote>
+<p>⚠️ <strong>注意</strong>：删除远程 Agent 不会删除已有的对话。这些对话将变为不可用状态（无法发送新消息）。</p>
+</blockquote>
+<h3>状态标记</h3>
+<p>每个远程 Agent 卡片显示状态标记：</p>
+<table>
+<thead>
+<tr>
+<th>状态</th>
+<th>标记颜色</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>已连接</strong></td>
+<td>🟢 绿色</td>
+<td>配对成功，可以使用</td>
+</tr>
+<tr>
+<td><strong>待审批</strong></td>
+<td>🟠 橙色</td>
+<td>等待 Gateway 管理员审批</td>
+</tr>
+<tr>
+<td><strong>错误</strong></td>
+<td>🔴 红色</td>
+<td>连接或认证失败</td>
+</tr>
+<tr>
+<td><strong>未知</strong></td>
+<td>⚪ 灰色</td>
+<td>尚未测试</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>🔧 高级配置</h2>
+<h3>允许不安全连接（自签名证书）</h3>
+<p>如果远程 Gateway 使用自签名 TLS 证书：</p>
+<ol>
+<li>编辑远程 Agent 配置</li>
+<li>启用 <strong>「允许不安全连接」</strong></li>
+<li>保存配置</li>
+</ol>
+<blockquote>
+<p>⚠️ <strong>安全警告</strong>：这会跳过 TLS 证书验证。仅用于使用自签名证书的内部可信服务器。不要在公网连接中启用此选项。</p>
+</blockquote>
+<h3>设备身份</h3>
+<p>每个远程 Agent 配置拥有独立的 Ed25519 设备身份：</p>
+<ul>
+<li><strong>自动生成</strong> — 创建远程 Agent 时自动生成</li>
+<li><strong>存储在本地数据库</strong> — 加密存储</li>
+<li><strong>完全独立</strong> — 与本地 OpenClaw CLI 安装（<code>~/.openclaw/identity/</code>）无关</li>
+<li><strong>不共享</strong> — 不同远程 Agent 配置之间不共享</li>
+</ul>
+<p>这意味着：
+- 添加远程 Agent 不会影响你的本地 OpenClaw 配置
+- 每个远程 Agent 在 Gateway 上有唯一的设备指纹
+- 删除远程 Agent 会从本地数据库中移除其设备身份</p>
+<hr />
+<h2>❓ 常见问题</h2>
+<h3>Q: 什么是 OpenClaw Gateway？</h3>
+<p><strong>A</strong>: OpenClaw Gateway 是一个基于 WebSocket 的服务，将 AI Agent 能力暴露到网络上。它处理认证、会话管理和消息路由。可以理解为 AI Agent 的"远程访问服务器"。</p>
+<h3>Q: 我需要在本地安装 OpenClaw 吗？</h3>
+<p><strong>A</strong>: <strong>不需要。</strong> 远程 Agent 直接连接到远程 Gateway 服务器。你不需要任何本地 CLI 安装。设备身份完全由 AionUi 生成和管理。</p>
+<h3>Q: 可以连接多个远程 Agent 吗？</h3>
+<p><strong>A</strong>: <strong>可以。</strong> 你可以添加任意数量的远程 Agent 配置，每个指向不同的 Gateway 服务器（甚至同一服务器使用不同凭据）。</p>
+<h3>Q: 远程服务器掉线怎么办？</h3>
+<p><strong>A</strong>: 对话会显示断线状态。当服务器恢复后，你可以继续对话 —— AionUi 保存了会话密钥，会尝试恢复之前的会话。</p>
+<h3>Q: 认证 Token 存储安全吗？</h3>
+<p><strong>A</strong>: <strong>安全。</strong> 所有认证 Token 和设备私钥在存储到本地 SQLite 数据库之前都经过加密处理。</p>
+<h3>Q: 「测试连接」和保存时的握手有什么区别？</h3>
+<p><strong>A</strong>: 
+- <strong>测试连接</strong>：轻量级检查，仅验证 WebSocket 地址是否可达（打开并关闭连接），不执行认证。
+- <strong>保存（握手）</strong>：执行完整的 OpenClaw 认证协议，包括设备身份验证、Token 认证和设备配对。</p>
+<hr />
+<h2>🔧 故障排除</h2>
+<h3>连接失败</h3>
+<ol>
+<li><strong>检查 URL 格式</strong> — 确保是有效的 WebSocket 地址（如 <code>wss://hostname:port</code>）</li>
+<li><strong>检查网络连通性</strong> — 能否从你的机器访问该服务器？试试 <code>ping hostname</code></li>
+<li><strong>检查防火墙规则</strong> — 确保 Gateway 端口已开放且可访问</li>
+<li><strong>检查 Gateway 是否运行</strong> — 验证远程服务器上的 OpenClaw Gateway 进程是否活跃</li>
+</ol>
+<h3>认证失败</h3>
+<ol>
+<li><strong>检查 Bearer Token</strong> — 确保 Token 与 Gateway 的配置一致</li>
+<li><strong>检查 Token 过期</strong> — 某些 Token 可能会过期，请向 Gateway 管理员获取新的</li>
+<li><strong>尝试无认证</strong> — 如果 Gateway 允许无认证访问，将认证类型设为「无」</li>
+</ol>
+<h3>配对审批一直未完成</h3>
+<ol>
+<li><strong>检查 Gateway 管理界面</strong> — 查看是否有待审批的设备配对请求</li>
+<li><strong>确认 Gateway 的审批模式</strong> — 某些 Gateway 自动批准，其他需要手动批准</li>
+<li><strong>注意 5 分钟时间窗口</strong> — 审批请求 5 分钟后过期。如已过期，重新编辑并保存 Agent 可触发新的握手</li>
+</ol>
+<h3>TLS 证书错误</h3>
+<ol>
+<li><strong>自签名证书</strong> — 在 Agent 设置中启用「允许不安全连接」</li>
+<li><strong>证书过期</strong> — 请 Gateway 管理员续签 TLS 证书</li>
+<li><strong>主机名不匹配</strong> — 确保 URL 中的主机名与证书的 CN/SAN 匹配</li>
+</ol>
+<hr />
+<h2>📚 相关文档</h2>
+<ul>
+<li><strong>快速入门</strong>: <a href="Getting-Started-Chinese.html">快速入门</a></li>
+<li><strong>多 Agent 模式</strong>: <a href="ACP-Setup-Chinese.html">多 Agent 模式配置</a></li>
+<li><strong>WebUI 远程访问</strong>: <a href="WebUI-Configuration-Guide-Chinese.html">WebUI 配置</a></li>
+<li><strong>常见问题</strong>: <a href="FAQ-Chinese.html">常见问题</a></li>
+</ul>
+<hr />
+<p><strong>需要帮助？</strong>
+- 🐛 <a href="https://github.com/iOfficeAI/AionUi/issues">报告问题</a>
+- 💬 <a href="https://github.com/iOfficeAI/AionUi/discussions">社区讨论</a>
+- 📖 <a href="Home-Chinese.html">完整文档</a></p>
+<p><em>远程 Agent 让你随时随地访问强大的 AI Agent 能力 —— 无需本地安装！</em></p>
+  </div>
+</div>
+</body>
+</html>

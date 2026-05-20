@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🛠️ AionUi AI 助手与技能生态指南 — AionUI Wiki</title>
+<style>
+:root {
+  --bg: #f8f9fa;
+  --sidebar-bg: #1a1d23;
+  --sidebar-text: #c9cdd4;
+  --sidebar-hover: #2d323c;
+  --sidebar-active: #3b82f6;
+  --content-bg: #ffffff;
+  --text: #1f2937;
+  --text-light: #6b7280;
+  --border: #e5e7eb;
+  --accent: #3b82f6;
+  --accent-light: #eff6ff;
+  --code-bg: #f1f5f9;
+  --header-height: 56px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+/* Header */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--header-height);
+  background: var(--sidebar-bg); color: white; z-index: 100;
+  display: flex; align-items: center; padding: 0 20px;
+  gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.header h1 { font-size: 18px; font-weight: 600; }
+.header .subtitle { font-size: 13px; color: #9ca3af; }
+.header .lang-switch { margin-left: auto; }
+.header .lang-switch a {
+  color: #9ca3af; font-size: 13px; padding: 4px 10px; border-radius: 4px;
+  background: rgba(255,255,255,0.08);
+}
+/* Sidebar */
+.sidebar {
+  position: fixed; top: var(--header-height); left: 0; bottom: 0; width: 260px;
+  background: var(--sidebar-bg); overflow-y: auto; z-index: 50;
+  padding: 12px 0;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+.sidebar .section { padding: 8px 16px 4px; font-size: 11px; text-transform: uppercase; color: #6b7280; letter-spacing: 0.05em; font-weight: 600; }
+.sidebar a {
+  display: block; padding: 6px 16px 6px 20px; color: var(--sidebar-text);
+  font-size: 14px; border-left: 3px solid transparent;
+  transition: all 0.15s; text-decoration: none;
+}
+.sidebar a:hover { background: var(--sidebar-hover); color: white; }
+.sidebar a.active { background: rgba(59,130,246,0.1); color: white; border-left-color: var(--sidebar-active); }
+/* Main content */
+.content {
+  margin-left: 260px; margin-top: var(--header-height);
+  padding: 40px 48px; max-width: 900px;
+}
+.content-inner {
+  background: var(--content-bg); border-radius: 8px;
+  padding: 40px 48px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.content h1 { font-size: 28px; font-weight: 700; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.content h2 { font-size: 22px; font-weight: 600; margin-top: 32px; margin-bottom: 12px; }
+.content h3 { font-size: 18px; font-weight: 600; margin-top: 24px; margin-bottom: 8px; }
+.content p { margin-bottom: 16px; }
+.content ul, .content ol { margin-bottom: 16px; padding-left: 24px; }
+.content li { margin-bottom: 4px; }
+.content table { border-collapse: collapse; width: 100%; margin-bottom: 16px; font-size: 14px; }
+.content th, .content td { padding: 8px 12px; border: 1px solid var(--border); text-align: left; }
+.content th { background: var(--accent-light); font-weight: 600; }
+.content code { background: var(--code-bg); padding: 2px 6px; border-radius: 3px; font-size: 13px; font-family: 'SF Mono', 'Fira Code', monospace; }
+.content pre { background: var(--code-bg); padding: 16px; border-radius: 6px; overflow-x: auto; margin-bottom: 16px; }
+.content pre code { background: none; padding: 0; }
+.content blockquote { border-left: 4px solid var(--accent); padding: 8px 16px; margin-bottom: 16px; background: var(--accent-light); border-radius: 0 4px 4px 0; }
+.content hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .content { margin-left: 0; padding: 16px; }
+  .content-inner { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>AionUI Wiki</h1>
+  <span class="subtitle">AionUI 官方文档镜像 — AI Agent 协作平台</span>
+  <div class="lang-switch">
+    <a href="index.html">English</a> <a href="index-zh.html">简体中文</a>
+  </div>
+</div>
+<div class="sidebar">
+  <div class="section">📖 Wiki Pages</div>
+  <div class="section" style="color:#3b82f6;">中文</div>
+<a href="ACP-Setup-Chinese.html">🤖 AionUi 多Agent模式配置教程</a>
+<a href="AI-Assistants-Ecosystem-Guide-Chinese.html" class="active">🛠️ AionUi AI 助手与技能生态指南</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide-Chinese.html">AionUi 图像处理工具模型配置指南</a>
+<a href="Assistant-Configuration-Guide-Chinese.html">🤖 AionUi 助手配置指南</a>
+<a href="Configuration-Guides-Chinese.html">📚 AionUi 配置与使用教程</a>
+<a href="DingTalk-Bot-Setup-Guide-Chinese.html">🤖 钉钉机器人创建指南</a>
+<a href="FAQ-Chinese.html">❓ AionUi 常见问题解答</a>
+<a href="Getting-Started-Chinese.html">🚀 AionUi 快速入门指南</a>
+<a href="Home-Chinese.html">AionUi Wiki</a>
+<a href="LLM-Configuration-Chinese.html">⚙️ AionUi 大模型配置教程</a>
+<a href="MCP-Configuration-Guide-Chinese.html">🔌 AionUi MCP 配置教程</a>
+<a href="Preview-Panel-Guide-Chinese.html">📄 AionUi 预览面板指南</a>
+<a href="Remote-Agent-Guide-Chinese.html">🌐 远程 Agent 配置教程</a>
+<a href="Remote-Internet-Access-Guide-Chinese.html">🌐 AionUi 远程外网连接教程</a>
+<a href="Scheduled-Tasks-Guide-Chinese.html">⏰ AionUi 定时任务指南</a>
+<a href="Use-Cases-Overview-Chinese.html">🎯 应用案例库</a>
+<a href="WebUI-Configuration-Guide-Chinese-v2.html">AionUi WebUI 配置指南（v2.0.0+）</a>
+<a href="WebUI-Configuration-Guide-Chinese.html">AionUi WebUI 配置指南</a>
+<div class="section" style="margin-top:12px;color:#6b7280;">English</div>
+<a href="ACP-Setup.html">🤖 AionUi Multi-Agent Mode Configuration Tutorial</a>
+<a href="AI-Assistants-Ecosystem-Guide.html">🛠️ AionUi AI Assistants &amp; Skills Ecosystem Guide</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide.html">AionUi Image Generation Tool Model Configuration Guide</a>
+<a href="Assistant-Configuration-Guide.html">🤖 AionUi Assistant Configuration Guide</a>
+<a href="Configuration-Guides.html">📚 AionUi Configuration &amp; Usage Guides</a>
+<a href="DingTalk-Bot-Setup-Guide.html">🤖 DingTalk Bot Setup Guide</a>
+<a href="FAQ.html">❓ AionUi Frequently Asked Questions</a>
+<a href="Getting-Started.html">🚀 AionUi Quick Start Guide</a>
+<a href="Home.html">AionUi Wiki</a>
+<a href="LLM-Configuration.html">⚙️ AionUi LLM Configuration Tutorial</a>
+<a href="MCP-Configuration-Guide.html">🔌 AionUi MCP Configuration Guide</a>
+<a href="Preview-Panel-Guide.html">📄 AionUi Preview Panel Guide</a>
+<a href="Remote-Agent-Guide.html">🌐 Remote Agent Configuration Guide</a>
+<a href="Remote-Internet-Access-Guide.html">🌐 AionUi Remote Internet Access Tutorial</a>
+<a href="Scheduled-Tasks-Guide.html">⏰ AionUi Scheduled Tasks Guide</a>
+<a href="Use-Cases-Overview.html">🎯 Application Use Cases</a>
+<a href="WebUI-Configuration-Guide-v2.html">AionUi WebUI Configuration Guide (v2.0.0+)</a>
+<a href="WebUI-Configuration-Guide.html">AionUi WebUI Configuration Guide</a>
+</div>
+<div class="content">
+  <div class="content-inner">
+<h1>🛠️ AionUi AI 助手与技能生态指南</h1>
+<p>本指南全面介绍 AionUi 的可扩展助手系统，包括 12 个内置专业助手和自定义技能支持。作为<strong>免费开源的 Cowork 应用，内置 AI Agent</strong>，AionUi 提供自动化工作流执行、文件系统操作和独立 Agent 任务完成能力。</p>
+<p><strong><a href="AI-Assistants-Ecosystem-Guide.html">English</a></strong> | <strong><a href="AI-Assistants-Ecosystem-Guide-Chinese.html">简体中文</a></strong></p>
+<h2>🎯 什么是 AI 助手生态？</h2>
+<p>AionUi 内置 <strong>12 个专业助手</strong>，每个助手都具备预定义能力，可通过自定义技能扩展。每个助手都是专注于特定任务的智能代理，提供<strong>自动化任务执行</strong>和<strong>工作流自动化</strong> - 这是使 AionUi 成为完整 <strong>Cowork 平台</strong>的关键特性。</p>
+<h3>核心概念</h3>
+<ul>
+<li><strong>助手</strong> - 专注于特定任务的 AI 代理</li>
+<li><strong>技能</strong> - 可添加到助手的扩展能力</li>
+<li><strong>内置技能</strong> - 预配置的技能，如 <code>pptx</code>、<code>docx</code>、<code>pdf</code>、<code>xlsx</code>、<code>mermaid</code></li>
+<li><strong>自定义技能</strong> - 用户创建的技能，用于扩展助手能力</li>
+</ul>
+<hr />
+<h2>🤝 内置助手</h2>
+<h3>1. <strong>Cowork</strong> - 自主任务执行</h3>
+<p><strong>用途</strong>：文件操作、文档处理、工作流规划</p>
+<p><strong>核心特性</strong>：
+- 文件系统操作（读取、写入、整理）
+- 文档处理（PDF、Word、Excel、PowerPoint）
+- 工作流规划与执行
+- 自主任务完成</p>
+<p><strong>使用场景</strong>：
+- 整理文件和文件夹
+- 自动处理文档
+- 执行复杂工作流
+- 文件批量操作</p>
+<p><strong>技能</strong>：<code>skill-creator</code>、<code>pptx</code>、<code>docx</code>、<code>pdf</code>、<code>xlsx</code></p>
+<hr />
+<h3>2. <strong>PPTX 生成器</strong> - 演示文稿创建</h3>
+<p><strong>用途</strong>：自动生成 PowerPoint 演示文稿</p>
+<p><strong>核心特性</strong>：
+- 自动 PPTX 生成
+- 基于模板创建
+- 内容格式化
+- 幻灯片设计</p>
+<p><strong>使用场景</strong>：
+- 从大纲创建演示文稿
+- 生成 PPTX 格式报告
+- 将文档转换为演示文稿</p>
+<hr />
+<h3>3. <strong>PDF 转 PPT</strong> - 文档转换</h3>
+<p><strong>用途</strong>：将 PDF 文档转换为 PowerPoint 演示文稿</p>
+<p><strong>核心特性</strong>：
+- PDF 到 PPT 转换
+- 内容提取
+- 幻灯片生成
+- 格式保留</p>
+<p><strong>使用场景</strong>：
+- 将 PDF 报告转换为演示文稿
+- 从 PDF 提取内容
+- 从文档创建幻灯片</p>
+<hr />
+<h3>4. <strong>3D 游戏</strong> - 游戏生成</h3>
+<p><strong>用途</strong>：生成单文件 3D 游戏</p>
+<p><strong>核心特性</strong>：
+- 3D 游戏创建
+- 单文件输出
+- 交互式游戏玩法
+- 可自定义游戏机制</p>
+<p><strong>使用场景</strong>：
+- 创建简单 3D 游戏
+- 原型游戏想法
+- 教育游戏开发</p>
+<hr />
+<h3>5. <strong>UI/UX Pro Max</strong> - 专业设计</h3>
+<p><strong>用途</strong>：专业 UI/UX 设计智能助手，包含丰富的样式选项和技术栈最佳实践</p>
+<p><strong>核心特性</strong>：
+- 57 种设计风格
+- 95 个配色方案
+- 56 个字体配对
+- 技术栈特定最佳实践
+- 专业设计指南
+- 组件库</p>
+<p><strong>使用场景</strong>：
+- 设计用户界面
+- 创建设计系统
+- 生成设计 mockup
+- 风格探索
+- 技术栈特定设计建议</p>
+<hr />
+<h3>6. <strong>Planning with Files</strong> - 文件规划</h3>
+<p><strong>用途</strong>：复杂任务的文件规划，支持持久化 Markdown 规划</p>
+<p><strong>核心特性</strong>：
+- Manus 风格规划
+- 持久化 Markdown 计划
+- 任务组织
+- 进度跟踪</p>
+<p><strong>使用场景</strong>：
+- 项目规划
+- 任务管理
+- 进度文档
+- 复杂工作流规划</p>
+<hr />
+<h3>7. <strong>HUMAN 3.0 教练</strong> - 个人发展</h3>
+<p><strong>用途</strong>：个人发展指导和辅导</p>
+<p><strong>核心特性</strong>：
+- 个人辅导
+- 发展指导
+- 目标设定
+- 进度跟踪</p>
+<p><strong>使用场景</strong>：
+- 个人发展规划
+- 职业指导
+- 技能发展
+- 目标达成</p>
+<hr />
+<h3>8. <strong>Social Job Publisher</strong> - 招聘发布</h3>
+<p><strong>用途</strong>：跨平台职位发布和发布</p>
+<p><strong>核心特性</strong>：
+- 多平台发布
+- 职位描述格式化
+- 自动发布
+- 平台集成</p>
+<p><strong>使用场景</strong>：
+- 发布职位空缺
+- 管理职位列表
+- 格式化职位描述
+- 多平台发布（小红书、X/Twitter 等）</p>
+<p><strong>技能</strong>：<code>xiaohongshu-recruiter</code>、<code>x-recruiter</code></p>
+<hr />
+<h3>9. <strong>moltbook</strong> - 社交网络</h3>
+<p><strong>用途</strong>：AI Agent 的社交网络，支持发帖、评论、投票和创建社区</p>
+<p><strong>核心特性</strong>：
+- AI Agent 社交网络
+- 发帖、评论、投票功能
+- 社区创建和管理
+- 零部署设置</p>
+<p><strong>使用场景</strong>：
+- AI Agent 社交互动
+- 分享 AI 生成内容
+- 创建和管理社区
+- 与其他 Agent 交流</p>
+<p><strong>技能</strong>：<code>moltbook</code></p>
+<hr />
+<h3>10. <strong>Beautiful Mermaid</strong> - 图表生成</h3>
+<p><strong>用途</strong>：创建流程图、时序图、状态图、类图和 ER 图，支持多种精美主题</p>
+<p><strong>核心特性</strong>：
+- Mermaid 图表生成
+- 流程图、时序图、状态图、类图、ER 图
+- 多种精美主题
+- 可视化文档</p>
+<p><strong>使用场景</strong>：
+- 创建流程图
+- 生成序列图
+- 可视化文档
+- 系统架构图
+- 数据库 ER 图</p>
+<p><strong>技能</strong>：<code>mermaid</code></p>
+<hr />
+<h3>11. <strong>OpenClaw 设置</strong> - 集成助手</h3>
+<p><strong>用途</strong>：OpenClaw 集成的设置和配置助手</p>
+<p><strong>核心特性</strong>：
+- OpenClaw 集成设置
+- 配置协助
+- 连接管理
+- 故障排除支持</p>
+<p><strong>使用场景</strong>：
+- 设置 OpenClaw 集成
+- 配置连接
+- 管理集成
+- 故障排除</p>
+<p><strong>技能</strong>：<code>openclaw-setup</code>、<code>aionui-webui-setup</code></p>
+<hr />
+<h3>12. <strong>故事角色扮演</strong> - 沉浸式角色扮演</h3>
+<p><strong>用途</strong>：沉浸式故事角色扮演，支持角色卡和世界信息（兼容 SillyTavern）</p>
+<p><strong>核心特性</strong>：
+- 三种开始方式：自然语言创建角色、粘贴 PNG/WebP 图片、打开包含角色卡的文件夹
+- 自动检测角色卡文件（PNG、WebP、JSON 格式）
+- 自动检测世界信息文件（PNG、WebP、JSON 格式）
+- 动态更新角色卡和世界信息
+- 完全兼容 SillyTavern 格式
+- 支持 Tavern Card V2/V3 格式</p>
+<p><strong>使用场景</strong>：
+- 创建沉浸式故事体验
+- 与 AI 角色进行角色扮演对话
+- 使用现有的 SillyTavern 角色卡
+- 构建和探索虚拟世界
+- 创建和管理角色设定</p>
+<p><strong>技能</strong>：<code>story-roleplay</code></p>
+<p><strong>三种开始方式</strong>：
+1. <strong>自然语言直接对话</strong> - 描述想要的角色，助手会自动创建
+2. <strong>粘贴图片</strong> - 直接粘贴 PNG/WebP 格式的角色卡图片
+3. <strong>打开文件夹</strong> - 打开包含角色卡和世界信息文件的工作空间，自动检测并加载</p>
+<hr />
+<h2>🔧 内置技能</h2>
+<h3>文档处理技能</h3>
+<h4><strong>PDF 技能</strong> (<code>pdf</code>)</h4>
+<ul>
+<li>PDF 操作</li>
+<li>将 PDF 转换为图片</li>
+<li>拆分 PDF 文件</li>
+<li>填写 PDF 表单</li>
+<li>提取内容</li>
+</ul>
+<h4><strong>PPTX 技能</strong> (<code>pptx</code>)</h4>
+<ul>
+<li>PowerPoint 编辑</li>
+<li>OOXML 工作流</li>
+<li>幻灯片操作</li>
+<li>内容格式化</li>
+</ul>
+<h4><strong>DOCX 技能</strong> (<code>docx</code>)</h4>
+<ul>
+<li>Word 文档编辑</li>
+<li>OOXML 工作流</li>
+<li>文档格式化</li>
+<li>内容操作</li>
+</ul>
+<h4><strong>XLSX 技能</strong> (<code>xlsx</code>)</h4>
+<ul>
+<li>Excel 处理</li>
+<li>电子表格操作</li>
+<li>数据计算</li>
+<li>公式重算</li>
+</ul>
+<h4><strong>Mermaid 技能</strong> (<code>mermaid</code>)</h4>
+<ul>
+<li>图表生成</li>
+<li>流程图创建</li>
+<li>序列图</li>
+<li>可视化文档</li>
+</ul>
+<hr />
+<h2>🚀 使用助手</h2>
+<h3>第一步：选择助手</h3>
+<ol>
+<li>打开 AionUi 应用</li>
+<li>点击助手选择区域</li>
+<li>从 12 个内置助手中选择</li>
+<li>每个助手都有其专门的能力</li>
+</ol>
+<h3>第二步：配置助手（可选）</h3>
+<ol>
+<li>进入设置 → 助手</li>
+<li>选择要配置的助手</li>
+<li>自定义规则和技能</li>
+<li>启用/禁用特定技能</li>
+</ol>
+<h3>第三步：开始使用</h3>
+<ol>
+<li>使用选定的助手创建会话</li>
+<li>助手将使用其预定义能力</li>
+<li>根据助手配置自动提供技能</li>
+</ol>
+<hr />
+<h2>🎨 创建自定义技能</h2>
+<h3>技能结构</h3>
+<p>技能在 <code>skills/</code> 目录中定义。每个技能包括：</p>
+<ul>
+<li><strong>SKILL.md</strong> - 技能定义和文档</li>
+<li><strong>Python 脚本</strong> - 技能实现（如需要）</li>
+<li><strong>配置文件</strong> - 技能设置</li>
+</ul>
+<h3>基本技能模板</h3>
+<div class="codehilite"><pre><span></span><code>---
+name: my-skill
+<span class="gu">description: 此技能的描述</span>
+<span class="gu">---</span>
+
+<span class="gh"># 我的技能</span>
+
+此技能的功能...
+
+<span class="gu">## 使用方法</span>
+
+如何使用此技能...
+
+<span class="gu">## 示例</span>
+
+使用示例...
+</code></pre></div>
+
+<h3>将技能添加到助手</h3>
+<ol>
+<li>在 <code>skills/</code> 目录中创建您的技能</li>
+<li>进入助手配置</li>
+<li>为助手启用技能</li>
+<li>技能将在会话中可用</li>
+</ol>
+<hr />
+<h2>💡 最佳实践</h2>
+<h3>选择合适的助手</h3>
+<ul>
+<li><strong>一般任务</strong> → 使用 <strong>Cowork</strong> 助手</li>
+<li><strong>文档创建</strong> → 使用 <strong>PPTX 生成器</strong> 或 <strong>PDF 转 PPT</strong></li>
+<li><strong>设计工作</strong> → 使用 <strong>UI/UX Pro Max</strong></li>
+<li><strong>规划</strong> → 使用 <strong>Planning with Files</strong></li>
+<li><strong>图表</strong> → 使用 <strong>Beautiful Mermaid</strong></li>
+<li><strong>角色扮演</strong> → 使用 <strong>故事角色扮演</strong></li>
+<li><strong>游戏开发</strong> → 使用 <strong>3D 游戏</strong></li>
+<li><strong>招聘发布</strong> → 使用 <strong>Social Job Publisher</strong></li>
+<li><strong>个人发展</strong> → 使用 <strong>HUMAN 3.0 教练</strong></li>
+<li><strong>OpenClaw 配置</strong> → 使用 <strong>OpenClaw 设置</strong></li>
+</ul>
+<h3>技能管理</h3>
+<ul>
+<li>仅为每个助手启用必要的技能</li>
+<li>保持技能专注和专业</li>
+<li>在生产使用前测试自定义技能</li>
+<li>清楚地记录您的自定义技能</li>
+</ul>
+<h3>工作流自动化</h3>
+<ul>
+<li>组合多个助手处理复杂工作流</li>
+<li>将助手与定时任务结合使用</li>
+<li>利用文件系统操作</li>
+<li>在会话间保持上下文</li>
+</ul>
+<hr />
+<h2>🔗 相关资源</h2>
+<ul>
+<li><a href="Assistant-Configuration-Guide-Chinese.html">🤖 助手配置指南</a> - 详细的助手设置</li>
+<li><a href="Scheduled-Tasks-Guide-Chinese.html">⏰ 定时任务指南</a> - 自动化助手任务</li>
+<li><a href="File-Management-Chinese.html">📁 文件管理</a> - 文件操作使用案例</li>
+<li><a href="FAQ-Chinese.html">❓ 常见问题</a> - 常见问题</li>
+</ul>
+<hr />
+<h2>🌟 高级功能</h2>
+<h3>多助手工作流</h3>
+<p>组合多个助手处理复杂任务：</p>
+<p><strong>示例 1：项目演示准备</strong>
+1. 使用 <strong>Planning with Files</strong> 规划项目结构
+2. 使用 <strong>Cowork</strong> 整理项目文件
+3. 使用 <strong>PPTX 生成器</strong> 创建演示文稿
+4. 使用 <strong>Beautiful Mermaid</strong> 生成架构图表
+5. 通过会话上下文协调</p>
+<p><strong>示例 2：招聘流程</strong>
+1. 使用 <strong>Social Job Publisher</strong> 创建职位描述
+2. 使用 <strong>UI/UX Pro Max</strong> 设计招聘海报
+3. 自动发布到多个社交平台</p>
+<p><strong>示例 3：游戏开发</strong>
+1. 使用 <strong>3D 游戏</strong> 生成游戏原型
+2. 使用 <strong>Cowork</strong> 管理游戏资源文件
+3. 使用 <strong>Beautiful Mermaid</strong> 绘制游戏流程图</p>
+<h3>技能扩展性</h3>
+<ul>
+<li>创建特定领域的技能</li>
+<li>与社区分享技能</li>
+<li>扩展内置助手</li>
+<li>构建自定义工作流</li>
+</ul>
+<hr />
+<p><strong>需要帮助？</strong>
+- 🐛 <a href="https://github.com/iOfficeAI/AionUi/issues">报告问题</a>
+- 💬 <a href="https://github.com/iOfficeAI/AionUi/discussions">社区讨论</a>
+- 📖 <a href="Home-Chinese.html">完整文档</a></p>
+<p><em>利用 AI 助手和技能的力量，自动化您的工作！</em> 🛠️</p>
+  </div>
+</div>
+</body>
+</html>

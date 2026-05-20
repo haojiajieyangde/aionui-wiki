@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚀 AionUi 快速入门指南 — AionUI Wiki</title>
+<style>
+:root {
+  --bg: #f8f9fa;
+  --sidebar-bg: #1a1d23;
+  --sidebar-text: #c9cdd4;
+  --sidebar-hover: #2d323c;
+  --sidebar-active: #3b82f6;
+  --content-bg: #ffffff;
+  --text: #1f2937;
+  --text-light: #6b7280;
+  --border: #e5e7eb;
+  --accent: #3b82f6;
+  --accent-light: #eff6ff;
+  --code-bg: #f1f5f9;
+  --header-height: 56px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+/* Header */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--header-height);
+  background: var(--sidebar-bg); color: white; z-index: 100;
+  display: flex; align-items: center; padding: 0 20px;
+  gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.header h1 { font-size: 18px; font-weight: 600; }
+.header .subtitle { font-size: 13px; color: #9ca3af; }
+.header .lang-switch { margin-left: auto; }
+.header .lang-switch a {
+  color: #9ca3af; font-size: 13px; padding: 4px 10px; border-radius: 4px;
+  background: rgba(255,255,255,0.08);
+}
+/* Sidebar */
+.sidebar {
+  position: fixed; top: var(--header-height); left: 0; bottom: 0; width: 260px;
+  background: var(--sidebar-bg); overflow-y: auto; z-index: 50;
+  padding: 12px 0;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+.sidebar .section { padding: 8px 16px 4px; font-size: 11px; text-transform: uppercase; color: #6b7280; letter-spacing: 0.05em; font-weight: 600; }
+.sidebar a {
+  display: block; padding: 6px 16px 6px 20px; color: var(--sidebar-text);
+  font-size: 14px; border-left: 3px solid transparent;
+  transition: all 0.15s; text-decoration: none;
+}
+.sidebar a:hover { background: var(--sidebar-hover); color: white; }
+.sidebar a.active { background: rgba(59,130,246,0.1); color: white; border-left-color: var(--sidebar-active); }
+/* Main content */
+.content {
+  margin-left: 260px; margin-top: var(--header-height);
+  padding: 40px 48px; max-width: 900px;
+}
+.content-inner {
+  background: var(--content-bg); border-radius: 8px;
+  padding: 40px 48px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.content h1 { font-size: 28px; font-weight: 700; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.content h2 { font-size: 22px; font-weight: 600; margin-top: 32px; margin-bottom: 12px; }
+.content h3 { font-size: 18px; font-weight: 600; margin-top: 24px; margin-bottom: 8px; }
+.content p { margin-bottom: 16px; }
+.content ul, .content ol { margin-bottom: 16px; padding-left: 24px; }
+.content li { margin-bottom: 4px; }
+.content table { border-collapse: collapse; width: 100%; margin-bottom: 16px; font-size: 14px; }
+.content th, .content td { padding: 8px 12px; border: 1px solid var(--border); text-align: left; }
+.content th { background: var(--accent-light); font-weight: 600; }
+.content code { background: var(--code-bg); padding: 2px 6px; border-radius: 3px; font-size: 13px; font-family: 'SF Mono', 'Fira Code', monospace; }
+.content pre { background: var(--code-bg); padding: 16px; border-radius: 6px; overflow-x: auto; margin-bottom: 16px; }
+.content pre code { background: none; padding: 0; }
+.content blockquote { border-left: 4px solid var(--accent); padding: 8px 16px; margin-bottom: 16px; background: var(--accent-light); border-radius: 0 4px 4px 0; }
+.content hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .content { margin-left: 0; padding: 16px; }
+  .content-inner { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>AionUI Wiki</h1>
+  <span class="subtitle">AionUI 官方文档镜像 — AI Agent 协作平台</span>
+  <div class="lang-switch">
+    <a href="index.html">English</a> <a href="index-zh.html">简体中文</a>
+  </div>
+</div>
+<div class="sidebar">
+  <div class="section">📖 Wiki Pages</div>
+  <div class="section" style="color:#3b82f6;">中文</div>
+<a href="ACP-Setup-Chinese.html">🤖 AionUi 多Agent模式配置教程</a>
+<a href="AI-Assistants-Ecosystem-Guide-Chinese.html">🛠️ AionUi AI 助手与技能生态指南</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide-Chinese.html">AionUi 图像处理工具模型配置指南</a>
+<a href="Assistant-Configuration-Guide-Chinese.html">🤖 AionUi 助手配置指南</a>
+<a href="Configuration-Guides-Chinese.html">📚 AionUi 配置与使用教程</a>
+<a href="DingTalk-Bot-Setup-Guide-Chinese.html">🤖 钉钉机器人创建指南</a>
+<a href="FAQ-Chinese.html">❓ AionUi 常见问题解答</a>
+<a href="Getting-Started-Chinese.html" class="active">🚀 AionUi 快速入门指南</a>
+<a href="Home-Chinese.html">AionUi Wiki</a>
+<a href="LLM-Configuration-Chinese.html">⚙️ AionUi 大模型配置教程</a>
+<a href="MCP-Configuration-Guide-Chinese.html">🔌 AionUi MCP 配置教程</a>
+<a href="Preview-Panel-Guide-Chinese.html">📄 AionUi 预览面板指南</a>
+<a href="Remote-Agent-Guide-Chinese.html">🌐 远程 Agent 配置教程</a>
+<a href="Remote-Internet-Access-Guide-Chinese.html">🌐 AionUi 远程外网连接教程</a>
+<a href="Scheduled-Tasks-Guide-Chinese.html">⏰ AionUi 定时任务指南</a>
+<a href="Use-Cases-Overview-Chinese.html">🎯 应用案例库</a>
+<a href="WebUI-Configuration-Guide-Chinese-v2.html">AionUi WebUI 配置指南（v2.0.0+）</a>
+<a href="WebUI-Configuration-Guide-Chinese.html">AionUi WebUI 配置指南</a>
+<div class="section" style="margin-top:12px;color:#6b7280;">English</div>
+<a href="ACP-Setup.html">🤖 AionUi Multi-Agent Mode Configuration Tutorial</a>
+<a href="AI-Assistants-Ecosystem-Guide.html">🛠️ AionUi AI Assistants &amp; Skills Ecosystem Guide</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide.html">AionUi Image Generation Tool Model Configuration Guide</a>
+<a href="Assistant-Configuration-Guide.html">🤖 AionUi Assistant Configuration Guide</a>
+<a href="Configuration-Guides.html">📚 AionUi Configuration &amp; Usage Guides</a>
+<a href="DingTalk-Bot-Setup-Guide.html">🤖 DingTalk Bot Setup Guide</a>
+<a href="FAQ.html">❓ AionUi Frequently Asked Questions</a>
+<a href="Getting-Started.html">🚀 AionUi Quick Start Guide</a>
+<a href="Home.html">AionUi Wiki</a>
+<a href="LLM-Configuration.html">⚙️ AionUi LLM Configuration Tutorial</a>
+<a href="MCP-Configuration-Guide.html">🔌 AionUi MCP Configuration Guide</a>
+<a href="Preview-Panel-Guide.html">📄 AionUi Preview Panel Guide</a>
+<a href="Remote-Agent-Guide.html">🌐 Remote Agent Configuration Guide</a>
+<a href="Remote-Internet-Access-Guide.html">🌐 AionUi Remote Internet Access Tutorial</a>
+<a href="Scheduled-Tasks-Guide.html">⏰ AionUi Scheduled Tasks Guide</a>
+<a href="Use-Cases-Overview.html">🎯 Application Use Cases</a>
+<a href="WebUI-Configuration-Guide-v2.html">AionUi WebUI Configuration Guide (v2.0.0+)</a>
+<a href="WebUI-Configuration-Guide.html">AionUi WebUI Configuration Guide</a>
+</div>
+<div class="content">
+  <div class="content-inner">
+<h1>🚀 AionUi 快速入门指南</h1>
+<p>欢迎使用 AionUi - <strong>免费开源的 Cowork 应用，内置 AI Agent</strong>！本指南将帮助你在 5 分钟内完成安装、配置并开始使用 AionUi。AionUi 内置完整的 AI Agent 引擎，安装即可使用 - 无需安装 CLI 工具，无需复杂配置。</p>
+<p><a href="Getting-Started.html">English</a> | <strong><a href="Getting-Started-Chinese.html">简体中文</a></strong></p>
+<h2>📥 第一步：下载安装</h2>
+<h3>系统要求</h3>
+<ul>
+<li><strong>macOS</strong>: macOS 10.14 或更高版本</li>
+<li><strong>Windows</strong>: Windows 10 或更高版本  </li>
+<li><strong>Linux</strong>: Ubuntu 18.04+ 或其他主流发行版</li>
+<li><strong>内存</strong>: 至少 4GB RAM</li>
+<li><strong>存储</strong>: 至少 500MB 可用空间</li>
+</ul>
+<h3>下载方式</h3>
+<h4>方式一：Homebrew 安装（macOS 推荐）</h4>
+<div class="codehilite"><pre><span></span><code>brew<span class="w"> </span>install<span class="w"> </span>aionui
+</code></pre></div>
+
+<h4>方式二：手动下载安装</h4>
+<ol>
+<li>访问 <a href="https://github.com/iOfficeAI/AionUi/releases">AionUi GitHub Releases</a></li>
+<li>选择适合你操作系统的版本：
+   - <strong>macOS</strong>: 下载 <code>.dmg</code> 文件（Apple Silicon 或 Intel）
+   - <strong>Windows</strong>: 下载 <code>.exe</code> 安装包
+   - <strong>Linux</strong>: 下载 <code>.deb</code> 或 <code>.AppImage</code> 文件</li>
+</ol>
+<h3>安装步骤</h3>
+<ul>
+<li><strong>macOS (Homebrew)</strong>: 运行 <code>brew install aionui</code> 即可自动完成安装</li>
+<li><strong>macOS (手动)</strong>: 双击 <code>.dmg</code> 文件，将 AionUi 拖拽到 Applications 文件夹</li>
+<li><strong>Windows</strong>: 运行 <code>.exe</code> 安装包，按提示完成安装</li>
+<li><strong>Linux</strong>: 使用包管理器安装 <code>.deb</code> 文件，或直接运行 <code>.AppImage</code></li>
+</ul>
+<hr />
+<h2>🎯 第二步：首次启动配置</h2>
+<h3>启动应用</h3>
+<p>安装完成后，启动 AionUi。首次启动时会看到欢迎界面：</p>
+<p><img alt="欢迎界面截图位置 - 显示主界面和模型选择" src="assets/Images/hello%20screen.png" /></p>
+<h3>选择 AI 代理模式</h3>
+<p>您看到的默认界面就是 AionUi 的内置 Agent（安装后默认使用）。AionUi 还支持多Agent模式，如果您已安装外部 CLI 工具，可以集成它们。详细了解请参考 <a href="ACP-Setup-Chinese.html">多Agent模式配置教程</a>。</p>
+<hr />
+<h2>⚙️ 第三步：配置认证信息</h2>
+<h3>方式一：Google 账号登录（推荐）</h3>
+<ol>
+<li>
+<p><strong>进入设置页面</strong>
+   - 点击左侧边栏的 "设置" 图标</p>
+</li>
+<li>
+<p><strong>配置 Google 认证</strong>
+   - 在 "Gemini 设置" 页面</p>
+<ul>
+<li><strong>网络代理设置</strong>（如有需要）：<ul>
+<li>如果有网络代理，建议将 VPN 挂在美国</li>
+<li>在代理设置中填入代理地址</li>
+</ul>
+</li>
+<li>点击 "Google 登录" 按钮</li>
+<li>在弹出的浏览器窗口中完成 Google 账号登录</li>
+<li>登录成功后，界面会显示你的 Google 账号</li>
+</ul>
+</li>
+</ol>
+<p><strong>💡 登录问题解决</strong>：
+   - <strong>网络问题</strong>：确保 VPN 挂在美国，填写代理地址
+   - <strong>Project ID 问题</strong>：需要创建 Google Cloud Project，详见下方详细教程</p>
+<p><img alt="Google 登录配置截图位置 - 显示登录按钮和账号信息" src="assets/Images/login%20setting.png" /></p>
+<h3>📋 Google Cloud Project ID 创建详细教程</h3>
+<p>如果遇到 Project ID 问题，请按照以下步骤创建 Google Cloud Project：</p>
+<h4>步骤 1：访问 Google Cloud Console</h4>
+<ol>
+<li>打开浏览器，访问 <a href="https://console.cloud.google.com/">Google Cloud Console</a></li>
+<li>使用你的 Google 账号登录</li>
+</ol>
+<h4>步骤 2：创建新项目</h4>
+<ol>
+<li>在页面顶部，点击项目选择器（显示当前项目名称的下拉菜单）</li>
+<li>点击 <strong>"新建项目"</strong> 按钮</li>
+<li>填写项目信息：
+   - <strong>项目名称</strong>：输入一个描述性的名称（如 "AionUi-Gemini-Project"）
+   - <strong>组织</strong>：选择你的组织（如果有）
+   - <strong>位置</strong>：选择项目位置</li>
+<li>点击 <strong>"创建"</strong> 按钮</li>
+</ol>
+<h4>步骤 3：获取 Project ID</h4>
+<ol>
+<li>项目创建完成后，在项目选择器中可以看到新创建的项目</li>
+<li>点击项目名称进入项目详情页</li>
+<li>在项目信息卡片中，找到 <strong>"项目 ID"</strong>（格式类似：<code>my-project-123456</code>）</li>
+<li>复制这个 Project ID</li>
+</ol>
+<h4>步骤 4：在 AionUi 中配置</h4>
+<ol>
+<li>返回 AionUi 的 Gemini 设置页面</li>
+<li>在 Project ID 输入框中粘贴刚才复制的 Project ID</li>
+<li>点击保存配置</li>
+</ol>
+<h4>步骤 5：启用必要的 API（可选）</h4>
+<p>为了确保功能完整，建议启用以下 API：
+1. 在 Google Cloud Console 中，点击左侧菜单的 <strong>"API 和服务"</strong> &gt; <strong>"库"</strong>
+2. 搜索并启用：
+   - <strong>Generative Language API</strong>
+   - <strong>AI Platform API</strong>
+   - <strong>Vertex AI API</strong></p>
+<p><strong>参考文档</strong>：如需高级认证选项，请参考 <a href="LLM-Configuration-Chinese.html">大模型配置教程</a>。</p>
+<h3>方式二：API Key 配置</h3>
+<p>如果你更喜欢使用 API Key，可以配置多个平台：</p>
+<ol>
+<li>
+<p><strong>进入模型设置</strong>
+   - 点击左侧边栏的 "设置" 图标
+   - 选择 "大模型设置"</p>
+</li>
+<li>
+<p><strong>添加平台</strong>
+   - 点击 "添加模型" 按钮
+   - 选择平台类型（Gemini、OpenAI、ModelScope、OpenRouter 等）
+   - 输入 API Key 和配置信息</p>
+</li>
+</ol>
+<p><img alt="模型配置截图位置 - 显示平台选择和 API Key 输入" src="assets/Images/llm%20setting.png" /></p>
+<p><strong>详细配置方法</strong>：查看 <a href="LLM-Configuration-Chinese.html">大模型配置教程</a> 了解各平台的详细配置步骤。</p>
+<hr />
+<h2>💬 第四步：开始第一次对话</h2>
+<h3>创建新对话</h3>
+<ol>
+<li>
+<p><strong>返回主界面</strong>
+   - 点击左侧边栏的 "聊天" 图标</p>
+</li>
+<li>
+<p><strong>选择模型</strong>
+   - 在输入框左下方选择要使用的 AI 模型
+   - 如果是 Google 登录，会显示 "Gemini Google Auth" 选项</p>
+</li>
+<li>
+<p><strong>输入消息</strong>
+   - 在输入框中输入你的问题或需求
+   - 可以上传文件或选择工作目录</p>
+</li>
+</ol>
+<p><img alt="对话界面截图位置 - 显示输入框、模型选择和发送按钮" src="assets/gifs/file-management/file-organization.gif" /></p>
+<h3>示例对话</h3>
+<p>试试这些简单的对话：</p>
+<div class="codehilite"><pre><span></span><code>你好，请介绍一下你自己
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>帮我写一个 Python 函数来计算斐波那契数列
+</code></pre></div>
+
+<div class="codehilite"><pre><span></span><code>请帮我分析这个文件的内容
+</code></pre></div>
+
+<hr />
+<h2>🔧 第五步：基本功能体验</h2>
+<h3>文件上传</h3>
+<ul>
+<li><strong>拖拽上传</strong>: 直接将文件拖拽到输入框</li>
+<li><strong>点击上传</strong>: 点击 "+" 按钮选择文件或文件夹</li>
+<li><strong>支持格式</strong>: 文本文件、图片、代码文件等</li>
+</ul>
+<h3>多会话管理</h3>
+<ul>
+<li><strong>创建新会话</strong>: 点击 "新建对话" 按钮</li>
+<li><strong>切换会话</strong>: 在左侧会话列表中点击不同会话</li>
+</ul>
+<h3>工作目录关联</h3>
+<ul>
+<li><strong>关联工作目录</strong>: 点击输入框中的 "+" 号，在下拉选项中选择"打开文件夹"</li>
+<li><strong>工作空间显示</strong>: 关联后会在会话右侧显示"workspace"区域，呈现目录树</li>
+<li><strong>文件选择</strong>: 可以快速查看和选择文件至对话框</li>
+<li><strong>会话期间锁定</strong>: 工作目录关联后，会话期间不允许修改</li>
+</ul>
+<hr />
+<h2>❓ 常见问题</h2>
+<h3>Q: 启动后看不到任何模型？</h3>
+<p><strong>A</strong>: 请确保已完成认证配置：
+- 使用 Google 登录，或
+- 在 "大模型设置" 中添加至少一个平台的 API Key</p>
+<h3>Q: 图像生成功能不工作？</h3>
+<p><strong>A</strong>: 检查以下配置：
+- 在 "工具配置" 中启用了图像生成
+- 选择了支持图像生成的模型
+- 参考 <a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide-Chinese.html">图像生成配置指南</a></p>
+<h3>Q: 如何切换不同的 AI 模型？</h3>
+<p><strong>A</strong>: 暂不支持模型切换，切换到各个 Agent 会自动使用它的默认模型：
+- 内置 Agent 模式：使用配置的默认模型
+- 多Agent模式：在欢迎页面选择不同的代理，每个代理使用其默认模型</p>
+<h3>Q: 对话历史保存在哪里？</h3>
+<p><strong>A</strong>: 所有对话都保存在本地：
+- <strong>macOS</strong>: <code>~/Library/Application Support/AionUi/</code>
+- <strong>Windows</strong>: <code>%APPDATA%/AionUi/</code>
+- <strong>Linux</strong>: <code>~/.config/AionUi/</code></p>
+<hr />
+<h2>🎉 恭喜！</h2>
+<p>你已经成功完成了 AionUi 的基本配置！现在可以：</p>
+<ul>
+<li>✅ 使用内置 Agent 进行日常 AI 对话</li>
+<li>✅ 上传文件让 AI 帮你分析处理</li>
+<li>✅ 使用图像生成功能创建图片</li>
+<li>✅ 管理多个对话会话</li>
+</ul>
+<h2>📚 下一步</h2>
+<ul>
+<li><strong>深入学习</strong>: 查看 <a href="LLM-Configuration-Chinese.html">大模型配置教程</a></li>
+<li><strong>高级功能</strong>: 了解 <a href="ACP-Setup-Chinese.html">多Agent模式配置</a></li>
+<li><strong>实用案例</strong>: 浏览 <a href="Use-Cases-Overview-Chinese.html">应用案例库</a></li>
+<li><strong>问题解决</strong>: 参考 <a href="FAQ-Chinese.html">常见问题解答</a></li>
+</ul>
+<hr />
+<p><strong>需要帮助？</strong> 
+- 📖 <a href="Home-Chinese.html">完整文档</a>
+- 🐛 <a href="https://github.com/iOfficeAI/AionUi/issues">报告问题</a>
+- 💬 <a href="https://github.com/iOfficeAI/AionUi/discussions">社区讨论</a></p>
+<p><em>让 AI 成为你的工作助手，让每一天都更轻松、更高效！</em></p>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🤖 DingTalk Bot Setup Guide — AionUI Wiki</title>
+<style>
+:root {
+  --bg: #f8f9fa;
+  --sidebar-bg: #1a1d23;
+  --sidebar-text: #c9cdd4;
+  --sidebar-hover: #2d323c;
+  --sidebar-active: #3b82f6;
+  --content-bg: #ffffff;
+  --text: #1f2937;
+  --text-light: #6b7280;
+  --border: #e5e7eb;
+  --accent: #3b82f6;
+  --accent-light: #eff6ff;
+  --code-bg: #f1f5f9;
+  --header-height: 56px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+/* Header */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--header-height);
+  background: var(--sidebar-bg); color: white; z-index: 100;
+  display: flex; align-items: center; padding: 0 20px;
+  gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.header h1 { font-size: 18px; font-weight: 600; }
+.header .subtitle { font-size: 13px; color: #9ca3af; }
+.header .lang-switch { margin-left: auto; }
+.header .lang-switch a {
+  color: #9ca3af; font-size: 13px; padding: 4px 10px; border-radius: 4px;
+  background: rgba(255,255,255,0.08);
+}
+/* Sidebar */
+.sidebar {
+  position: fixed; top: var(--header-height); left: 0; bottom: 0; width: 260px;
+  background: var(--sidebar-bg); overflow-y: auto; z-index: 50;
+  padding: 12px 0;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+.sidebar .section { padding: 8px 16px 4px; font-size: 11px; text-transform: uppercase; color: #6b7280; letter-spacing: 0.05em; font-weight: 600; }
+.sidebar a {
+  display: block; padding: 6px 16px 6px 20px; color: var(--sidebar-text);
+  font-size: 14px; border-left: 3px solid transparent;
+  transition: all 0.15s; text-decoration: none;
+}
+.sidebar a:hover { background: var(--sidebar-hover); color: white; }
+.sidebar a.active { background: rgba(59,130,246,0.1); color: white; border-left-color: var(--sidebar-active); }
+/* Main content */
+.content {
+  margin-left: 260px; margin-top: var(--header-height);
+  padding: 40px 48px; max-width: 900px;
+}
+.content-inner {
+  background: var(--content-bg); border-radius: 8px;
+  padding: 40px 48px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.content h1 { font-size: 28px; font-weight: 700; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.content h2 { font-size: 22px; font-weight: 600; margin-top: 32px; margin-bottom: 12px; }
+.content h3 { font-size: 18px; font-weight: 600; margin-top: 24px; margin-bottom: 8px; }
+.content p { margin-bottom: 16px; }
+.content ul, .content ol { margin-bottom: 16px; padding-left: 24px; }
+.content li { margin-bottom: 4px; }
+.content table { border-collapse: collapse; width: 100%; margin-bottom: 16px; font-size: 14px; }
+.content th, .content td { padding: 8px 12px; border: 1px solid var(--border); text-align: left; }
+.content th { background: var(--accent-light); font-weight: 600; }
+.content code { background: var(--code-bg); padding: 2px 6px; border-radius: 3px; font-size: 13px; font-family: 'SF Mono', 'Fira Code', monospace; }
+.content pre { background: var(--code-bg); padding: 16px; border-radius: 6px; overflow-x: auto; margin-bottom: 16px; }
+.content pre code { background: none; padding: 0; }
+.content blockquote { border-left: 4px solid var(--accent); padding: 8px 16px; margin-bottom: 16px; background: var(--accent-light); border-radius: 0 4px 4px 0; }
+.content hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .content { margin-left: 0; padding: 16px; }
+  .content-inner { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>AionUI Wiki</h1>
+  <span class="subtitle">AionUI 官方文档镜像 — AI Agent 协作平台</span>
+  <div class="lang-switch">
+    <a href="index.html">English</a> <a href="index-zh.html">简体中文</a>
+  </div>
+</div>
+<div class="sidebar">
+  <div class="section">📖 Wiki Pages</div>
+  <div class="section" style="color:#3b82f6;">English</div>
+<a href="ACP-Setup.html">🤖 AionUi Multi-Agent Mode Configuration Tutorial</a>
+<a href="AI-Assistants-Ecosystem-Guide.html">🛠️ AionUi AI Assistants &amp; Skills Ecosystem Guide</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide.html">AionUi Image Generation Tool Model Configuration Guide</a>
+<a href="Assistant-Configuration-Guide.html">🤖 AionUi Assistant Configuration Guide</a>
+<a href="Configuration-Guides.html">📚 AionUi Configuration &amp; Usage Guides</a>
+<a href="DingTalk-Bot-Setup-Guide.html" class="active">🤖 DingTalk Bot Setup Guide</a>
+<a href="FAQ.html">❓ AionUi Frequently Asked Questions</a>
+<a href="Getting-Started.html">🚀 AionUi Quick Start Guide</a>
+<a href="Home.html">AionUi Wiki</a>
+<a href="LLM-Configuration.html">⚙️ AionUi LLM Configuration Tutorial</a>
+<a href="MCP-Configuration-Guide.html">🔌 AionUi MCP Configuration Guide</a>
+<a href="Preview-Panel-Guide.html">📄 AionUi Preview Panel Guide</a>
+<a href="Remote-Agent-Guide.html">🌐 Remote Agent Configuration Guide</a>
+<a href="Remote-Internet-Access-Guide.html">🌐 AionUi Remote Internet Access Tutorial</a>
+<a href="Scheduled-Tasks-Guide.html">⏰ AionUi Scheduled Tasks Guide</a>
+<a href="Use-Cases-Overview.html">🎯 Application Use Cases</a>
+<a href="WebUI-Configuration-Guide-v2.html">AionUi WebUI Configuration Guide (v2.0.0+)</a>
+<a href="WebUI-Configuration-Guide.html">AionUi WebUI Configuration Guide</a>
+<div class="section" style="margin-top:12px;color:#6b7280;">中文</div>
+<a href="ACP-Setup-Chinese.html">🤖 AionUi 多Agent模式配置教程</a>
+<a href="AI-Assistants-Ecosystem-Guide-Chinese.html">🛠️ AionUi AI 助手与技能生态指南</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide-Chinese.html">AionUi 图像处理工具模型配置指南</a>
+<a href="Assistant-Configuration-Guide-Chinese.html">🤖 AionUi 助手配置指南</a>
+<a href="Configuration-Guides-Chinese.html">📚 AionUi 配置与使用教程</a>
+<a href="DingTalk-Bot-Setup-Guide-Chinese.html">🤖 钉钉机器人创建指南</a>
+<a href="FAQ-Chinese.html">❓ AionUi 常见问题解答</a>
+<a href="Getting-Started-Chinese.html">🚀 AionUi 快速入门指南</a>
+<a href="Home-Chinese.html">AionUi Wiki</a>
+<a href="LLM-Configuration-Chinese.html">⚙️ AionUi 大模型配置教程</a>
+<a href="MCP-Configuration-Guide-Chinese.html">🔌 AionUi MCP 配置教程</a>
+<a href="Preview-Panel-Guide-Chinese.html">📄 AionUi 预览面板指南</a>
+<a href="Remote-Agent-Guide-Chinese.html">🌐 远程 Agent 配置教程</a>
+<a href="Remote-Internet-Access-Guide-Chinese.html">🌐 AionUi 远程外网连接教程</a>
+<a href="Scheduled-Tasks-Guide-Chinese.html">⏰ AionUi 定时任务指南</a>
+<a href="Use-Cases-Overview-Chinese.html">🎯 应用案例库</a>
+<a href="WebUI-Configuration-Guide-Chinese-v2.html">AionUi WebUI 配置指南（v2.0.0+）</a>
+<a href="WebUI-Configuration-Guide-Chinese.html">AionUi WebUI 配置指南</a>
+</div>
+<div class="content">
+  <div class="content-inner">
+<h1>🤖 DingTalk Bot Setup Guide</h1>
+<p>This guide covers how to create and configure a DingTalk bot to connect with AionUi, enabling AI assistant interactions through DingTalk.</p>
+<p><strong><a href="DingTalk-Bot-Setup-Guide.html">English</a></strong> | <a href="DingTalk-Bot-Setup-Guide-Chinese.html">简体中文</a></p>
+<h2>🎯 Overview</h2>
+<p>AionUi supports DingTalk bot integration, allowing you to chat with your AI assistant directly through DingTalk. This guide will walk you through:</p>
+<ol>
+<li>Creating a bot application on DingTalk Open Platform</li>
+<li>Configuring credentials in AionUi</li>
+<li>Authorizing users and starting conversations</li>
+</ol>
+<hr />
+<h2>📋 Prerequisites</h2>
+<ul>
+<li>A DingTalk account with developer access</li>
+<li>AionUi application installed</li>
+<li>Basic understanding of bot applications</li>
+</ul>
+<hr />
+<h2>🚀 Step-by-Step Setup</h2>
+<h3>Step 1: Create a Bot Application on DingTalk Open Platform</h3>
+<ol>
+<li>
+<p><strong>Visit DingTalk Open Platform</strong>
+   - Go to <a href="https://open.dingtalk.com/">DingTalk Open Platform</a>
+   - Log in with your DingTalk account</p>
+</li>
+<li>
+<p><strong>Create Application</strong>
+   - After logging in, navigate to <strong>Application Development</strong> (应用开发) → <strong>Enterprise Internal Development</strong> (企业内部开发)
+   - Click "Create Application" (创建应用)
+   - Select <strong>Robot</strong> (机器人) as the application type</p>
+</li>
+</ol>
+<p><img alt="Create Application - Select Robot Type" src="assets/Images/dingtalk-create-app.png" /></p>
+<ol start="3">
+<li>
+<p><strong>Get Your Credentials</strong>
+   - In the application details page, find the <strong>Development Information</strong> (开发信息) or <strong>Credentials</strong> (凭证) section
+   - Copy your <strong>AppKey</strong> (this is your Client ID)
+   - Copy your <strong>AppSecret</strong> (this is your Client Secret)
+   - ⚠️ <strong>Important</strong>: Keep these credentials secure and never share them publicly</p>
+</li>
+<li>
+<p><strong>Configure Message Reception Mode</strong>
+   - In the application configuration, find "Message Reception Mode" (消息接收模式) or "Connection Mode" (连接方式)
+   - Select <strong>Stream Mode</strong> (流式连接)
+   - This enables real-time message streaming and supports AI Card streaming responses</p>
+</li>
+</ol>
+<p><img alt="Configure Stream Mode" src="assets/Images/dingtalk-stream-mode.png" /></p>
+<ol start="5">
+<li><strong>Publish DingTalk Bot</strong>
+   - After completing the configuration, click the <strong>Publish</strong> (发布) button to publish the bot</li>
+</ol>
+<p><img alt="Publish DingTalk Bot" src="assets/Images/dingtalk-publish-bot.png" /></p>
+<hr />
+<h3>Step 2: Enable Enterprise Application Permissions</h3>
+<blockquote>
+<p>⚠️ <strong>Note</strong>: Non-admin users need admin approval to enable permissions</p>
+</blockquote>
+<p>In the application details page, go to "Permission Management" (权限管理) or "API Permissions" (接口权限) section, and enable the following permissions one by one:</p>
+<ul>
+<li><strong>Card.Streaming.Write</strong> - AI Card streaming write permission</li>
+<li><strong>Card.Instance.Write</strong> - AI Card instance write permission</li>
+<li><strong>qyapi_robot_sendmsg</strong> - Robot send message permission</li>
+</ul>
+<p>These permissions are required for the bot to function properly.</p>
+<p><img alt="Permission Configuration" src="assets/Images/dingtalk-permissions.png" /></p>
+<hr />
+<h3>Step 3: Publish Enterprise Application</h3>
+<ol>
+<li>
+<p><strong>Configure Visibility Scope</strong>
+   - In the application details page, find "Visibility Scope" (可见范围) or "Usage Scope" (使用范围) settings
+   - Set visibility to "Only Me" (仅自己) for testing, or select users/departments who need access</p>
+</li>
+<li>
+<p><strong>Enable Robot</strong>
+   - Ensure the robot feature is enabled
+   - Check basic information like robot name and avatar</p>
+</li>
+<li>
+<p><strong>Publish Application</strong>
+   - Click the <strong>Publish</strong> (发布) button
+   - Confirm the publishing information is correct
+   - Wait for the publishing to complete</p>
+</li>
+</ol>
+<p><img alt="Publish Enterprise Application Steps" src="assets/Images/dingtalk-publish-1.png" />
+   <img alt="Publish Enterprise Application Steps" src="assets/Images/dingtalk-publish-2.png" />
+   <img alt="Publish Enterprise Application Steps" src="assets/Images/dingtalk-publish-3.png" />
+   <img alt="Publish Enterprise Application Steps" src="assets/Images/dingtalk-publish-4.png" /></p>
+<blockquote>
+<p>💡 <strong>Tip</strong>: After publishing, the bot can be searched and used by users. For testing purposes, you can set it to "Only Me" first.</p>
+</blockquote>
+<hr />
+<h3>Step 4: Configure AionUi</h3>
+<ol>
+<li><strong>Open AionUi Settings</strong>
+   - Launch AionUi application
+   - Go to <strong>Settings</strong> (设置)
+   - Navigate to <strong>WebUI</strong> (Channel) section
+   - Find the "DingTalk" channel card
+   - Expand the DingTalk configuration</li>
+</ol>
+<p><img alt="AionUi DingTalk Configuration Interface" src="assets/Images/dingtalk_1.png" /></p>
+<ol start="2">
+<li><strong>Enter Credentials</strong>
+   - In the DingTalk configuration form:<ul>
+<li><strong>Client ID</strong>: Paste the AppKey you obtained in Step 1</li>
+<li><strong>Client Secret</strong>: Paste the AppSecret you obtained in Step 1</li>
+<li>Click <strong>"Test &amp; Connect"</strong> to verify the connection</li>
+</ul>
+</li>
+</ol>
+<p><img alt="Enter DingTalk Credentials" src="assets/Images/dingtalk_2.png" /></p>
+<ol start="3">
+<li><strong>Configure Agent and Model</strong>
+   - Select the <strong>Agent</strong> you want to use for DingTalk conversations
+   - Choose the <strong>Model</strong> for the selected agent
+   - These settings determine which AI assistant will respond to DingTalk messages</li>
+</ol>
+<p><img alt="Configure Agent and Model" src="assets/Images/dingtalk_3.png" /></p>
+<hr />
+<h3>Step 5: Authorize Users</h3>
+<p>After successfully connecting, you need to authorize users who can interact with the bot:</p>
+<ol>
+<li>
+<p><strong>Find Your Bot in DingTalk</strong>
+   - Open DingTalk application
+   - Search for your bot by name
+   - Start a conversation with the bot</p>
+</li>
+<li>
+<p><strong>Send a Test Message</strong>
+   - Send any message to the bot (e.g., "Hello")
+   - This will trigger a pairing request</p>
+</li>
+</ol>
+<p><img alt="Send Message in DingTalk" src="assets/Images/dingtalk_4.png" /></p>
+<ol start="3">
+<li><strong>Approve the Pairing Request</strong>
+   - In AionUi, go back to Settings → Channels → DingTalk
+   - You should see a "Pending Pairings" section
+   - Click <strong>"Approve"</strong> to authorize the user
+   - The user will now be able to chat with the AI assistant through DingTalk</li>
+</ol>
+<p><img alt="Approve Pairing Request" src="assets/Images/dingtalk_5.png" /></p>
+<ol start="4">
+<li><strong>Start Chatting</strong>
+   - Once approved, users can send messages to the bot
+   - The AI assistant will respond in real-time using DingTalk's AI Card streaming feature</li>
+</ol>
+<p><img alt="Start Chatting with AI Assistant" src="assets/Images/dingtalk_6.png" /></p>
+<hr />
+<h2>🔧 Troubleshooting</h2>
+<h3>Connection Issues</h3>
+<p><strong>Problem</strong>: Cannot connect to DingTalk API
+- <strong>Solution</strong>: 
+  - Verify your Client ID and Client Secret are correct
+  - Check your internet connection
+  - Ensure the bot application is properly configured on DingTalk Open Platform</p>
+<h3>Authorization Issues</h3>
+<p><strong>Problem</strong>: Users cannot send messages to the bot
+- <strong>Solution</strong>:
+  - Make sure the user has been approved in AionUi settings
+  - Verify the bot is enabled in AionUi
+  - Check that the bot application is published/activated on DingTalk Open Platform</p>
+<h3>Message Not Received</h3>
+<p><strong>Problem</strong>: Bot doesn't respond to messages
+- <strong>Solution</strong>:
+  - Check the connection status in AionUi settings
+  - Verify the agent and model are properly configured
+  - Ensure the bot has the necessary permissions on DingTalk Open Platform (especially the three permissions mentioned in Step 2)
+  - Confirm the bot application has been successfully published (Step 3)</p>
+<hr />
+<h2>📚 Additional Resources</h2>
+<ul>
+<li><a href="https://open.dingtalk.com/document/">DingTalk Open Platform Documentation</a></li>
+<li><a href="Configuration-Guides.html">AionUi Configuration Guides</a></li>
+<li><a href="FAQ.html">AionUi FAQ</a></li>
+</ul>
+<hr />
+<h2>🔗 Quick Links</h2>
+<ul>
+<li><a href="Getting-Started.html">🚀 Getting Started</a></li>
+<li><a href="LLM-Configuration.html">⚙️ LLM Configuration</a></li>
+<li><a href="ACP-Setup.html">🤖 Multi-Agent Mode Setup</a></li>
+<li><a href="WebUI-Configuration-Guide.html">💻 WebUI Configuration</a></li>
+<li><a href="FAQ.html">❓ FAQ</a></li>
+</ul>
+<hr />
+<p><em>Need help? Check the <a href="FAQ.html">FAQ</a> or open an issue on <a href="https://github.com/iOfficeAI/AionUi/issues">GitHub</a>.</em></p>
+  </div>
+</div>
+</body>
+</html>

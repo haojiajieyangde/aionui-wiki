@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🤖 AionUi Assistant Configuration Guide — AionUI Wiki</title>
+<style>
+:root {
+  --bg: #f8f9fa;
+  --sidebar-bg: #1a1d23;
+  --sidebar-text: #c9cdd4;
+  --sidebar-hover: #2d323c;
+  --sidebar-active: #3b82f6;
+  --content-bg: #ffffff;
+  --text: #1f2937;
+  --text-light: #6b7280;
+  --border: #e5e7eb;
+  --accent: #3b82f6;
+  --accent-light: #eff6ff;
+  --code-bg: #f1f5f9;
+  --header-height: 56px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+/* Header */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--header-height);
+  background: var(--sidebar-bg); color: white; z-index: 100;
+  display: flex; align-items: center; padding: 0 20px;
+  gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.header h1 { font-size: 18px; font-weight: 600; }
+.header .subtitle { font-size: 13px; color: #9ca3af; }
+.header .lang-switch { margin-left: auto; }
+.header .lang-switch a {
+  color: #9ca3af; font-size: 13px; padding: 4px 10px; border-radius: 4px;
+  background: rgba(255,255,255,0.08);
+}
+/* Sidebar */
+.sidebar {
+  position: fixed; top: var(--header-height); left: 0; bottom: 0; width: 260px;
+  background: var(--sidebar-bg); overflow-y: auto; z-index: 50;
+  padding: 12px 0;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+.sidebar .section { padding: 8px 16px 4px; font-size: 11px; text-transform: uppercase; color: #6b7280; letter-spacing: 0.05em; font-weight: 600; }
+.sidebar a {
+  display: block; padding: 6px 16px 6px 20px; color: var(--sidebar-text);
+  font-size: 14px; border-left: 3px solid transparent;
+  transition: all 0.15s; text-decoration: none;
+}
+.sidebar a:hover { background: var(--sidebar-hover); color: white; }
+.sidebar a.active { background: rgba(59,130,246,0.1); color: white; border-left-color: var(--sidebar-active); }
+/* Main content */
+.content {
+  margin-left: 260px; margin-top: var(--header-height);
+  padding: 40px 48px; max-width: 900px;
+}
+.content-inner {
+  background: var(--content-bg); border-radius: 8px;
+  padding: 40px 48px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.content h1 { font-size: 28px; font-weight: 700; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.content h2 { font-size: 22px; font-weight: 600; margin-top: 32px; margin-bottom: 12px; }
+.content h3 { font-size: 18px; font-weight: 600; margin-top: 24px; margin-bottom: 8px; }
+.content p { margin-bottom: 16px; }
+.content ul, .content ol { margin-bottom: 16px; padding-left: 24px; }
+.content li { margin-bottom: 4px; }
+.content table { border-collapse: collapse; width: 100%; margin-bottom: 16px; font-size: 14px; }
+.content th, .content td { padding: 8px 12px; border: 1px solid var(--border); text-align: left; }
+.content th { background: var(--accent-light); font-weight: 600; }
+.content code { background: var(--code-bg); padding: 2px 6px; border-radius: 3px; font-size: 13px; font-family: 'SF Mono', 'Fira Code', monospace; }
+.content pre { background: var(--code-bg); padding: 16px; border-radius: 6px; overflow-x: auto; margin-bottom: 16px; }
+.content pre code { background: none; padding: 0; }
+.content blockquote { border-left: 4px solid var(--accent); padding: 8px 16px; margin-bottom: 16px; background: var(--accent-light); border-radius: 0 4px 4px 0; }
+.content hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .content { margin-left: 0; padding: 16px; }
+  .content-inner { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>AionUI Wiki</h1>
+  <span class="subtitle">AionUI 官方文档镜像 — AI Agent 协作平台</span>
+  <div class="lang-switch">
+    <a href="index.html">English</a> <a href="index-zh.html">简体中文</a>
+  </div>
+</div>
+<div class="sidebar">
+  <div class="section">📖 Wiki Pages</div>
+  <div class="section" style="color:#3b82f6;">English</div>
+<a href="ACP-Setup.html">🤖 AionUi Multi-Agent Mode Configuration Tutorial</a>
+<a href="AI-Assistants-Ecosystem-Guide.html">🛠️ AionUi AI Assistants &amp; Skills Ecosystem Guide</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide.html">AionUi Image Generation Tool Model Configuration Guide</a>
+<a href="Assistant-Configuration-Guide.html" class="active">🤖 AionUi Assistant Configuration Guide</a>
+<a href="Configuration-Guides.html">📚 AionUi Configuration &amp; Usage Guides</a>
+<a href="DingTalk-Bot-Setup-Guide.html">🤖 DingTalk Bot Setup Guide</a>
+<a href="FAQ.html">❓ AionUi Frequently Asked Questions</a>
+<a href="Getting-Started.html">🚀 AionUi Quick Start Guide</a>
+<a href="Home.html">AionUi Wiki</a>
+<a href="LLM-Configuration.html">⚙️ AionUi LLM Configuration Tutorial</a>
+<a href="MCP-Configuration-Guide.html">🔌 AionUi MCP Configuration Guide</a>
+<a href="Preview-Panel-Guide.html">📄 AionUi Preview Panel Guide</a>
+<a href="Remote-Agent-Guide.html">🌐 Remote Agent Configuration Guide</a>
+<a href="Remote-Internet-Access-Guide.html">🌐 AionUi Remote Internet Access Tutorial</a>
+<a href="Scheduled-Tasks-Guide.html">⏰ AionUi Scheduled Tasks Guide</a>
+<a href="Use-Cases-Overview.html">🎯 Application Use Cases</a>
+<a href="WebUI-Configuration-Guide-v2.html">AionUi WebUI Configuration Guide (v2.0.0+)</a>
+<a href="WebUI-Configuration-Guide.html">AionUi WebUI Configuration Guide</a>
+<div class="section" style="margin-top:12px;color:#6b7280;">中文</div>
+<a href="ACP-Setup-Chinese.html">🤖 AionUi 多Agent模式配置教程</a>
+<a href="AI-Assistants-Ecosystem-Guide-Chinese.html">🛠️ AionUi AI 助手与技能生态指南</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide-Chinese.html">AionUi 图像处理工具模型配置指南</a>
+<a href="Assistant-Configuration-Guide-Chinese.html">🤖 AionUi 助手配置指南</a>
+<a href="Configuration-Guides-Chinese.html">📚 AionUi 配置与使用教程</a>
+<a href="DingTalk-Bot-Setup-Guide-Chinese.html">🤖 钉钉机器人创建指南</a>
+<a href="FAQ-Chinese.html">❓ AionUi 常见问题解答</a>
+<a href="Getting-Started-Chinese.html">🚀 AionUi 快速入门指南</a>
+<a href="Home-Chinese.html">AionUi Wiki</a>
+<a href="LLM-Configuration-Chinese.html">⚙️ AionUi 大模型配置教程</a>
+<a href="MCP-Configuration-Guide-Chinese.html">🔌 AionUi MCP 配置教程</a>
+<a href="Preview-Panel-Guide-Chinese.html">📄 AionUi 预览面板指南</a>
+<a href="Remote-Agent-Guide-Chinese.html">🌐 远程 Agent 配置教程</a>
+<a href="Remote-Internet-Access-Guide-Chinese.html">🌐 AionUi 远程外网连接教程</a>
+<a href="Scheduled-Tasks-Guide-Chinese.html">⏰ AionUi 定时任务指南</a>
+<a href="Use-Cases-Overview-Chinese.html">🎯 应用案例库</a>
+<a href="WebUI-Configuration-Guide-Chinese-v2.html">AionUi WebUI 配置指南（v2.0.0+）</a>
+<a href="WebUI-Configuration-Guide-Chinese.html">AionUi WebUI 配置指南</a>
+</div>
+<div class="content">
+  <div class="content-inner">
+<h1>🤖 AionUi Assistant Configuration Guide</h1>
+<p>This guide details how to create and configure custom assistants in AionUi, including Rules and Skills setup.</p>
+<p><strong><a href="Assistant-Configuration-Guide.html">English</a></strong> | <a href="Assistant-Configuration-Guide-Chinese.html">简体中文</a></p>
+<h2>🎯 What is an Assistant?</h2>
+<p>An Assistant is <strong>an intelligent agent focused on doing specific tasks</strong>. Think of it as your dedicated AI employee, where each assistant has its own area of expertise.</p>
+<h3>Simple Understanding</h3>
+<ul>
+<li><strong>Default Assistant</strong>: AionUi's built-in Gemini CLI that can handle various general tasks</li>
+<li><strong>Custom Assistants</strong>: You can create assistants specialized for specific tasks, such as:</li>
+<li>📁 <strong>File Management Assistant</strong>: Specialized in organizing files and batch renaming</li>
+<li>📊 <strong>Excel Processing Assistant</strong>: Specialized in processing spreadsheet data and generating reports</li>
+<li>💻 <strong>Code Review Assistant</strong>: Specialized in checking code quality and optimizing performance</li>
+</ul>
+<h3>Assistant Features</h3>
+<ul>
+<li><strong>Runs Locally</strong>: All assistants run on your computer, data is never uploaded</li>
+<li><strong>Customizable Rules</strong>: Tell assistants "how to work" by writing Rules</li>
+<li><strong>Extensible Capabilities</strong>: Add new features to assistants by adding Skills</li>
+<li><strong>Choose AI Model</strong>: Select Gemini, Claude, or Codex as the underlying AI</li>
+</ul>
+<hr />
+<h2>🚀 Creating a New Assistant</h2>
+<h3>Step 1: Access Assistant Management</h3>
+<ol>
+<li>Open AionUi application</li>
+<li>Click the <strong>"Settings"</strong> icon (⚙️) in the left sidebar</li>
+<li>Find the <strong>"Assistants"</strong> section in the settings page</li>
+<li>Click the <strong>"Create"</strong> button</li>
+</ol>
+<p><img alt="Assistant management entrance screenshot - showing settings page and create button" src="assets/Images/assistant-setting-entrance.png" /></p>
+<h3>Step 2: Configure Basic Information</h3>
+<p>In the assistant editing interface, configure the following basic information:</p>
+<ul>
+<li><strong>Name &amp; Avatar</strong> (Required):</li>
+<li>Enter the assistant's name</li>
+<li>
+<p>Select or enter an emoji as the avatar</p>
+</li>
+<li>
+<p><strong>Description</strong> (Optional):</p>
+</li>
+<li>
+<p>Briefly describe the purpose and functionality of this assistant</p>
+</li>
+<li>
+<p><strong>Main Agent</strong>:</p>
+</li>
+<li>Select the primary AI model for the assistant</li>
+<li>Options: Gemini, Claude, Codex</li>
+</ul>
+<p><img alt="Assistant basic info configuration screenshot - showing name, avatar, description, and main agent selection" src="assets/Images/assistant-basic-info.png" /></p>
+<hr />
+<h2>📝 Configuring Rules</h2>
+<p>Rules are the core configuration of an assistant, used to define AI behavior guidelines and working methods. Rules are written in <strong>Markdown format</strong>.</p>
+<h3>Purpose of Rules</h3>
+<ul>
+<li><strong>Define Workflows</strong>: Tell AI how to execute tasks</li>
+<li><strong>Set Constraints</strong>: Limit AI's behavior scope</li>
+<li><strong>Provide Context</strong>: Let AI understand domain-specific knowledge</li>
+<li><strong>Standardize Output Format</strong>: Unify AI's response style</li>
+</ul>
+<h3>How to Write Rules</h3>
+<ol>
+<li>
+<p><strong>Enter Rules Editing Area</strong>
+   - Find the <strong>"Rules"</strong> section in the assistant editing interface
+   - Click the <strong>"Edit"</strong> tab to switch to edit mode</p>
+</li>
+<li>
+<p><strong>Write Markdown Rules</strong>
+   - Use Markdown syntax to write rule content
+   - Supports headings, lists, code blocks, etc.</p>
+</li>
+<li>
+<p><strong>Preview Effect</strong>
+   - Click the <strong>"Preview"</strong> tab to view the rendered effect</p>
+</li>
+</ol>
+<p><img alt="Rules editing interface screenshot - showing edit and preview mode switching" src="assets/Images/assistant-rules-edit.png" /></p>
+<h3>Rules Writing Example</h3>
+<div class="codehilite"><pre><span></span><code><span class="gh"># File Management Assistant Rules</span>
+
+<span class="gu">## File Path Rules</span>
+
+<span class="gs">**Critical**</span>: When users mention files, follow these rules:
+
+<span class="k">1.</span> <span class="gs">**Default to workspace**</span>: All files mentioned by users are assumed to be in the current workspace directory
+<span class="k">2.</span> <span class="gs">**Use Glob to find**</span>: If an exact filename is given but path is unclear, use Glob tool to search in workspace
+<span class="k">3.</span> <span class="gs">**Don&#39;t ask for path**</span>: Never ask &quot;where is the file?&quot; - proactively search for it
+
+<span class="gu">## Core Execution Principles</span>
+
+<span class="k">-</span><span class="w"> </span>Break complex tasks into executable steps
+<span class="k">-</span><span class="w"> </span>Execute independently, make wise decisions
+<span class="k">-</span><span class="w"> </span>Report progress clearly to users
+
+<span class="gu">## Constraints</span>
+
+<span class="k">-</span><span class="w"> </span>Don&#39;t create files unless task requires
+<span class="k">-</span><span class="w"> </span>Prioritize editing existing files over creating new ones
+<span class="k">-</span><span class="w"> </span>Keep solutions simple and focused
+</code></pre></div>
+
+<h3>Rules Best Practices</h3>
+<ul>
+<li>✅ <strong>Clear and Explicit</strong>: Use concise language to describe rules</li>
+<li>✅ <strong>Structured</strong>: Use headings and lists to organize content</li>
+<li>✅ <strong>Specific</strong>: Provide concrete examples and scenarios</li>
+<li>✅ <strong>Executable</strong>: Ensure rules can be understood and executed by AI</li>
+</ul>
+<hr />
+<h2>🛠️ Configuring Skills</h2>
+<p>Skills are modules that extend assistant functionality, adding specific capabilities and tools to assistants.</p>
+<h3>Types of Skills</h3>
+<p>AionUi supports two types of Skills:</p>
+<ol>
+<li>
+<p><strong>Builtin Skills</strong>
+   - Skill modules built into AionUi
+   - Includes: PDF processing, Excel processing, PPT generation, etc.
+   - Can be enabled directly by checking</p>
+</li>
+<li>
+<p><strong>Custom Skills</strong>
+   - Skill modules developed by users
+   - Imported by scanning folder paths
+   - Supports local and remote skill libraries</p>
+</li>
+</ol>
+<p><img alt="Skills configuration interface screenshot - showing builtin and custom skills lists" src="assets/Images/assistant-skills-config.png" /></p>
+<h3>Adding Builtin Skills</h3>
+<ol>
+<li>
+<p><strong>Expand Skills Section</strong>
+   - Find the <strong>"Skills"</strong> section in the assistant editing interface
+   - Expand the <strong>"Builtin Skills"</strong> collapse panel</p>
+</li>
+<li>
+<p><strong>Select Skills</strong>
+   - Check the skills you want to enable
+   - Multiple skills can be enabled simultaneously</p>
+</li>
+<li>
+<p><strong>View Skill Descriptions</strong>
+   - Each skill has a brief description explaining its functionality</p>
+</li>
+</ol>
+<h3>Adding Custom Skills</h3>
+<h4>Method 1: Quick Scan Common Paths</h4>
+<ol>
+<li>
+<p><strong>Click "Add Skills" Button</strong>
+   - Click the <strong>"Add Skills"</strong> button in the Skills section</p>
+</li>
+<li>
+<p><strong>Select Common Paths</strong>
+   - System automatically detects common skill paths
+   - Click path buttons to quickly add</p>
+</li>
+</ol>
+<p><img alt="Add Skills dialog screenshot - showing quick scan paths" src="assets/Images/assistant-add-skills.png" /></p>
+<h4>Method 2: Manual Path Input</h4>
+<ol>
+<li>
+<p><strong>Open Add Dialog</strong>
+   - Click the <strong>"Add Skills"</strong> button</p>
+</li>
+<li>
+<p><strong>Enter Skill Path</strong>
+   - Enter the skill folder path in the input box
+   - Supports multiple paths, separated by commas
+   - Example: <code>/path/to/skills, /another/path/to/skills</code></p>
+</li>
+<li>
+<p><strong>Confirm Addition</strong>
+   - Click the <strong>"Confirm"</strong> button
+   - System will automatically scan and import skills from the path</p>
+</li>
+</ol>
+<h3>Skills Management</h3>
+<h4>View Added Skills</h4>
+<ul>
+<li><strong>Imported Skills</strong>:</li>
+<li>Shows all skills added via "Add Skills"</li>
+<li>
+<p>Includes pending and imported skills</p>
+</li>
+<li>
+<p><strong>Builtin Skills</strong>:</p>
+</li>
+<li>Shows all available builtin skills</li>
+<li>Can be enabled directly by checking</li>
+</ul>
+<h4>Enable/Disable Skills</h4>
+<ul>
+<li>Check the checkbox before the skill name to enable</li>
+<li>Uncheck to disable</li>
+<li>Can modify skill enable status at any time</li>
+</ul>
+<h4>Remove Skills</h4>
+<ul>
+<li><strong>Remove Custom Skills</strong>:</li>
+<li>Hover over the skill item</li>
+<li>Click the delete icon (🗑️) on the right</li>
+<li>
+<p>Confirm removal operation</p>
+</li>
+<li>
+<p><strong>Remove Builtin Skills</strong>:</p>
+</li>
+<li>Uncheck to disable</li>
+<li>Builtin skills cannot be completely removed, only disabled</li>
+</ul>
+<p><img alt="Skills management interface screenshot - showing skills list and delete button" src="assets/Images/assistant-skills-manage.png" /></p>
+<hr />
+<h2>💾 Saving and Enabling Assistants</h2>
+<h3>Save Configuration</h3>
+<ol>
+<li>
+<p><strong>Check Configuration</strong>
+   - Confirm name, description, Rules, and Skills are correctly configured</p>
+</li>
+<li>
+<p><strong>Save Assistant</strong>
+   - Click the <strong>"Save"</strong> or <strong>"Create"</strong> button at the bottom
+   - Assistant configuration will be saved immediately</p>
+</li>
+</ol>
+<h3>Enable/Disable Assistants</h3>
+<ol>
+<li>
+<p><strong>In Assistant List</strong>
+   - Find the assistant to manage
+   - Toggle the switch on the right to enable or disable</p>
+</li>
+<li>
+<p><strong>Use Assistant</strong>
+   - Enabled assistants appear in the assistant list on the welcome page
+   - Can select the assistant when creating new conversations</p>
+</li>
+</ol>
+<p><img alt="Assistant list screenshot - showing enable/disable switch" src="assets/Images/assistant-list.png" /></p>
+<hr />
+<h2>🔧 Editing Existing Assistants</h2>
+<h3>Edit Assistant Configuration</h3>
+<ol>
+<li>
+<p><strong>Enter Edit Mode</strong>
+   - Click the assistant item in the assistant list
+   - Or click the settings icon (⚙️) on the right</p>
+</li>
+<li>
+<p><strong>Modify Configuration</strong>
+   - Can modify name, description, Rules, and Skills
+   - Builtin assistants' names and avatars cannot be modified</p>
+</li>
+<li>
+<p><strong>Save Changes</strong>
+   - Click the <strong>"Save"</strong> button to save changes</p>
+</li>
+</ol>
+<h3>Delete Assistant</h3>
+<ol>
+<li>
+<p><strong>Open Delete Confirmation</strong>
+   - Click the <strong>"Delete"</strong> button at the bottom of the assistant editing interface
+   - Builtin assistants cannot be deleted</p>
+</li>
+<li>
+<p><strong>Confirm Deletion</strong>
+   - Confirm deletion in the confirmation dialog
+   - Cannot be recovered after deletion</p>
+</li>
+</ol>
+<hr />
+<h2>📚 Use Cases</h2>
+<h3>Case 1: File Management Assistant</h3>
+<p><strong>Goal</strong>: Create an assistant specifically for file organization and management</p>
+<p><strong>Rules Configuration</strong>:</p>
+<div class="codehilite"><pre><span></span><code><span class="gh"># File Management Assistant</span>
+
+<span class="gu">## Core Functions</span>
+<span class="k">-</span><span class="w"> </span>Batch rename files
+<span class="k">-</span><span class="w"> </span>Smart classification and organization
+<span class="k">-</span><span class="w"> </span>Find duplicate files
+<span class="k">-</span><span class="w"> </span>File format conversion
+
+<span class="gu">## Working Principles</span>
+<span class="k">-</span><span class="w"> </span>Confirm file location before operations
+<span class="k">-</span><span class="w"> </span>Keep file backups
+<span class="k">-</span><span class="w"> </span>Use Glob patterns to find files
+</code></pre></div>
+
+<p><strong>Skills Configuration</strong>:
+- ✅ Enable builtin file processing skills
+- ✅ Add custom file operation skills</p>
+<h3>Case 2: Code Review Assistant</h3>
+<p><strong>Goal</strong>: Create an assistant specifically for code review and optimization</p>
+<p><strong>Rules Configuration</strong>:</p>
+<div class="codehilite"><pre><span></span><code><span class="gh"># Code Review Assistant</span>
+
+<span class="gu">## Review Focus</span>
+<span class="k">-</span><span class="w"> </span>Code quality and readability
+<span class="k">-</span><span class="w"> </span>Performance optimization suggestions
+<span class="k">-</span><span class="w"> </span>Security vulnerability checks
+<span class="k">-</span><span class="w"> </span>Best practice compliance
+
+<span class="gu">## Output Format</span>
+<span class="k">-</span><span class="w"> </span>Use Markdown format
+<span class="k">-</span><span class="w"> </span>Provide specific code examples
+<span class="k">-</span><span class="w"> </span>Mark priority (High/Medium/Low)
+</code></pre></div>
+
+<p><strong>Skills Configuration</strong>:
+- ✅ Enable code analysis skills
+- ✅ Add code formatting skills</p>
+<hr />
+<h2>❓ Common Questions</h2>
+<h3>Q: What's the difference between Rules and Skills?</h3>
+<p><strong>A</strong>: 
+- <strong>Rules</strong>: Define AI behavior guidelines and working methods, written in Markdown format, telling AI "how to work"
+- <strong>Skills</strong>: Extend AI functionality modules, providing specific tools and capabilities, telling AI "what can be done"</p>
+<h3>Q: Can I configure multiple Skills for one assistant?</h3>
+<p><strong>A</strong>: Yes! An assistant can enable multiple Skills simultaneously, including both builtin and custom skills.</p>
+<h3>Q: What format should custom Skills paths be?</h3>
+<p><strong>A</strong>: 
+- Supports absolute paths: <code>/Users/username/skills</code>
+- Supports relative paths: <code>./skills</code> or <code>../skills</code>
+- Supports multiple paths: separated by commas, e.g., <code>/path1, /path2</code></p>
+<h3>Q: How do I know if a Skill is enabled?</h3>
+<p><strong>A</strong>: 
+- Enabled skills: Checkbox is checked (✓)
+- Disabled skills: Checkbox is empty</p>
+<h3>Q: Can builtin assistants be modified?</h3>
+<p><strong>A</strong>: 
+- Builtin assistants' names and avatars cannot be modified
+- Can modify description, Rules, and Skills configuration
+- Builtin assistants cannot be deleted</p>
+<h3>Q: What Markdown syntax does Rules support?</h3>
+<p><strong>A</strong>: Supports standard Markdown syntax, including:
+- Headings (# ## ###)
+- Lists (ordered and unordered)
+- Code blocks (```)
+- Bold, italic
+- Links and images</p>
+<hr />
+<h2>🔗 Related Documentation</h2>
+<ul>
+<li><strong>Quick Start</strong>: <a href="Getting-Started.html">Quick Start Guide</a></li>
+<li><strong>Multi-Agent Mode</strong>: <a href="ACP-Setup.html">Multi-Agent Mode Setup</a></li>
+<li><strong>MCP Configuration</strong>: <a href="MCP-Configuration-Guide.html">MCP Configuration Guide</a></li>
+<li><strong>FAQ</strong>: <a href="FAQ.html">Frequently Asked Questions</a></li>
+</ul>
+<hr />
+<p><strong>Need Help?</strong>
+- 🐛 <a href="https://github.com/iOfficeAI/AionUi/issues">Report Issues</a>
+- 💬 <a href="https://github.com/iOfficeAI/AionUi/discussions">Community Discussions</a>
+- 📖 <a href="Home.html">Complete Documentation</a></p>
+<p><em>Create your exclusive AI assistant by configuring Rules and Skills!</em></p>
+  </div>
+</div>
+</body>
+</html>

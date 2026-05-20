@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⏰ AionUi 定时任务指南 — AionUI Wiki</title>
+<style>
+:root {
+  --bg: #f8f9fa;
+  --sidebar-bg: #1a1d23;
+  --sidebar-text: #c9cdd4;
+  --sidebar-hover: #2d323c;
+  --sidebar-active: #3b82f6;
+  --content-bg: #ffffff;
+  --text: #1f2937;
+  --text-light: #6b7280;
+  --border: #e5e7eb;
+  --accent: #3b82f6;
+  --accent-light: #eff6ff;
+  --code-bg: #f1f5f9;
+  --header-height: 56px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+/* Header */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--header-height);
+  background: var(--sidebar-bg); color: white; z-index: 100;
+  display: flex; align-items: center; padding: 0 20px;
+  gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.header h1 { font-size: 18px; font-weight: 600; }
+.header .subtitle { font-size: 13px; color: #9ca3af; }
+.header .lang-switch { margin-left: auto; }
+.header .lang-switch a {
+  color: #9ca3af; font-size: 13px; padding: 4px 10px; border-radius: 4px;
+  background: rgba(255,255,255,0.08);
+}
+/* Sidebar */
+.sidebar {
+  position: fixed; top: var(--header-height); left: 0; bottom: 0; width: 260px;
+  background: var(--sidebar-bg); overflow-y: auto; z-index: 50;
+  padding: 12px 0;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+.sidebar .section { padding: 8px 16px 4px; font-size: 11px; text-transform: uppercase; color: #6b7280; letter-spacing: 0.05em; font-weight: 600; }
+.sidebar a {
+  display: block; padding: 6px 16px 6px 20px; color: var(--sidebar-text);
+  font-size: 14px; border-left: 3px solid transparent;
+  transition: all 0.15s; text-decoration: none;
+}
+.sidebar a:hover { background: var(--sidebar-hover); color: white; }
+.sidebar a.active { background: rgba(59,130,246,0.1); color: white; border-left-color: var(--sidebar-active); }
+/* Main content */
+.content {
+  margin-left: 260px; margin-top: var(--header-height);
+  padding: 40px 48px; max-width: 900px;
+}
+.content-inner {
+  background: var(--content-bg); border-radius: 8px;
+  padding: 40px 48px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.content h1 { font-size: 28px; font-weight: 700; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.content h2 { font-size: 22px; font-weight: 600; margin-top: 32px; margin-bottom: 12px; }
+.content h3 { font-size: 18px; font-weight: 600; margin-top: 24px; margin-bottom: 8px; }
+.content p { margin-bottom: 16px; }
+.content ul, .content ol { margin-bottom: 16px; padding-left: 24px; }
+.content li { margin-bottom: 4px; }
+.content table { border-collapse: collapse; width: 100%; margin-bottom: 16px; font-size: 14px; }
+.content th, .content td { padding: 8px 12px; border: 1px solid var(--border); text-align: left; }
+.content th { background: var(--accent-light); font-weight: 600; }
+.content code { background: var(--code-bg); padding: 2px 6px; border-radius: 3px; font-size: 13px; font-family: 'SF Mono', 'Fira Code', monospace; }
+.content pre { background: var(--code-bg); padding: 16px; border-radius: 6px; overflow-x: auto; margin-bottom: 16px; }
+.content pre code { background: none; padding: 0; }
+.content blockquote { border-left: 4px solid var(--accent); padding: 8px 16px; margin-bottom: 16px; background: var(--accent-light); border-radius: 0 4px 4px 0; }
+.content hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .content { margin-left: 0; padding: 16px; }
+  .content-inner { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>AionUI Wiki</h1>
+  <span class="subtitle">AionUI 官方文档镜像 — AI Agent 协作平台</span>
+  <div class="lang-switch">
+    <a href="index.html">English</a> <a href="index-zh.html">简体中文</a>
+  </div>
+</div>
+<div class="sidebar">
+  <div class="section">📖 Wiki Pages</div>
+  <div class="section" style="color:#3b82f6;">中文</div>
+<a href="ACP-Setup-Chinese.html">🤖 AionUi 多Agent模式配置教程</a>
+<a href="AI-Assistants-Ecosystem-Guide-Chinese.html">🛠️ AionUi AI 助手与技能生态指南</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide-Chinese.html">AionUi 图像处理工具模型配置指南</a>
+<a href="Assistant-Configuration-Guide-Chinese.html">🤖 AionUi 助手配置指南</a>
+<a href="Configuration-Guides-Chinese.html">📚 AionUi 配置与使用教程</a>
+<a href="DingTalk-Bot-Setup-Guide-Chinese.html">🤖 钉钉机器人创建指南</a>
+<a href="FAQ-Chinese.html">❓ AionUi 常见问题解答</a>
+<a href="Getting-Started-Chinese.html">🚀 AionUi 快速入门指南</a>
+<a href="Home-Chinese.html">AionUi Wiki</a>
+<a href="LLM-Configuration-Chinese.html">⚙️ AionUi 大模型配置教程</a>
+<a href="MCP-Configuration-Guide-Chinese.html">🔌 AionUi MCP 配置教程</a>
+<a href="Preview-Panel-Guide-Chinese.html">📄 AionUi 预览面板指南</a>
+<a href="Remote-Agent-Guide-Chinese.html">🌐 远程 Agent 配置教程</a>
+<a href="Remote-Internet-Access-Guide-Chinese.html">🌐 AionUi 远程外网连接教程</a>
+<a href="Scheduled-Tasks-Guide-Chinese.html" class="active">⏰ AionUi 定时任务指南</a>
+<a href="Use-Cases-Overview-Chinese.html">🎯 应用案例库</a>
+<a href="WebUI-Configuration-Guide-Chinese-v2.html">AionUi WebUI 配置指南（v2.0.0+）</a>
+<a href="WebUI-Configuration-Guide-Chinese.html">AionUi WebUI 配置指南</a>
+<div class="section" style="margin-top:12px;color:#6b7280;">English</div>
+<a href="ACP-Setup.html">🤖 AionUi Multi-Agent Mode Configuration Tutorial</a>
+<a href="AI-Assistants-Ecosystem-Guide.html">🛠️ AionUi AI Assistants &amp; Skills Ecosystem Guide</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide.html">AionUi Image Generation Tool Model Configuration Guide</a>
+<a href="Assistant-Configuration-Guide.html">🤖 AionUi Assistant Configuration Guide</a>
+<a href="Configuration-Guides.html">📚 AionUi Configuration &amp; Usage Guides</a>
+<a href="DingTalk-Bot-Setup-Guide.html">🤖 DingTalk Bot Setup Guide</a>
+<a href="FAQ.html">❓ AionUi Frequently Asked Questions</a>
+<a href="Getting-Started.html">🚀 AionUi Quick Start Guide</a>
+<a href="Home.html">AionUi Wiki</a>
+<a href="LLM-Configuration.html">⚙️ AionUi LLM Configuration Tutorial</a>
+<a href="MCP-Configuration-Guide.html">🔌 AionUi MCP Configuration Guide</a>
+<a href="Preview-Panel-Guide.html">📄 AionUi Preview Panel Guide</a>
+<a href="Remote-Agent-Guide.html">🌐 Remote Agent Configuration Guide</a>
+<a href="Remote-Internet-Access-Guide.html">🌐 AionUi Remote Internet Access Tutorial</a>
+<a href="Scheduled-Tasks-Guide.html">⏰ AionUi Scheduled Tasks Guide</a>
+<a href="Use-Cases-Overview.html">🎯 Application Use Cases</a>
+<a href="WebUI-Configuration-Guide-v2.html">AionUi WebUI Configuration Guide (v2.0.0+)</a>
+<a href="WebUI-Configuration-Guide.html">AionUi WebUI Configuration Guide</a>
+</div>
+<div class="content">
+  <div class="content-inner">
+<h1>⏰ AionUi 定时任务指南</h1>
+<p>本指南介绍如何使用 AionUi 的定时任务功能，实现工作自动化，真正达到 7×24 小时无人值守运行。</p>
+<p><strong><a href="Scheduled-Tasks-Guide.html">English</a></strong> | <strong><a href="Scheduled-Tasks-Guide-Chinese.html">简体中文</a></strong></p>
+<h2>🎯 什么是定时任务？</h2>
+<p>定时任务允许您设置在指定时间自动执行的操作。配置完成后，AI 助手将按照您设定的时间自动执行，真正实现 7×24 小时无人值守运行。</p>
+<h3>核心特性</h3>
+<ul>
+<li><strong>自然语言设置</strong> - 用自然语言告诉 AI 要做什么，就像平时聊天一样</li>
+<li><strong>灵活调度</strong> - 支持 cron 表达式，可实现复杂的调度规则（每天、每周、每月、自定义间隔）</li>
+<li><strong>便捷管理</strong> - 创建、修改、开启/关闭、删除，随时查看和调整定时任务</li>
+<li><strong>会话绑定</strong> - 每个定时任务绑定到特定会话，保持上下文和历史记录</li>
+<li><strong>自动执行</strong> - 任务在设定时间自动运行，将消息发送到对应会话</li>
+</ul>
+<hr />
+<h2>🚀 快速开始</h2>
+<h3>第一步：创建会话</h3>
+<ol>
+<li>打开 AionUi 应用</li>
+<li>创建新会话或使用现有会话</li>
+<li>确保会话已关联工作目录（可选但推荐）</li>
+</ol>
+<h3>第二步：请求创建定时任务</h3>
+<p>只需用自然语言告诉 AI 助手您想要定时执行的内容：</p>
+<p><strong>示例 1：每日提醒</strong></p>
+<div class="codehilite"><pre><span></span><code>请每天上午 9 点提醒我查看邮件
+</code></pre></div>
+
+<p><strong>示例 2：每周报告</strong></p>
+<div class="codehilite"><pre><span></span><code>创建一个任务，每周一上午 8 点生成周报
+</code></pre></div>
+
+<p><strong>示例 3：定期数据收集</strong></p>
+<div class="codehilite"><pre><span></span><code>设置一个每 30 分钟收集一次数据的任务
+</code></pre></div>
+
+<h3>第三步：确认任务</h3>
+<p>AI 将会：
+1. 查询会话中现有的任务
+2. 如果已有任务，询问是否要替换
+3. 创建定时任务并生成相应的 cron 表达式
+4. 确认任务详情</p>
+<hr />
+<h2>📋 工作原理</h2>
+<h3>任务创建流程</h3>
+<p>当您请求创建定时任务时，AI 助手会遵循以下流程：</p>
+<ol>
+<li><strong>查询现有任务</strong> - 检查会话中是否已有定时任务</li>
+<li><strong>请求确认</strong> - 如果已有任务，询问是否要替换或保留</li>
+<li><strong>创建任务</strong> - 生成 cron 表达式并创建任务</li>
+<li><strong>确认详情</strong> - 显示任务名称、调度时间和消息内容</li>
+</ol>
+<h3>重要规则</h3>
+<ul>
+<li><strong>每个会话一个任务</strong> - 每个会话只能有一个定时任务</li>
+<li><strong>会话绑定</strong> - 任务绑定到特定会话，保持上下文</li>
+<li><strong>自动执行</strong> - 触发时，任务会向绑定的会话发送消息</li>
+<li><strong>上下文保持</strong> - 会话保持完整的历史记录和上下文</li>
+</ul>
+<hr />
+<h2>⏰ Cron 表达式指南</h2>
+<h3>基本格式</h3>
+<p>Cron 表达式使用以下格式：</p>
+<div class="codehilite"><pre><span></span><code>┌───────────── 分钟 (0-59)
+│ ┌───────────── 小时 (0-23)
+│ │ ┌───────────── 日期 (1-31)
+│ │ │ ┌───────────── 月份 (1-12)
+│ │ │ │ ┌───────────── 星期 (0-6, 周日-周六)
+│ │ │ │ │
+<span class="gs">* *</span> * <span class="gs">* *</span>
+</code></pre></div>
+
+<h3>常用示例</h3>
+<table>
+<thead>
+<tr>
+<th>表达式</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0 9 * * *</code></td>
+<td>每天上午 9 点</td>
+</tr>
+<tr>
+<td><code>0 9 * * MON</code></td>
+<td>每周一上午 9 点</td>
+</tr>
+<tr>
+<td><code>0 9 * * MON-FRI</code></td>
+<td>工作日上午 9 点</td>
+</tr>
+<tr>
+<td><code>*/30 * * * *</code></td>
+<td>每 30 分钟</td>
+</tr>
+<tr>
+<td><code>0 */2 * * *</code></td>
+<td>每 2 小时</td>
+</tr>
+<tr>
+<td><code>0 0 1 * *</code></td>
+<td>每月 1 号午夜</td>
+</tr>
+<tr>
+<td><code>0 18 * * FRI</code></td>
+<td>每周五下午 6 点</td>
+</tr>
+<tr>
+<td><code>0 9,18 * * *</code></td>
+<td>每天上午 9 点和下午 6 点</td>
+</tr>
+</tbody>
+</table>
+<h3>特殊字符</h3>
+<ul>
+<li><code>*</code> - 任意值（匹配所有）</li>
+<li><code>,</code> - 列表分隔符（例如 <code>1,3,5</code> 表示特定值）</li>
+<li><code>-</code> - 范围（例如 <code>MON-FRI</code> 表示工作日）</li>
+<li><code>/</code> - 步长（例如 <code>*/15</code> 表示每 15 分钟）</li>
+</ul>
+<h3>自然语言示例</h3>
+<p>您不需要了解 cron 语法！只需描述您想要的内容：</p>
+<table>
+<thead>
+<tr>
+<th>您说的话</th>
+<th>生成的 Cron 表达式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"每天上午 9 点"</td>
+<td><code>0 9 * * *</code></td>
+</tr>
+<tr>
+<td>"每周一上午 9 点"</td>
+<td><code>0 9 * * MON</code></td>
+</tr>
+<tr>
+<td>"工作日上午 9 点"</td>
+<td><code>0 9 * * MON-FRI</code></td>
+</tr>
+<tr>
+<td>"每 30 分钟"</td>
+<td><code>*/30 * * * *</code></td>
+</tr>
+<tr>
+<td>"每 2 小时"</td>
+<td><code>0 */2 * * *</code></td>
+</tr>
+<tr>
+<td>"每月 1 号午夜"</td>
+<td><code>0 0 1 * *</code></td>
+</tr>
+<tr>
+<td>"每周五下午 6 点"</td>
+<td><code>0 18 * * FRI</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>💡 使用场景</h2>
+<h3>1. 定时数据汇总</h3>
+<p><strong>场景</strong>：定期收集和汇总数据</p>
+<p><strong>示例</strong>：</p>
+<div class="codehilite"><pre><span></span><code>创建一个任务，每天下午 6 点汇总今天的销售数据
+</code></pre></div>
+
+<p><strong>Cron</strong>：<code>0 18 * * *</code></p>
+<h3>2. 定期报告生成</h3>
+<p><strong>场景</strong>：按计划生成报告</p>
+<p><strong>示例</strong>：</p>
+<div class="codehilite"><pre><span></span><code>每周一上午 8 点生成周报
+</code></pre></div>
+
+<p><strong>Cron</strong>：<code>0 8 * * MON</code></p>
+<h3>3. 自动文件整理</h3>
+<p><strong>场景</strong>：自动整理文件</p>
+<p><strong>示例</strong>：</p>
+<div class="codehilite"><pre><span></span><code>每天午夜整理下载文件夹
+</code></pre></div>
+
+<p><strong>Cron</strong>：<code>0 0 * * *</code></p>
+<h3>4. 定时提醒</h3>
+<p><strong>场景</strong>：获取重要任务提醒</p>
+<p><strong>示例</strong>：</p>
+<div class="codehilite"><pre><span></span><code>每个工作日上午 9 点提醒我查看任务
+</code></pre></div>
+
+<p><strong>Cron</strong>：<code>0 9 * * MON-FRI</code></p>
+<h3>5. 定期数据备份</h3>
+<p><strong>场景</strong>：定期备份重要数据</p>
+<p><strong>示例</strong>：</p>
+<div class="codehilite"><pre><span></span><code>每周日凌晨 2 点备份我的项目文件
+</code></pre></div>
+
+<p><strong>Cron</strong>：<code>0 2 * * SUN</code></p>
+<hr />
+<h2>🔧 管理定时任务</h2>
+<h3>查看当前任务</h3>
+<p>只需询问 AI：</p>
+<div class="codehilite"><pre><span></span><code>我有哪些定时任务？
+</code></pre></div>
+
+<p>或</p>
+<div class="codehilite"><pre><span></span><code>显示我的定时任务
+</code></pre></div>
+
+<h3>修改任务</h3>
+<p>要修改现有任务：</p>
+<ol>
+<li>让 AI 删除当前任务</li>
+<li>创建具有更新调度时间的新任务</li>
+</ol>
+<p><strong>示例</strong>：</p>
+<div class="codehilite"><pre><span></span><code>我想把每日提醒从上午 9 点改为 10 点
+</code></pre></div>
+
+<p>AI 将会：
+1. 查询现有任务
+2. 询问是否要替换
+3. 创建具有更新调度时间的新任务</p>
+<h3>启用/禁用任务</h3>
+<p>任务可以通过会话界面启用或禁用。禁用时，任务不会执行，但仍保留在会话中。</p>
+<h3>删除任务</h3>
+<p>让 AI 删除任务：</p>
+<div class="codehilite"><pre><span></span><code>删除我的定时任务
+</code></pre></div>
+
+<p>或</p>
+<div class="codehilite"><pre><span></span><code>移除定时提醒
+</code></pre></div>
+
+<hr />
+<h2>⚠️ 重要提示</h2>
+<h3>任务限制</h3>
+<ul>
+<li><strong>每个会话一个任务</strong> - 每个会话只能有一个定时任务</li>
+<li><strong>需要会话</strong> - 任务必须绑定到会话</li>
+<li><strong>上下文保持</strong> - 任务在会话的上下文中执行</li>
+</ul>
+<h3>最佳实践</h3>
+<ol>
+<li><strong>使用描述性名称</strong> - 为任务提供清晰、描述性的名称</li>
+<li><strong>先测试</strong> - 在设置长期调度之前，先用短间隔测试任务</li>
+<li><strong>监控执行</strong> - 检查会话以查看任务执行结果</li>
+<li><strong>保持上下文</strong> - 在会话中保持相关上下文，以便更好地执行任务</li>
+</ol>
+<h3>故障排除</h3>
+<p><strong>任务未执行？</strong>
+- 检查任务是否已启用
+- 验证 cron 表达式是否正确
+- 确保 AionUi 正在运行
+- 检查会话中的错误消息</p>
+<p><strong>想更改调度时间？</strong>
+- 删除现有任务
+- 创建具有更新调度时间的新任务</p>
+<p><strong>任务执行过于频繁？</strong>
+- 检查您的 cron 表达式
+- 确保间隔适合您的需求</p>
+<hr />
+<h2>🔗 相关资源</h2>
+<ul>
+<li><a href="Assistant-Configuration-Guide-Chinese.html">🤖 助手配置指南</a> - 了解助手和技能</li>
+<li><a href="File-Management-Chinese.html">📁 文件管理</a> - 文件整理使用案例</li>
+<li><a href="FAQ-Chinese.html">❓ 常见问题</a> - 常见问题和故障排除</li>
+</ul>
+<hr />
+<p><strong>需要帮助？</strong>
+- 🐛 <a href="https://github.com/iOfficeAI/AionUi/issues">报告问题</a>
+- 💬 <a href="https://github.com/iOfficeAI/AionUi/discussions">社区讨论</a>
+- 📖 <a href="Home-Chinese.html">完整文档</a></p>
+<p><em>自动化您的工作，让 AionUi 为您处理重复性任务！</em> ⏰</p>
+  </div>
+</div>
+</body>
+</html>

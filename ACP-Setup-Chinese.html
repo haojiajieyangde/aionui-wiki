@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🤖 AionUi 多Agent模式配置教程 — AionUI Wiki</title>
+<style>
+:root {
+  --bg: #f8f9fa;
+  --sidebar-bg: #1a1d23;
+  --sidebar-text: #c9cdd4;
+  --sidebar-hover: #2d323c;
+  --sidebar-active: #3b82f6;
+  --content-bg: #ffffff;
+  --text: #1f2937;
+  --text-light: #6b7280;
+  --border: #e5e7eb;
+  --accent: #3b82f6;
+  --accent-light: #eff6ff;
+  --code-bg: #f1f5f9;
+  --header-height: 56px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+/* Header */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--header-height);
+  background: var(--sidebar-bg); color: white; z-index: 100;
+  display: flex; align-items: center; padding: 0 20px;
+  gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.header h1 { font-size: 18px; font-weight: 600; }
+.header .subtitle { font-size: 13px; color: #9ca3af; }
+.header .lang-switch { margin-left: auto; }
+.header .lang-switch a {
+  color: #9ca3af; font-size: 13px; padding: 4px 10px; border-radius: 4px;
+  background: rgba(255,255,255,0.08);
+}
+/* Sidebar */
+.sidebar {
+  position: fixed; top: var(--header-height); left: 0; bottom: 0; width: 260px;
+  background: var(--sidebar-bg); overflow-y: auto; z-index: 50;
+  padding: 12px 0;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+.sidebar .section { padding: 8px 16px 4px; font-size: 11px; text-transform: uppercase; color: #6b7280; letter-spacing: 0.05em; font-weight: 600; }
+.sidebar a {
+  display: block; padding: 6px 16px 6px 20px; color: var(--sidebar-text);
+  font-size: 14px; border-left: 3px solid transparent;
+  transition: all 0.15s; text-decoration: none;
+}
+.sidebar a:hover { background: var(--sidebar-hover); color: white; }
+.sidebar a.active { background: rgba(59,130,246,0.1); color: white; border-left-color: var(--sidebar-active); }
+/* Main content */
+.content {
+  margin-left: 260px; margin-top: var(--header-height);
+  padding: 40px 48px; max-width: 900px;
+}
+.content-inner {
+  background: var(--content-bg); border-radius: 8px;
+  padding: 40px 48px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.content h1 { font-size: 28px; font-weight: 700; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.content h2 { font-size: 22px; font-weight: 600; margin-top: 32px; margin-bottom: 12px; }
+.content h3 { font-size: 18px; font-weight: 600; margin-top: 24px; margin-bottom: 8px; }
+.content p { margin-bottom: 16px; }
+.content ul, .content ol { margin-bottom: 16px; padding-left: 24px; }
+.content li { margin-bottom: 4px; }
+.content table { border-collapse: collapse; width: 100%; margin-bottom: 16px; font-size: 14px; }
+.content th, .content td { padding: 8px 12px; border: 1px solid var(--border); text-align: left; }
+.content th { background: var(--accent-light); font-weight: 600; }
+.content code { background: var(--code-bg); padding: 2px 6px; border-radius: 3px; font-size: 13px; font-family: 'SF Mono', 'Fira Code', monospace; }
+.content pre { background: var(--code-bg); padding: 16px; border-radius: 6px; overflow-x: auto; margin-bottom: 16px; }
+.content pre code { background: none; padding: 0; }
+.content blockquote { border-left: 4px solid var(--accent); padding: 8px 16px; margin-bottom: 16px; background: var(--accent-light); border-radius: 0 4px 4px 0; }
+.content hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .content { margin-left: 0; padding: 16px; }
+  .content-inner { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>AionUI Wiki</h1>
+  <span class="subtitle">AionUI 官方文档镜像 — AI Agent 协作平台</span>
+  <div class="lang-switch">
+    <a href="index.html">English</a> <a href="index-zh.html">简体中文</a>
+  </div>
+</div>
+<div class="sidebar">
+  <div class="section">📖 Wiki Pages</div>
+  <div class="section" style="color:#3b82f6;">中文</div>
+<a href="ACP-Setup-Chinese.html" class="active">🤖 AionUi 多Agent模式配置教程</a>
+<a href="AI-Assistants-Ecosystem-Guide-Chinese.html">🛠️ AionUi AI 助手与技能生态指南</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide-Chinese.html">AionUi 图像处理工具模型配置指南</a>
+<a href="Assistant-Configuration-Guide-Chinese.html">🤖 AionUi 助手配置指南</a>
+<a href="Configuration-Guides-Chinese.html">📚 AionUi 配置与使用教程</a>
+<a href="DingTalk-Bot-Setup-Guide-Chinese.html">🤖 钉钉机器人创建指南</a>
+<a href="FAQ-Chinese.html">❓ AionUi 常见问题解答</a>
+<a href="Getting-Started-Chinese.html">🚀 AionUi 快速入门指南</a>
+<a href="Home-Chinese.html">AionUi Wiki</a>
+<a href="LLM-Configuration-Chinese.html">⚙️ AionUi 大模型配置教程</a>
+<a href="MCP-Configuration-Guide-Chinese.html">🔌 AionUi MCP 配置教程</a>
+<a href="Preview-Panel-Guide-Chinese.html">📄 AionUi 预览面板指南</a>
+<a href="Remote-Agent-Guide-Chinese.html">🌐 远程 Agent 配置教程</a>
+<a href="Remote-Internet-Access-Guide-Chinese.html">🌐 AionUi 远程外网连接教程</a>
+<a href="Scheduled-Tasks-Guide-Chinese.html">⏰ AionUi 定时任务指南</a>
+<a href="Use-Cases-Overview-Chinese.html">🎯 应用案例库</a>
+<a href="WebUI-Configuration-Guide-Chinese-v2.html">AionUi WebUI 配置指南（v2.0.0+）</a>
+<a href="WebUI-Configuration-Guide-Chinese.html">AionUi WebUI 配置指南</a>
+<div class="section" style="margin-top:12px;color:#6b7280;">English</div>
+<a href="ACP-Setup.html">🤖 AionUi Multi-Agent Mode Configuration Tutorial</a>
+<a href="AI-Assistants-Ecosystem-Guide.html">🛠️ AionUi AI Assistants &amp; Skills Ecosystem Guide</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide.html">AionUi Image Generation Tool Model Configuration Guide</a>
+<a href="Assistant-Configuration-Guide.html">🤖 AionUi Assistant Configuration Guide</a>
+<a href="Configuration-Guides.html">📚 AionUi Configuration &amp; Usage Guides</a>
+<a href="DingTalk-Bot-Setup-Guide.html">🤖 DingTalk Bot Setup Guide</a>
+<a href="FAQ.html">❓ AionUi Frequently Asked Questions</a>
+<a href="Getting-Started.html">🚀 AionUi Quick Start Guide</a>
+<a href="Home.html">AionUi Wiki</a>
+<a href="LLM-Configuration.html">⚙️ AionUi LLM Configuration Tutorial</a>
+<a href="MCP-Configuration-Guide.html">🔌 AionUi MCP Configuration Guide</a>
+<a href="Preview-Panel-Guide.html">📄 AionUi Preview Panel Guide</a>
+<a href="Remote-Agent-Guide.html">🌐 Remote Agent Configuration Guide</a>
+<a href="Remote-Internet-Access-Guide.html">🌐 AionUi Remote Internet Access Tutorial</a>
+<a href="Scheduled-Tasks-Guide.html">⏰ AionUi Scheduled Tasks Guide</a>
+<a href="Use-Cases-Overview.html">🎯 Application Use Cases</a>
+<a href="WebUI-Configuration-Guide-v2.html">AionUi WebUI Configuration Guide (v2.0.0+)</a>
+<a href="WebUI-Configuration-Guide.html">AionUi WebUI Configuration Guide</a>
+</div>
+<div class="content">
+  <div class="content-inner">
+<h1>🤖 AionUi 多Agent模式配置教程</h1>
+<p>本教程将详细介绍如何在 AionUi 中配置和使用多Agent模式，包括 Claude Code、Qwen Code、CodeX、iFlow CLI 等外部 CLI 工具的集成。这些外部工具通过 ACP（Agent Client Protocol，代理客户端协议）协议接入，实现统一的界面管理。</p>
+<p><a href="ACP-Setup.html">English</a> | <strong><a href="ACP-Setup-Chinese.html">简体中文</a></strong></p>
+<h2>🎯 多Agent模式概览</h2>
+<p>多Agent模式是一个可选功能，允许您集成已安装的外部 CLI 工具。如果您已使用 Claude Code、Codex 或 Qwen Code，AionUi 会自动检测并让您与它们协同工作 — 与内置 Agent 一起。这些外部 CLI 工具通过 ACP（Agent Client Protocol，代理客户端协议）协议接入，具有以下特点：</p>
+<ul>
+<li><strong>自动检测</strong>：自动识别已安装的 CLI 工具</li>
+<li><strong>统一界面</strong>：一个 Cowork 平台管理所有 AI Agent</li>
+<li><strong>自动化任务执行</strong>：AI Agent 可独立执行任务、运行脚本、读写文件、操作工具，自动完成任务</li>
+<li><strong>工作流自动化</strong>：完整的工作流自动化能力，支持文件系统操作和任务自动完成</li>
+<li><strong>独立功能</strong>：每个代理保持其原有的功能和特性</li>
+<li><strong>协议标准化</strong>：通过 ACP 协议实现标准化的通信</li>
+<li><strong>灵活扩展</strong>：支持接入更多符合 ACP 协议的 CLI 工具</li>
+</ul>
+<h3>支持的外部 Agent</h3>
+<table>
+<thead>
+<tr>
+<th>代理</th>
+<th>CLI 命令</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>内置 Agent（Gemini CLI）</strong></td>
+<td>内置在 AionUi 中</td>
+<td>✅ 默认启用</td>
+</tr>
+<tr>
+<td><strong>Claude Code</strong></td>
+<td><code>claude</code></td>
+<td>✅ 已支持</td>
+</tr>
+<tr>
+<td><strong>Qwen Code</strong></td>
+<td><code>qwen</code></td>
+<td>✅ 已支持</td>
+</tr>
+<tr>
+<td><strong>CodeX</strong></td>
+<td><code>codex</code></td>
+<td>✅ 已支持</td>
+</tr>
+<tr>
+<td><strong>iFlow CLI</strong></td>
+<td><code>iflow</code></td>
+<td>✅ 已支持</td>
+</tr>
+<tr>
+<td><strong>Goose</strong></td>
+<td><code>goose</code></td>
+<td>✅ 已支持</td>
+</tr>
+<tr>
+<td><strong>Augment Code</strong></td>
+<td><code>auggie</code></td>
+<td>✅ 已支持</td>
+</tr>
+<tr>
+<td><strong>Kimi CLI</strong></td>
+<td><code>kimi</code></td>
+<td>✅ 已支持</td>
+</tr>
+<tr>
+<td><strong>OpenCode</strong></td>
+<td><code>opencode</code></td>
+<td>✅ 已支持</td>
+</tr>
+<tr>
+<td><strong>Factory Droid</strong></td>
+<td><code>droid</code></td>
+<td>✅ 已支持</td>
+</tr>
+<tr>
+<td><strong>CodeBuddy</strong></td>
+<td><code>codebuddy</code></td>
+<td>✅ 已支持</td>
+</tr>
+<tr>
+<td><strong>GitHub Copilot</strong></td>
+<td><code>copilot</code></td>
+<td>✅ 已支持</td>
+</tr>
+<tr>
+<td><strong>Qoder CLI</strong></td>
+<td><code>qodercli</code></td>
+<td>✅ 已支持</td>
+</tr>
+<tr>
+<td><strong>Mistral Vibe</strong></td>
+<td><code>vibe-acp</code></td>
+<td>✅ 已支持</td>
+</tr>
+<tr>
+<td><strong>Nano Bot</strong></td>
+<td><code>nanobot</code></td>
+<td>✅ 已支持</td>
+</tr>
+<tr>
+<td><strong>OpenClaw</strong></td>
+<td><code>openclaw</code></td>
+<td>✅ 已支持</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>💡 <strong>提示</strong>：AionUi 还支持<strong>自定义 Agent</strong>，你可以在设置中配置任何符合 ACP 协议的 CLI 工具。</p>
+</blockquote>
+<h3>多Agent模式 vs 内置 Agent 模式</h3>
+<table>
+<thead>
+<tr>
+<th>特性</th>
+<th>内置 Agent 模式</th>
+<th>多Agent模式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>安装要求</strong></td>
+<td><strong>AionUi 内置，安装后默认使用</strong></td>
+<td><strong>需要用户自己下载安装 CLI 工具，AionUi 自动检测后集成</strong></td>
+</tr>
+<tr>
+<td><strong>技术架构</strong></td>
+<td>AionUi 内置 Agent 引擎</td>
+<td>通过 ACP 协议集成外部 CLI 工具</td>
+</tr>
+<tr>
+<td><strong>功能完整性</strong></td>
+<td>完整功能（图像生成、工具调度、多 API Key 轮换等）</td>
+<td>目前相对简单，主要通过 GUI 管理对话和工作空间</td>
+</tr>
+<tr>
+<td><strong>配置集成</strong></td>
+<td>直接享受 AionUi 的所有配置功能</td>
+<td>目前无法直接使用 AionUi 的 LLM 配置、图像生成等内置功能</td>
+</tr>
+<tr>
+<td><strong>未来发展</strong></td>
+<td>功能最完整，持续优化</td>
+<td>ACP接入工具将逐步追赶，未来将开发统一管理功能</td>
+</tr>
+<tr>
+<td><strong>适用场景</strong></td>
+<td>日常使用、完整 AI 功能体验</td>
+<td>专业用户、特定 CLI 工具需求</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>🚀 第一步：安装 CLI 工具</h2>
+<p>在配置多Agent模式之前，你需要先安装相应的 CLI 工具。</p>
+<h3>Claude Code 安装</h3>
+<ol>
+<li>
+<p><strong>安装 Claude CLI</strong>
+   <code>bash
+   # 使用 npm 全局安装
+   npm install -g @anthropic-ai/claude-code</code></p>
+</li>
+<li>
+<p><strong>验证安装</strong>
+   <code>bash
+   claude --version</code></p>
+</li>
+<li>
+<p><strong>认证配置</strong>
+   <code>bash
+   # 登录 Claude 账号
+   claude login</code></p>
+</li>
+</ol>
+<blockquote>
+<p>📖 <strong>官方文档</strong>: <a href="https://github.com/anthropics/claude-code">Claude Code GitHub</a></p>
+</blockquote>
+<h3>Qwen Code 安装</h3>
+<ol>
+<li>
+<p><strong>安装 Qwen CLI</strong>
+   <code>bash
+   # 使用 npm 全局安装
+   npm install -g @qwen-code/qwen-code</code></p>
+</li>
+<li>
+<p><strong>验证安装</strong>
+   <code>bash
+   qwen --version</code></p>
+</li>
+<li>
+<p><strong>认证配置</strong>
+   <code>bash
+   # 登录 Qwen 账号
+   qwen login</code></p>
+</li>
+</ol>
+<blockquote>
+<p>📖 <strong>官方文档</strong>: <a href="https://github.com/QwenLM/qwen-code">Qwen Code GitHub</a></p>
+</blockquote>
+<h3>CodeX 安装</h3>
+<ol>
+<li>
+<p><strong>安装 CodeX CLI</strong>
+   <code>bash
+   # 使用 npm 全局安装
+   npm install -g @openai/codex</code></p>
+</li>
+<li>
+<p><strong>验证安装</strong>
+   <code>bash
+   # 检查版本
+   codex --version</code></p>
+</li>
+<li>
+<p><strong>认证配置</strong>
+   <code>bash
+   # 登录 OpenAI 账号
+   codex login</code></p>
+</li>
+</ol>
+<blockquote>
+<p>📖 <strong>官方文档</strong>: <a href="https://developers.openai.com/codex/cli/">OpenAI Codex CLI</a></p>
+</blockquote>
+<h3>iFlow CLI 安装</h3>
+<ol>
+<li>
+<p><strong>安装 iFlow CLI</strong>
+   <code>bash
+   # 使用 npm 全局安装
+   npm install -g @iflow-ai/iflow-cli</code></p>
+</li>
+<li>
+<p><strong>验证安装</strong>
+   <code>bash
+   iflow --version</code></p>
+</li>
+<li>
+<p><strong>认证配置</strong>
+   <code>bash
+   # 登录 iFlow 账号
+   iflow login</code></p>
+</li>
+</ol>
+<blockquote>
+<p>📖 <strong>官方文档</strong>: <a href="https://github.com/iflow-ai/iflow-cli">iFlow CLI GitHub</a></p>
+</blockquote>
+<h3>Goose 安装</h3>
+<ol>
+<li><strong>安装 Goose CLI</strong>
+   ```bash
+   # macOS 使用 Homebrew
+   brew install block/tap/goose</li>
+</ol>
+<p># 或使用 pipx
+   pipx install goose-ai
+   ```</p>
+<ol start="2">
+<li>
+<p><strong>验证安装</strong>
+   <code>bash
+   goose --version</code></p>
+</li>
+<li>
+<p><strong>启动 ACP 模式</strong>
+   <code>bash
+   # Goose 使用子命令启动 ACP
+   goose acp</code></p>
+</li>
+</ol>
+<blockquote>
+<p>📖 <strong>官方文档</strong>: <a href="https://github.com/block/goose">Goose GitHub</a></p>
+</blockquote>
+<h3>Augment Code 安装</h3>
+<ol>
+<li>
+<p><strong>安装 Augment Code CLI</strong>
+   <code>bash
+   # 使用 npm 全局安装
+   npm install -g @anthropic-ai/augment-code</code></p>
+</li>
+<li>
+<p><strong>验证安装</strong>
+   <code>bash
+   auggie --version</code></p>
+</li>
+<li>
+<p><strong>启动 ACP 模式</strong>
+   <code>bash
+   # Auggie 使用 --acp 参数
+   auggie --acp</code></p>
+</li>
+</ol>
+<blockquote>
+<p>📖 <strong>官方文档</strong>: <a href="https://augmentcode.com/">Augment Code</a></p>
+</blockquote>
+<h3>Kimi CLI 安装</h3>
+<ol>
+<li>
+<p><strong>安装 Kimi CLI</strong>
+   <code>bash
+   # 使用 npm 全局安装
+   npm install -g @anthropic-ai/kimi-cli</code></p>
+</li>
+<li>
+<p><strong>验证安装</strong>
+   <code>bash
+   kimi --version</code></p>
+</li>
+<li>
+<p><strong>启动 ACP 模式</strong>
+   <code>bash
+   # Kimi 使用 --acp 参数
+   kimi --acp</code></p>
+</li>
+</ol>
+<blockquote>
+<p>📖 <strong>官方文档</strong>: <a href="https://www.moonshot.cn/">Kimi CLI (Moonshot)</a></p>
+</blockquote>
+<h3>OpenCode 安装</h3>
+<ol>
+<li>
+<p><strong>安装 OpenCode CLI</strong>
+   <code>bash
+   # 使用 Go 安装
+   go install github.com/opencode-ai/opencode@latest</code></p>
+</li>
+<li>
+<p><strong>验证安装</strong>
+   <code>bash
+   opencode --version</code></p>
+</li>
+<li>
+<p><strong>启动 ACP 模式</strong>
+   <code>bash
+   # OpenCode 使用子命令启动 ACP
+   opencode acp</code></p>
+</li>
+</ol>
+<blockquote>
+<p>📖 <strong>官方文档</strong>: <a href="https://github.com/opencode-ai/opencode">OpenCode GitHub</a></p>
+</blockquote>
+<h3>Factory Droid 安装</h3>
+<ol>
+<li>
+<p><strong>安装 Factory Droid CLI</strong>
+   <code>bash
+   # 参考 Factory 官方文档安装
+   # 需要配置 FACTORY_API_KEY 环境变量</code></p>
+</li>
+<li>
+<p><strong>验证安装</strong>
+   <code>bash
+   droid --version</code></p>
+</li>
+<li>
+<p><strong>启动 ACP 模式</strong>
+   <code>bash
+   # Droid 使用特殊的 exec 命令格式
+   droid exec --output-format acp</code></p>
+</li>
+</ol>
+<blockquote>
+<p>📖 <strong>官方文档</strong>: <a href="https://www.factory.ai/">Factory Droid</a></p>
+</blockquote>
+<h3>CodeBuddy 安装</h3>
+<ol>
+<li><strong>安装 CodeBuddy CLI</strong>
+   ```bash
+   # 使用 npm 全局安装
+   npm install -g @tencent-ai/codebuddy-code</li>
+</ol>
+<p># 或使用 npx（无需全局安装）
+   npx @tencent-ai/codebuddy-code
+   ```</p>
+<ol start="2">
+<li>
+<p><strong>验证安装</strong>
+   <code>bash
+   codebuddy --version</code></p>
+</li>
+<li>
+<p><strong>启动 ACP 模式</strong>
+   <code>bash
+   # CodeBuddy 使用 --acp 参数
+   codebuddy --acp</code></p>
+</li>
+</ol>
+<blockquote>
+<p>📖 <strong>官方文档</strong>: <a href="https://github.com/tencent-ai/codebuddy-code">CodeBuddy GitHub</a></p>
+</blockquote>
+<h3>GitHub Copilot 安装</h3>
+<ol>
+<li>
+<p><strong>安装 GitHub Copilot CLI</strong>
+   <code>bash
+   # 使用 npm 全局安装
+   npm install -g @github/copilot-cli</code></p>
+</li>
+<li>
+<p><strong>验证安装</strong>
+   <code>bash
+   copilot --version</code></p>
+</li>
+<li>
+<p><strong>启动 ACP 模式</strong>
+   <code>bash
+   # GitHub Copilot 使用 --acp --stdio 参数
+   copilot --acp --stdio</code></p>
+</li>
+</ol>
+<blockquote>
+<p>📖 <strong>官方文档</strong>: <a href="https://github.com/github/copilot-cli">GitHub Copilot CLI</a></p>
+</blockquote>
+<h3>Qoder CLI 安装</h3>
+<ol>
+<li>
+<p><strong>安装 Qoder CLI</strong>
+   <code>bash
+   # 使用 npm 全局安装
+   npm install -g @qoder-ai/qoder-cli</code></p>
+</li>
+<li>
+<p><strong>验证安装</strong>
+   <code>bash
+   qodercli --version</code></p>
+</li>
+<li>
+<p><strong>启动 ACP 模式</strong>
+   <code>bash
+   # Qoder 使用 --acp 参数
+   qodercli --acp</code></p>
+</li>
+</ol>
+<blockquote>
+<p>📖 <strong>官方文档</strong>: <a href="https://github.com/qoder-ai/qoder-cli">Qoder CLI GitHub</a></p>
+</blockquote>
+<h3>Mistral Vibe 安装</h3>
+<ol>
+<li><strong>安装 Mistral Vibe CLI</strong>
+   ```bash
+   # 使用 pip 安装
+   pip install vibe-acp</li>
+</ol>
+<p># 或使用 pipx（推荐）
+   pipx install vibe-acp
+   ```</p>
+<ol start="2">
+<li>
+<p><strong>验证安装</strong>
+   <code>bash
+   vibe-acp --version</code></p>
+</li>
+<li>
+<p><strong>启动 ACP 模式</strong>
+   <code>bash
+   # Mistral Vibe 直接运行 vibe-acp 命令
+   vibe-acp</code></p>
+</li>
+</ol>
+<blockquote>
+<p>📖 <strong>官方文档</strong>: <a href="https://github.com/mistralai/vibe-acp">Mistral Vibe</a></p>
+</blockquote>
+<h3>Nanobot 安装</h3>
+<ol>
+<li>
+<p><strong>安装 Nanobot CLI</strong>
+   <code>bash
+   # 使用 npm 全局安装
+   npm install -g nanobot</code></p>
+</li>
+<li>
+<p><strong>验证安装</strong>
+   <code>bash
+   nanobot --version</code></p>
+</li>
+<li>
+<p><strong>启动 ACP 模式</strong>
+   <code>bash
+   # Nanobot 直接运行即可
+   nanobot</code></p>
+</li>
+</ol>
+<blockquote>
+<p>📖 <strong>官方文档</strong>: <a href="https://github.com/nanobot-ai/nanobot">Nanobot GitHub</a></p>
+</blockquote>
+<h3>OpenClaw 安装</h3>
+<ol>
+<li>
+<p><strong>安装 OpenClaw CLI</strong>
+   <code>bash
+   # 使用 npm 全局安装
+   npm install -g @openclaw/cli</code></p>
+</li>
+<li>
+<p><strong>验证安装</strong>
+   <code>bash
+   openclaw --version</code></p>
+</li>
+<li>
+<p><strong>启动 Gateway 模式</strong>
+   <code>bash
+   # OpenClaw 使用 gateway 子命令
+   openclaw gateway</code></p>
+</li>
+</ol>
+<blockquote>
+<p>📖 <strong>官方文档</strong>: <a href="https://github.com/openclaw/openclaw">OpenClaw GitHub</a></p>
+<p>💡 <strong>提示</strong>: OpenClaw 也可以通过 AionUi 的内置助手进行配置，详见 <a href="https://github.com/iOfficeAI/AionUi/wiki/Assistant-Configuration-Guide-Chinese">OpenClaw Setup Assistant</a></p>
+</blockquote>
+<hr />
+<h2>💬 第二步：使用多Agent模式</h2>
+<h3>创建多Agent对话</h3>
+<ol>
+<li>
+<p><strong>选择代理</strong>
+   - 在欢迎界面选择要使用的外部 Agent
+   - 系统会显示检测到的可用代理（通过 ACP 协议接入）</p>
+</li>
+<li>
+<p><strong>创建对话</strong>
+   - 输入消息内容
+   - 选择工作目录（可选）
+   - 点击发送开始对话</p>
+</li>
+</ol>
+<p><img alt="ACP 对话创建截图位置 - 显示代理选择和对话创建" src="assets/Images/acp.jpg" /></p>
+<h3>对话特性</h3>
+<ol>
+<li>
+<p><strong>实时连接状态</strong>
+   - 显示代理连接状态
+   - 自动重连机制
+   - 连接错误提示</p>
+</li>
+<li>
+<p><strong>权限管理</strong>
+   - CLI 工具会请求文件操作权限
+   - 在 AionUi 中确认或拒绝权限请求
+   - 支持一次性或永久授权</p>
+</li>
+<li>
+<p><strong>工具调用</strong>
+   - 支持 CLI 工具的原生功能
+   - 文件读写操作
+   - 代码执行和调试</p>
+</li>
+</ol>
+<hr />
+<h2>❓ 常见问题</h2>
+<h3>Q: 多Agent模式和内置 Agent 模式有什么区别？</h3>
+<p><strong>A</strong>: 主要区别：
+- <strong>内置 Agent 模式</strong>: AionUi 内置的核心功能，安装后默认使用，支持图像生成、工具调度等完整功能 - 无需安装 CLI 工具
+- <strong>多Agent模式</strong>: 如果您已安装外部 CLI 工具，AionUi 会自动检测并通过 ACP 协议集成它们，目前功能相对简单，未来将开发 MCP 设置功能来增强集成</p>
+<h3>Q: 什么时候选择多Agent模式？</h3>
+<p><strong>A</strong>: 选择建议：
+- <strong>日常使用</strong>: 推荐内置 Agent 模式，功能最完整，开箱即用 - 无需配置
+- <strong>专业需求</strong>: 如果您已安装特定 CLI 工具（如 Claude Code、Qwen Code 等），可以使用多Agent模式集成它们
+- <strong>未来规划</strong>: MCP 功能将让多Agent模式享受更多统一功能</p>
+<h3>Q: 如何知道多Agent模式是否正常工作？</h3>
+<p><strong>A</strong>: 检查方法：
+- 在欢迎界面能看到代理选项
+- 创建对话时能正常连接
+- 发送消息能收到回复
+- 权限请求能正常显示</p>
+<h3>Q: 多Agent模式支持哪些功能？</h3>
+<p><strong>A</strong>: 当前功能：
+- 基本的对话功能
+- 文件操作权限管理
+- CLI 工具的原生功能
+- 工作目录管理</p>
+<h2>🔧 故障排除</h2>
+<h3>Q: 多Agent模式检测不到？</h3>
+<p><strong>A</strong>: 检查步骤：</p>
+<ol>
+<li><strong>确认 CLI 工具已正确安装</strong>
+   ```bash
+   # macOS/Linux
+   which claude
+   which qwen
+   which iflow
+   which goose
+   which auggie
+   which kimi
+   which opencode
+   which droid
+   which codebuddy
+   which copilot
+   which qodercli
+   which vibe-acp
+   which nanobot
+   which openclaw</li>
+</ol>
+<p># Windows
+   where claude
+   where qwen
+   where iflow
+   where goose
+   where auggie
+   where kimi
+   where opencode
+   where droid
+   where codebuddy
+   where copilot
+   where qodercli
+   where vibe-acp
+   where nanobot
+   where openclaw
+   ```</p>
+<ol start="2">
+<li>
+<p><strong>验证 CLI 在系统 PATH 中</strong>
+   - 确保 CLI 工具在系统环境变量 PATH 中
+   - 重启终端或命令行窗口</p>
+</li>
+<li>
+<p><strong>检查 CLI 工具版本</strong>
+   <code>bash
+   claude --version
+   qwen --version
+   iflow --version
+   goose --version
+   auggie --version
+   kimi --version
+   opencode --version
+   droid --version
+   codebuddy --version
+   copilot --version
+   qodercli --version
+   vibe-acp --version
+   nanobot --version
+   openclaw --version</code></p>
+</li>
+<li>
+<p><strong>重启 AionUi 重新检测</strong>
+   - AionUi 启动时会自动扫描系统 PATH
+   - 检测已安装的外部 CLI 工具
+   - 在欢迎界面显示可用的多Agent选项</p>
+</li>
+</ol>
+<h3>Q: 认证失败？</h3>
+<p><strong>A</strong>: 解决方案：
+1. 在终端中运行 <code>claude login</code> 或 <code>qwen login</code>
+2. 完成 CLI 工具的认证流程
+3. 重启 AionUi 重新连接</p>
+<h3>Q: 连接超时？</h3>
+<p><strong>A</strong>: 可能原因：
+1. 网络连接问题
+2. CLI 工具服务不可用
+3. 防火墙阻止连接
+4. CLI 工具版本过旧</p>
+<h3>Q: 权限请求不显示？</h3>
+<p><strong>A</strong>: 检查配置：
+1. 确认多Agent模式已正确连接
+2. 检查 AionUi 权限设置
+3. 重启对话重新建立连接</p>
+<hr />
+<h2>📚 相关文档</h2>
+<ul>
+<li><strong>快速入门</strong>: <a href="Getting-Started-Chinese.html">快速入门</a></li>
+<li><strong>大模型配置</strong>: <a href="LLM-Configuration-Chinese.html">大模型配置</a></li>
+<li><strong>图像生成配置</strong>: <a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide-Chinese.html">图像生成配置指南</a></li>
+<li><strong>常见问题</strong>: <a href="FAQ-Chinese.html">常见问题</a></li>
+</ul>
+<hr />
+<p><strong>需要帮助？</strong>
+- 🐛 <a href="https://github.com/iOfficeAI/AionUi/issues">报告问题</a>
+- 💬 <a href="https://github.com/iOfficeAI/AionUi/discussions">社区讨论</a>
+- 📖 <a href="Home-Chinese.html">完整文档</a></p>
+<p><em>ACP 代理让你在 AionUi 中享受多种 AI 工具的强大功能！</em></p>
+  </div>
+</div>
+</body>
+</html>

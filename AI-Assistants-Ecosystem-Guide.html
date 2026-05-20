@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🛠️ AionUi AI Assistants & Skills Ecosystem Guide — AionUI Wiki</title>
+<style>
+:root {
+  --bg: #f8f9fa;
+  --sidebar-bg: #1a1d23;
+  --sidebar-text: #c9cdd4;
+  --sidebar-hover: #2d323c;
+  --sidebar-active: #3b82f6;
+  --content-bg: #ffffff;
+  --text: #1f2937;
+  --text-light: #6b7280;
+  --border: #e5e7eb;
+  --accent: #3b82f6;
+  --accent-light: #eff6ff;
+  --code-bg: #f1f5f9;
+  --header-height: 56px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+/* Header */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--header-height);
+  background: var(--sidebar-bg); color: white; z-index: 100;
+  display: flex; align-items: center; padding: 0 20px;
+  gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.header h1 { font-size: 18px; font-weight: 600; }
+.header .subtitle { font-size: 13px; color: #9ca3af; }
+.header .lang-switch { margin-left: auto; }
+.header .lang-switch a {
+  color: #9ca3af; font-size: 13px; padding: 4px 10px; border-radius: 4px;
+  background: rgba(255,255,255,0.08);
+}
+/* Sidebar */
+.sidebar {
+  position: fixed; top: var(--header-height); left: 0; bottom: 0; width: 260px;
+  background: var(--sidebar-bg); overflow-y: auto; z-index: 50;
+  padding: 12px 0;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+.sidebar .section { padding: 8px 16px 4px; font-size: 11px; text-transform: uppercase; color: #6b7280; letter-spacing: 0.05em; font-weight: 600; }
+.sidebar a {
+  display: block; padding: 6px 16px 6px 20px; color: var(--sidebar-text);
+  font-size: 14px; border-left: 3px solid transparent;
+  transition: all 0.15s; text-decoration: none;
+}
+.sidebar a:hover { background: var(--sidebar-hover); color: white; }
+.sidebar a.active { background: rgba(59,130,246,0.1); color: white; border-left-color: var(--sidebar-active); }
+/* Main content */
+.content {
+  margin-left: 260px; margin-top: var(--header-height);
+  padding: 40px 48px; max-width: 900px;
+}
+.content-inner {
+  background: var(--content-bg); border-radius: 8px;
+  padding: 40px 48px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.content h1 { font-size: 28px; font-weight: 700; margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.content h2 { font-size: 22px; font-weight: 600; margin-top: 32px; margin-bottom: 12px; }
+.content h3 { font-size: 18px; font-weight: 600; margin-top: 24px; margin-bottom: 8px; }
+.content p { margin-bottom: 16px; }
+.content ul, .content ol { margin-bottom: 16px; padding-left: 24px; }
+.content li { margin-bottom: 4px; }
+.content table { border-collapse: collapse; width: 100%; margin-bottom: 16px; font-size: 14px; }
+.content th, .content td { padding: 8px 12px; border: 1px solid var(--border); text-align: left; }
+.content th { background: var(--accent-light); font-weight: 600; }
+.content code { background: var(--code-bg); padding: 2px 6px; border-radius: 3px; font-size: 13px; font-family: 'SF Mono', 'Fira Code', monospace; }
+.content pre { background: var(--code-bg); padding: 16px; border-radius: 6px; overflow-x: auto; margin-bottom: 16px; }
+.content pre code { background: none; padding: 0; }
+.content blockquote { border-left: 4px solid var(--accent); padding: 8px 16px; margin-bottom: 16px; background: var(--accent-light); border-radius: 0 4px 4px 0; }
+.content hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .content { margin-left: 0; padding: 16px; }
+  .content-inner { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>AionUI Wiki</h1>
+  <span class="subtitle">AionUI 官方文档镜像 — AI Agent 协作平台</span>
+  <div class="lang-switch">
+    <a href="index.html">English</a> <a href="index-zh.html">简体中文</a>
+  </div>
+</div>
+<div class="sidebar">
+  <div class="section">📖 Wiki Pages</div>
+  <div class="section" style="color:#3b82f6;">English</div>
+<a href="ACP-Setup.html">🤖 AionUi Multi-Agent Mode Configuration Tutorial</a>
+<a href="AI-Assistants-Ecosystem-Guide.html" class="active">🛠️ AionUi AI Assistants &amp; Skills Ecosystem Guide</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide.html">AionUi Image Generation Tool Model Configuration Guide</a>
+<a href="Assistant-Configuration-Guide.html">🤖 AionUi Assistant Configuration Guide</a>
+<a href="Configuration-Guides.html">📚 AionUi Configuration &amp; Usage Guides</a>
+<a href="DingTalk-Bot-Setup-Guide.html">🤖 DingTalk Bot Setup Guide</a>
+<a href="FAQ.html">❓ AionUi Frequently Asked Questions</a>
+<a href="Getting-Started.html">🚀 AionUi Quick Start Guide</a>
+<a href="Home.html">AionUi Wiki</a>
+<a href="LLM-Configuration.html">⚙️ AionUi LLM Configuration Tutorial</a>
+<a href="MCP-Configuration-Guide.html">🔌 AionUi MCP Configuration Guide</a>
+<a href="Preview-Panel-Guide.html">📄 AionUi Preview Panel Guide</a>
+<a href="Remote-Agent-Guide.html">🌐 Remote Agent Configuration Guide</a>
+<a href="Remote-Internet-Access-Guide.html">🌐 AionUi Remote Internet Access Tutorial</a>
+<a href="Scheduled-Tasks-Guide.html">⏰ AionUi Scheduled Tasks Guide</a>
+<a href="Use-Cases-Overview.html">🎯 Application Use Cases</a>
+<a href="WebUI-Configuration-Guide-v2.html">AionUi WebUI Configuration Guide (v2.0.0+)</a>
+<a href="WebUI-Configuration-Guide.html">AionUi WebUI Configuration Guide</a>
+<div class="section" style="margin-top:12px;color:#6b7280;">中文</div>
+<a href="ACP-Setup-Chinese.html">🤖 AionUi 多Agent模式配置教程</a>
+<a href="AI-Assistants-Ecosystem-Guide-Chinese.html">🛠️ AionUi AI 助手与技能生态指南</a>
+<a href="AionUi-Image-Generation-Tool-Model-Configuration-Guide-Chinese.html">AionUi 图像处理工具模型配置指南</a>
+<a href="Assistant-Configuration-Guide-Chinese.html">🤖 AionUi 助手配置指南</a>
+<a href="Configuration-Guides-Chinese.html">📚 AionUi 配置与使用教程</a>
+<a href="DingTalk-Bot-Setup-Guide-Chinese.html">🤖 钉钉机器人创建指南</a>
+<a href="FAQ-Chinese.html">❓ AionUi 常见问题解答</a>
+<a href="Getting-Started-Chinese.html">🚀 AionUi 快速入门指南</a>
+<a href="Home-Chinese.html">AionUi Wiki</a>
+<a href="LLM-Configuration-Chinese.html">⚙️ AionUi 大模型配置教程</a>
+<a href="MCP-Configuration-Guide-Chinese.html">🔌 AionUi MCP 配置教程</a>
+<a href="Preview-Panel-Guide-Chinese.html">📄 AionUi 预览面板指南</a>
+<a href="Remote-Agent-Guide-Chinese.html">🌐 远程 Agent 配置教程</a>
+<a href="Remote-Internet-Access-Guide-Chinese.html">🌐 AionUi 远程外网连接教程</a>
+<a href="Scheduled-Tasks-Guide-Chinese.html">⏰ AionUi 定时任务指南</a>
+<a href="Use-Cases-Overview-Chinese.html">🎯 应用案例库</a>
+<a href="WebUI-Configuration-Guide-Chinese-v2.html">AionUi WebUI 配置指南（v2.0.0+）</a>
+<a href="WebUI-Configuration-Guide-Chinese.html">AionUi WebUI 配置指南</a>
+</div>
+<div class="content">
+  <div class="content-inner">
+<h1>🛠️ AionUi AI Assistants &amp; Skills Ecosystem Guide</h1>
+<p>This guide provides a comprehensive overview of AionUi's extensible assistant system with 12 built-in professional assistants and custom skill support. As a <strong>free, open-source, Cowork app with AI Agents</strong>, AionUi provides automated workflow execution, file system operations, and independent agent task completion capabilities.</p>
+<p><strong><a href="AI-Assistants-Ecosystem-Guide.html">English</a></strong> | <a href="AI-Assistants-Ecosystem-Guide-Chinese.html">简体中文</a></p>
+<h2>🎯 What is the AI Assistants Ecosystem?</h2>
+<p>AionUi includes <strong>12 professional assistants</strong> with predefined capabilities, extendable through custom skills. Each assistant is an intelligent agent focused on specific tasks, providing <strong>automated task execution</strong> and <strong>workflow automation</strong> - key features that make AionUi a complete <strong>Cowork platform</strong>.</p>
+<h3>Core Concepts</h3>
+<ul>
+<li><strong>Assistants</strong> - Specialized AI agents for specific tasks</li>
+<li><strong>Skills</strong> - Extensible capabilities that can be added to assistants</li>
+<li><strong>Built-in Skills</strong> - Pre-configured skills like <code>pptx</code>, <code>docx</code>, <code>pdf</code>, <code>xlsx</code>, <code>mermaid</code></li>
+<li><strong>Custom Skills</strong> - User-created skills to extend assistant capabilities</li>
+</ul>
+<hr />
+<h2>🤝 Built-in Assistants</h2>
+<h3>1. <strong>Cowork</strong> - Autonomous Task Execution</h3>
+<p><strong>Purpose</strong>: File operations, document processing, workflow planning</p>
+<p><strong>Key Features</strong>:
+- File system operations (read, write, organize)
+- Document processing (PDF, Word, Excel, PowerPoint)
+- Workflow planning and execution
+- Autonomous task completion</p>
+<p><strong>Use Cases</strong>:
+- Organize files and folders
+- Process documents automatically
+- Execute complex workflows
+- File batch operations</p>
+<p><strong>Skills</strong>: <code>skill-creator</code>, <code>pptx</code>, <code>docx</code>, <code>pdf</code>, <code>xlsx</code></p>
+<hr />
+<h3>2. <strong>PPTX Generator</strong> - Presentation Creation</h3>
+<p><strong>Purpose</strong>: Generate PowerPoint presentations automatically</p>
+<p><strong>Key Features</strong>:
+- Automatic PPTX generation
+- Template-based creation
+- Content formatting
+- Slide design</p>
+<p><strong>Use Cases</strong>:
+- Create presentations from outlines
+- Generate reports in PPTX format
+- Convert documents to presentations</p>
+<hr />
+<h3>3. <strong>PDF to PPT</strong> - Document Conversion</h3>
+<p><strong>Purpose</strong>: Convert PDF documents to PowerPoint presentations</p>
+<p><strong>Key Features</strong>:
+- PDF to PPT conversion
+- Content extraction
+- Slide generation
+- Format preservation</p>
+<p><strong>Use Cases</strong>:
+- Convert PDF reports to presentations
+- Extract content from PDFs
+- Create slides from documents</p>
+<hr />
+<h3>4. <strong>3D Game</strong> - Game Generation</h3>
+<p><strong>Purpose</strong>: Generate single-file 3D games</p>
+<p><strong>Key Features</strong>:
+- 3D game creation
+- Single-file output
+- Interactive gameplay
+- Customizable game mechanics</p>
+<p><strong>Use Cases</strong>:
+- Create simple 3D games
+- Prototype game ideas
+- Educational game development</p>
+<hr />
+<h3>5. <strong>UI/UX Pro Max</strong> - Professional Design</h3>
+<p><strong>Purpose</strong>: Professional UI/UX design intelligence with extensive style options and stack-specific best practices</p>
+<p><strong>Key Features</strong>:
+- 57 design styles
+- 95 color palettes
+- 56 font pairings
+- Stack-specific best practices
+- Professional design guidelines
+- Component libraries</p>
+<p><strong>Use Cases</strong>:
+- Design user interfaces
+- Create design systems
+- Generate design mockups
+- Style exploration
+- Stack-specific design recommendations</p>
+<hr />
+<h3>6. <strong>Planning with Files</strong> - File-Based Planning</h3>
+<p><strong>Purpose</strong>: File-based planning for complex tasks with persistent markdown planning</p>
+<p><strong>Key Features</strong>:
+- Manus-style planning
+- Persistent markdown plans
+- Task organization
+- Progress tracking</p>
+<p><strong>Use Cases</strong>:
+- Project planning
+- Task management
+- Progress documentation
+- Complex workflow planning</p>
+<hr />
+<h3>7. <strong>HUMAN 3.0 Coach</strong> - Personal Development</h3>
+<p><strong>Purpose</strong>: Personal development coaching and guidance</p>
+<p><strong>Key Features</strong>:
+- Personal coaching
+- Development guidance
+- Goal setting
+- Progress tracking</p>
+<p><strong>Use Cases</strong>:
+- Personal development planning
+- Career guidance
+- Skill development
+- Goal achievement</p>
+<hr />
+<h3>8. <strong>Social Job Publisher</strong> - Job Posting</h3>
+<p><strong>Purpose</strong>: Expand hiring requests into a full JD, images, and publish to social platforms via connectors</p>
+<p><strong>Key Features</strong>:
+- Multi-platform posting
+- Job description formatting
+- Automated publishing
+- Platform integration</p>
+<p><strong>Use Cases</strong>:
+- Post job openings
+- Manage job listings
+- Format job descriptions
+- Multi-platform publishing (Xiaohongshu, X/Twitter, etc.)</p>
+<p><strong>Skills</strong>: <code>xiaohongshu-recruiter</code>, <code>x-recruiter</code></p>
+<hr />
+<h3>9. <strong>moltbook</strong> - Social Networking</h3>
+<p><strong>Purpose</strong>: The social network for AI agents. Post, comment, upvote, and create communities.</p>
+<p><strong>Key Features</strong>:
+- AI agent social networking
+- Post, comment, upvote functionality
+- Community creation and management
+- Zero-deployment setup</p>
+<p><strong>Use Cases</strong>:
+- AI agent social interactions
+- Share AI-generated content
+- Create and manage communities
+- Interact with other agents</p>
+<p><strong>Skills</strong>: <code>moltbook</code></p>
+<hr />
+<h3>10. <strong>Beautiful Mermaid</strong> - Diagram Generation</h3>
+<p><strong>Purpose</strong>: Create flowcharts, sequence diagrams, state diagrams, class diagrams, and ER diagrams with beautiful themes</p>
+<p><strong>Key Features</strong>:
+- Mermaid diagram generation
+- Flowcharts, sequence diagrams, state diagrams, class diagrams, ER diagrams
+- Multiple beautiful themes
+- Visual documentation</p>
+<p><strong>Use Cases</strong>:
+- Create flowcharts
+- Generate sequence diagrams
+- Visual documentation
+- System architecture diagrams
+- Database ER diagrams</p>
+<p><strong>Skills</strong>: <code>mermaid</code></p>
+<hr />
+<h3>11. <strong>OpenClaw Setup</strong> - Integration Assistant</h3>
+<p><strong>Purpose</strong>: Setup and configuration assistant for OpenClaw integration</p>
+<p><strong>Key Features</strong>:
+- OpenClaw integration setup
+- Configuration assistance
+- Connection management
+- Troubleshooting support</p>
+<p><strong>Use Cases</strong>:
+- Set up OpenClaw integration
+- Configure connections
+- Manage integrations
+- Troubleshoot issues</p>
+<p><strong>Skills</strong>: <code>openclaw-setup</code>, <code>aionui-webui-setup</code></p>
+<hr />
+<h3>12. <strong>Story Roleplay</strong> - Immersive Roleplay</h3>
+<p><strong>Purpose</strong>: Immersive story roleplay with character cards and world info (SillyTavern compatible)</p>
+<p><strong>Key Features</strong>:
+- Three ways to start: natural language to create characters, paste PNG images, or open folder with character cards
+- Automatic detection of character card files (PNG, WebP, JSON formats)
+- Automatic detection of world info files (PNG, WebP, JSON formats)
+- Dynamic updates to character cards and world info
+- Fully compatible with SillyTavern format
+- Supports Tavern Card V2/V3 format</p>
+<p><strong>Use Cases</strong>:
+- Create immersive story experiences
+- Roleplay conversations with AI characters
+- Use existing SillyTavern character cards
+- Build and explore virtual worlds
+- Create and manage character settings</p>
+<p><strong>Skills</strong>: <code>story-roleplay</code></p>
+<p><strong>Three Ways to Start</strong>:
+1. <strong>Natural Language</strong> - Describe the character you want, assistant will create it automatically
+2. <strong>Paste Image</strong> - Directly paste PNG/WebP format character card images
+3. <strong>Open Folder</strong> - Open workspace folder containing character cards and world info files, auto-detect and load</p>
+<hr />
+<h2>🔧 Built-in Skills</h2>
+<h3>Document Processing Skills</h3>
+<h4><strong>PDF Skill</strong> (<code>pdf</code>)</h4>
+<ul>
+<li>PDF manipulation</li>
+<li>Convert PDF to images</li>
+<li>Split PDF files</li>
+<li>Fill PDF forms</li>
+<li>Extract content</li>
+</ul>
+<h4><strong>PPTX Skill</strong> (<code>pptx</code>)</h4>
+<ul>
+<li>PowerPoint editing</li>
+<li>OOXML workflow</li>
+<li>Slide manipulation</li>
+<li>Content formatting</li>
+</ul>
+<h4><strong>DOCX Skill</strong> (<code>docx</code>)</h4>
+<ul>
+<li>Word document editing</li>
+<li>OOXML workflow</li>
+<li>Document formatting</li>
+<li>Content manipulation</li>
+</ul>
+<h4><strong>XLSX Skill</strong> (<code>xlsx</code>)</h4>
+<ul>
+<li>Excel processing</li>
+<li>Spreadsheet manipulation</li>
+<li>Data calculation</li>
+<li>Formula recalculation</li>
+</ul>
+<h4><strong>Mermaid Skill</strong> (<code>mermaid</code>)</h4>
+<ul>
+<li>Diagram generation</li>
+<li>Flowchart creation</li>
+<li>Sequence diagrams</li>
+<li>Visual documentation</li>
+</ul>
+<hr />
+<h2>🚀 Using Assistants</h2>
+<h3>Step 1: Select an Assistant</h3>
+<ol>
+<li>Open AionUi application</li>
+<li>Click on the assistant selection area</li>
+<li>Choose from the 12 built-in assistants</li>
+<li>Each assistant has its own specialized capabilities</li>
+</ol>
+<h3>Step 2: Configure Assistant (Optional)</h3>
+<ol>
+<li>Go to Settings → Assistants</li>
+<li>Select the assistant you want to configure</li>
+<li>Customize Rules and Skills</li>
+<li>Enable/disable specific skills</li>
+</ol>
+<h3>Step 3: Start Using</h3>
+<ol>
+<li>Create a conversation with the selected assistant</li>
+<li>The assistant will use its predefined capabilities</li>
+<li>Skills are automatically available based on assistant configuration</li>
+</ol>
+<hr />
+<h2>🎨 Creating Custom Skills</h2>
+<h3>Skill Structure</h3>
+<p>Skills are defined in the <code>skills/</code> directory. Each skill consists of:</p>
+<ul>
+<li><strong>SKILL.md</strong> - Skill definition and documentation</li>
+<li><strong>Python scripts</strong> - Skill implementation (if needed)</li>
+<li><strong>Configuration files</strong> - Skill settings</li>
+</ul>
+<h3>Basic Skill Template</h3>
+<div class="codehilite"><pre><span></span><code>---
+name: my-skill
+<span class="gu">description: Description of what this skill does</span>
+<span class="gu">---</span>
+
+<span class="gh"># My Skill</span>
+
+This skill does...
+
+<span class="gu">## Usage</span>
+
+How to use this skill...
+
+<span class="gu">## Examples</span>
+
+Example usage...
+</code></pre></div>
+
+<h3>Adding Skills to Assistants</h3>
+<ol>
+<li>Create your skill in the <code>skills/</code> directory</li>
+<li>Go to Assistant Configuration</li>
+<li>Enable the skill for your assistant</li>
+<li>The skill will be available in conversations</li>
+</ol>
+<hr />
+<h2>💡 Best Practices</h2>
+<h3>Choosing the Right Assistant</h3>
+<ul>
+<li><strong>General Tasks</strong> → Use <strong>Cowork</strong> assistant</li>
+<li><strong>Document Creation</strong> → Use <strong>PPTX Generator</strong> or <strong>PDF to PPT</strong></li>
+<li><strong>Design Work</strong> → Use <strong>UI/UX Pro Max</strong></li>
+<li><strong>Planning</strong> → Use <strong>Planning with Files</strong></li>
+<li><strong>Diagrams</strong> → Use <strong>Beautiful Mermaid</strong></li>
+<li><strong>Roleplay</strong> → Use <strong>Story Roleplay</strong></li>
+<li><strong>Game Development</strong> → Use <strong>3D Game</strong></li>
+<li><strong>Job Posting</strong> → Use <strong>Social Job Publisher</strong></li>
+<li><strong>Personal Development</strong> → Use <strong>HUMAN 3.0 Coach</strong></li>
+<li><strong>OpenClaw Setup</strong> → Use <strong>OpenClaw Setup</strong></li>
+</ul>
+<h3>Skill Management</h3>
+<ul>
+<li>Enable only necessary skills for each assistant</li>
+<li>Keep skills focused and specialized</li>
+<li>Test custom skills before production use</li>
+<li>Document your custom skills clearly</li>
+</ul>
+<h3>Workflow Automation</h3>
+<ul>
+<li>Combine assistants for complex workflows</li>
+<li>Use assistants with scheduled tasks</li>
+<li>Leverage file system operations</li>
+<li>Maintain context across conversations</li>
+</ul>
+<hr />
+<h2>🔗 Related Resources</h2>
+<ul>
+<li><a href="Assistant-Configuration-Guide.html">🤖 Assistant Configuration Guide</a> - Detailed assistant setup</li>
+<li><a href="Scheduled-Tasks-Guide.html">⏰ Scheduled Tasks Guide</a> - Automate assistant tasks</li>
+<li><a href="file-management.html">📁 File Management</a> - File operations use cases</li>
+<li><a href="FAQ.html">❓ FAQ</a> - Common questions</li>
+</ul>
+<hr />
+<h2>🌟 Advanced Features</h2>
+<h3>Multi-Assistant Workflows</h3>
+<p>Combine multiple assistants for complex tasks:</p>
+<p><strong>Example 1: Project Presentation Preparation</strong>
+1. Use <strong>Planning with Files</strong> to plan project structure
+2. Use <strong>Cowork</strong> to organize project files
+3. Use <strong>PPTX Generator</strong> to create presentations
+4. Use <strong>Beautiful Mermaid</strong> to generate architecture diagrams
+5. Coordinate through conversation context</p>
+<p><strong>Example 2: Recruitment Process</strong>
+1. Use <strong>Social Job Publisher</strong> to create job descriptions
+2. Use <strong>UI/UX Pro Max</strong> to design recruitment posters
+3. Automatically publish to multiple social platforms</p>
+<p><strong>Example 3: Game Development</strong>
+1. Use <strong>3D Game</strong> to generate game prototypes
+2. Use <strong>Cowork</strong> to manage game resource files
+3. Use <strong>Beautiful Mermaid</strong> to draw game flowcharts</p>
+<h3>Skill Extensibility</h3>
+<ul>
+<li>Create domain-specific skills</li>
+<li>Share skills with the community</li>
+<li>Extend built-in assistants</li>
+<li>Build custom workflows</li>
+</ul>
+<hr />
+<p><strong>Need Help?</strong>
+- 🐛 <a href="https://github.com/iOfficeAI/AionUi/issues">Report Issues</a>
+- 💬 <a href="https://github.com/iOfficeAI/AionUi/discussions">Community Discussions</a>
+- 📖 <a href="Home.html">Complete Documentation</a></p>
+<p><em>Leverage the power of AI assistants and skills to automate your work!</em> 🛠️</p>
+  </div>
+</div>
+</body>
+</html>
